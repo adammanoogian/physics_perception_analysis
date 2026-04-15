@@ -1,0 +1,2 @@
+n_participants,n_trials,hq_mean,hq_std,hq_min,hq_max,trials_egress,trials_mass+size,trials_temporal,trials_no_manipulation,trials_overlap,trials_control_start,trials_egress+overlap,trials_egress+temporal,trials_egress_slow,trials_control_end,trials_mass+size_slow
+121,9092,-3.304849933767908e-16,10.017981362522644,-14.139116557507052,36.05685643036328,1794,1240,1133,904,897,692,678,675,540,429,110

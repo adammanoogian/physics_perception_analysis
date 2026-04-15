@@ -1,0 +1,4 @@
+analysis_type,category,r,p,n,sig,n_trials,n_participants,trials_per_participant_mean,trials_per_participant_min,trials_per_participant_max
+pure_egress,Perpendicular,0.19257905945409853,0.03668309601552191,118,*,341,118,2.889830508474576,1,3
+pure_egress,Concordant,-0.0751460785810589,0.4146591128777245,120,,667,120,5.558333333333334,3,6
+pure_egress,Opposing,0.16227116534066882,0.0778683805761237,119,,786,119,6.605042016806722,1,7

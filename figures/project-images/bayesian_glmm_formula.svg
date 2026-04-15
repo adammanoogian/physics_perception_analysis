@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="712.8pt" height="553.248pt" viewBox="0 0 712.8 553.248" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-04-14T10:57:36.175009</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 553.248 
+L 712.8 553.248 
+L 712.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="fill: #333333; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="34.992" y="50.137713" transform="rotate(-0 34.992 50.137713)">MODEL</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="86.99326" transform="rotate(-0 34.992 86.99326)">y</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="43.6968" y="94.342394" transform="rotate(-0 43.6968 94.342394)">ij</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="61.776" y="87.22076" transform="rotate(-0 61.776 87.22076)">~  Normal(</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="155.52" y="87.22076" transform="rotate(-0 155.52 87.22076)">μ</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="166.9032" y="94.342394" transform="rotate(-0 166.9032 94.342394)">ij</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="183.6432" y="87.22076" transform="rotate(-0 183.6432 87.22076)">,</text>
+   </g>
+   <g id="text_8">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="191.6784" y="87.22076" transform="rotate(-0 191.6784 87.22076)">σ</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="201.7224" y="94.342394" transform="rotate(-0 201.7224 94.342394)">j</text>
+   </g>
+   <g id="text_10">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="213.1056" y="87.22076" transform="rotate(-0 213.1056 87.22076)">)</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="133.12508" transform="rotate(-0 34.992 133.12508)">μ</text>
+   </g>
+   <g id="text_12">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="46.3752" y="140.246714" transform="rotate(-0 46.3752 140.246714)">ij</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="63.1152" y="133.12508" transform="rotate(-0 63.1152 133.12508)">=</text>
+   </g>
+   <g id="text_14">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="77.8464" y="133.16758" transform="rotate(-0 77.8464 133.16758)">β</text>
+   </g>
+   <g id="text_15">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="87.8904" y="140.388901" transform="rotate(-0 87.8904 140.388901)">0</text>
+   </g>
+   <g id="text_16">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="101.2824" y="133.12508" transform="rotate(-0 101.2824 133.12508)">+</text>
+   </g>
+   <g id="text_17">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="116.0136" y="133.12508" transform="rotate(-0 116.0136 133.12508)">(</text>
+   </g>
+   <g id="text_18">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="124.0488" y="133.16758" transform="rotate(-0 124.0488 133.16758)">β</text>
+   </g>
+   <g id="text_19">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="134.0928" y="140.388901" transform="rotate(-0 134.0928 140.388901)">S</text>
+   </g>
+   <g id="text_20">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="150.8328" y="133.12508" transform="rotate(-0 150.8328 133.12508)">·</text>
+   </g>
+   <g id="text_21">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="160.8768" y="133.12508" transform="rotate(-0 160.8768 133.12508)">S</text>
+   </g>
+   <g id="text_22">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="180.9648" y="140.388901" transform="rotate(-0 180.9648 140.388901)">z</text>
+   </g>
+   <g id="text_23">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="187.6608" y="133.12508" transform="rotate(-0 187.6608 133.12508)">)</text>
+   </g>
+   <g id="text_24">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="199.7136" y="133.12508" transform="rotate(-0 199.7136 133.12508)">+</text>
+   </g>
+   <g id="text_25">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="214.4448" y="133.16758" transform="rotate(-0 214.4448 133.16758)">β</text>
+   </g>
+   <g id="text_26">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="224.4888" y="140.388901" transform="rotate(-0 224.4888 140.388901)">level[j]</text>
+   </g>
+   <g id="text_27">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="268.0128" y="133.12508" transform="rotate(-0 268.0128 133.12508)">+</text>
+   </g>
+   <g id="text_28">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="282.744" y="133.12508" transform="rotate(-0 282.744 133.12508)">(</text>
+   </g>
+   <g id="text_29">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="290.7792" y="133.16758" transform="rotate(-0 290.7792 133.16758)">β</text>
+   </g>
+   <g id="text_30">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="300.8232" y="140.388901" transform="rotate(-0 300.8232 140.388901)">S×level[j]</text>
+   </g>
+   <g id="text_31">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="371.1312" y="133.12508" transform="rotate(-0 371.1312 133.12508)">·</text>
+   </g>
+   <g id="text_32">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="381.1752" y="133.12508" transform="rotate(-0 381.1752 133.12508)">S</text>
+   </g>
+   <g id="text_33">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="401.2632" y="140.388901" transform="rotate(-0 401.2632 140.388901)">z</text>
+   </g>
+   <g id="text_34">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="407.9592" y="133.12508" transform="rotate(-0 407.9592 133.12508)">)</text>
+   </g>
+   <g id="text_35">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="420.012" y="133.12508" transform="rotate(-0 420.012 133.12508)">+</text>
+   </g>
+   <g id="text_36">
+    <text style="font: 16px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="434.7432" y="133.12508" transform="rotate(-0 434.7432 133.12508)">u</text>
+   </g>
+   <g id="text_37">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="443.448" y="140.388901" transform="rotate(-0 443.448 140.388901)">i</text>
+   </g>
+   <g id="text_38">
+    <text style="fill: #333333; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="34.992" y="182.707224" transform="rotate(-0 34.992 182.707224)">PLOTTED (half-eye distributions)</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #444444; font: 13px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="218.913006" transform="rotate(-0 34.992 218.913006)">Simple slope at level j  =  </text>
+   </g>
+   <g id="text_40">
+    <text style="font: 15px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="235.872" y="219.597146" transform="rotate(-0 235.872 219.597146)">β</text>
+   </g>
+   <g id="text_41">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="247.9248" y="227.097061" transform="rotate(-0 247.9248 227.097061)">S</text>
+   </g>
+   <g id="text_42">
+    <text style="font: 15px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="269.352" y="219.557303" transform="rotate(-0 269.352 219.557303)">+</text>
+   </g>
+   <g id="text_43">
+    <text style="font: 15px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="286.092" y="219.597146" transform="rotate(-0 286.092 219.597146)">β</text>
+   </g>
+   <g id="text_44">
+    <text style="font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="298.1448" y="227.097061" transform="rotate(-0 298.1448 227.097061)">S×level[j]</text>
+   </g>
+   <g id="text_45">
+    <text style="fill: #777777; font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="248.780495" transform="rotate(-0 34.992 248.780495)">Each distribution = total scale-total effect on outcome at one level</text>
+   </g>
+   <g id="text_46">
+    <text style="fill: #333333; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="34.992" y="284.759793" transform="rotate(-0 34.992 284.759793)">OUTCOMES</text>
+   </g>
+   <g id="text_47">
+    <text style="fill: #d62728; font: italic 14px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="315.991423" transform="rotate(-0 34.992 315.991423)">y</text>
+   </g>
+   <g id="text_48">
+    <text style="fill: #555555; font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="51.732" y="315.015641" transform="rotate(-0 51.732 315.015641)">= directional error  (response − physics endpoint; norm. screen units)</text>
+   </g>
+   <g id="text_49">
+    <text style="fill: #1f77b4; font: italic 14px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="341.493823" transform="rotate(-0 34.992 341.493823)">y</text>
+   </g>
+   <g id="text_50">
+    <text style="fill: #555555; font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="51.732" y="340.589135" transform="rotate(-0 51.732 340.589135)">= confidence  (within-participant normalised; 0–1 scale)</text>
+   </g>
+   <g id="text_51">
+    <text style="fill: #333333; font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="34.992" y="381.625944" transform="rotate(-0 34.992 381.625944)">POSTERIOR SUMMARY  (simple slope = change in y per 1 SD of scale total)</text>
+   </g>
+   <g id="text_52">
+    <text style="fill: #444444; font: 700 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="411.995855" transform="rotate(-0 34.992 411.995855)">Level</text>
+   </g>
+   <g id="text_53">
+    <text style="fill: #d62728; font: 700 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="101.952" y="411.995855" transform="rotate(-0 101.952 411.995855)">Directional Error</text>
+   </g>
+   <g id="text_54">
+    <text style="fill: #1f77b4; font: 700 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="409.968" y="411.995855" transform="rotate(-0 409.968 411.995855)">Confidence</text>
+   </g>
+   <g id="text_55">
+    <text style="fill: #888888; font: 9px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="101.952" y="432.121838" transform="rotate(-0 101.952 432.121838)">Mean [95% CI]</text>
+   </g>
+   <g id="text_56">
+    <text style="fill: #888888; font: 9px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="289.44" y="432.121838" transform="rotate(-0 289.44 432.121838)">P(&gt;0)</text>
+   </g>
+   <g id="text_57">
+    <text style="fill: #888888; font: 9px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="409.968" y="432.121838" transform="rotate(-0 409.968 432.121838)">Mean [95% CI]</text>
+   </g>
+   <g id="text_58">
+    <text style="fill: #888888; font: 9px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="597.456" y="432.121838" transform="rotate(-0 597.456 432.121838)">P(&gt;0)</text>
+   </g>
+   <g id="text_59">
+    <text style="fill: #333333; font: 700 11px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="458.047206" transform="rotate(-0 34.992 458.047206)">|4.5|</text>
+   </g>
+   <g id="text_60">
+    <text style="fill: #333333; font: 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="101.952" y="457.926738" transform="rotate(-0 101.952 457.926738)">+0.0018  [-0.0031, +0.0068]</text>
+   </g>
+   <g id="text_61">
+    <text style="fill: #666666; font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="289.44" y="457.900175" transform="rotate(-0 289.44 457.900175)">77.2% </text>
+   </g>
+   <g id="text_62">
+    <text style="fill: #333333; font: 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="409.968" y="457.926738" transform="rotate(-0 409.968 457.926738)">+0.0272  [+0.0016, +0.0533]</text>
+   </g>
+   <g id="text_63">
+    <text style="fill: #1f77b4; font: 700 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="597.456" y="457.900175" transform="rotate(-0 597.456 457.900175)">98.1% *</text>
+   </g>
+   <g id="text_64">
+    <text style="fill: #333333; font: 700 11px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="486.099846" transform="rotate(-0 34.992 486.099846)">|7.5|</text>
+   </g>
+   <g id="text_65">
+    <text style="fill: #333333; font: 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="101.952" y="485.979378" transform="rotate(-0 101.952 485.979378)">+0.0004  [-0.0055, +0.0063]</text>
+   </g>
+   <g id="text_66">
+    <text style="fill: #666666; font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="289.44" y="485.952815" transform="rotate(-0 289.44 485.952815)">55.5% </text>
+   </g>
+   <g id="text_67">
+    <text style="fill: #333333; font: 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="409.968" y="485.979378" transform="rotate(-0 409.968 485.979378)">+0.0331  [+0.0077, +0.0592]</text>
+   </g>
+   <g id="text_68">
+    <text style="fill: #1f77b4; font: 700 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="597.456" y="485.952815" transform="rotate(-0 597.456 485.952815)">99.4% *</text>
+   </g>
+   <g id="text_69">
+    <text style="fill: #333333; font: 700 11px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="514.152486" transform="rotate(-0 34.992 514.152486)">|15|</text>
+   </g>
+   <g id="text_70">
+    <text style="fill: #333333; font: 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="101.952" y="514.032018" transform="rotate(-0 101.952 514.032018)">+0.0071  [-0.0008, +0.0150]</text>
+   </g>
+   <g id="text_71">
+    <text style="fill: #d62728; font: 700 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="289.44" y="514.005455" transform="rotate(-0 289.44 514.005455)">96.1% *</text>
+   </g>
+   <g id="text_72">
+    <text style="fill: #333333; font: 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="409.968" y="514.032018" transform="rotate(-0 409.968 514.032018)">+0.0193  [-0.0114, +0.0494]</text>
+   </g>
+   <g id="text_73">
+    <text style="fill: #666666; font: 10px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="597.456" y="514.005455" transform="rotate(-0 597.456 514.005455)">89.0% </text>
+   </g>
+   <g id="text_74">
+    <text style="fill: #aaaaaa; font: 8.5px 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="34.992" y="523.792509" transform="rotate(-0 34.992 523.792509)">* = credible (P &gt; 95%);  values = posterior mean and 95% credible interval</text>
+   </g>
+  </g>
+ </g>
+</svg>

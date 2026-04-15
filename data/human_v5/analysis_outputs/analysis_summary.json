@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-04-09T06:57:47.215554",
+  "sample": {
+    "total_participants": null,
+    "recommended_exclusions": null,
+    "final_n": 0
+  },
+  "quality_control": {
+    "flagged_any": null,
+    "recommended_exclude": null
+  },
+  "hallucinatory_quotient": {
+    "n_participants": 129,
+    "pc1_mean": -3.304849933767908e-16,
+    "pc1_std": 10.017981362522644
+  },
+  "mouse_tracking": {
+    "n_trials": null,
+    "n_metrics": null
+  },
+  "figures": {
+    "total_count": 272,
+    "total_size_mb": 187.2480001449585,
+    "by_category": {
+      "v5": 252,
+      "project-images": 19,
+      "validation": 1
+    }
+  }
+}

@@ -1,0 +1,5 @@
+condition,level,level_label,max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass
+overlap,0.75,0.75,1.468622451270629,False,8.091602379446668,False,18.16770239008267,False,0,True
+overlap,0.9,0.90,1.5304317916850299,False,7.429334144491517,False,14.02819096607208,False,0,True
+overlap,1.1,1.10,1.333233522571168,False,10.192449286578213,False,28.00324868809729,False,0,True
+overlap,1.25,1.25,1.4526708525342797,False,8.006379064813334,False,18.330459187086426,False,0,True

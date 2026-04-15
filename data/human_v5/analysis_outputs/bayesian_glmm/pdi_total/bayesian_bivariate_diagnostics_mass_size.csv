@@ -1,0 +1,4 @@
+condition,level,level_label,max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass
+mass_size,0.6,Light (0.6),1.007169823161515,True,2009.7950515257867,True,2020.4494914643874,True,0,True
+mass_size,1.0,Balanced (1.0),1.004323853882955,True,1891.0349586494974,True,2184.7177457629095,True,0,True
+mass_size,1.4,Heavy (1.4),1.0068570381210835,True,1076.6645699862893,True,1577.856095329582,True,0,True

@@ -1,0 +1,201 @@
+\documentclass[man,12pt,natbib]{apa7}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{array}
+
+% For better figure placement
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+% ===========================================================================
+% AUTO-GENERATED STATISTICAL MACROS
+% ===========================================================================
+% Import auto-generated LaTeX macros from statistical analysis outputs
+% Regenerate with: python scripts/reporting/generate_latex_macros.py
+\input{../../data/human_v5/analysis_outputs/report_inputs/latex_macros.tex}
+% ===========================================================================
+
+\title{Individual Differences in Physics Prediction: Effects of Systematic Physics Violations and Psychotic-Like Experiences}
+
+\shorttitle{Physics Prediction and Psychotic-Like Experiences}
+
+\author{[Author Names]}
+\affiliation{[Institution]}
+
+\authornote{
+  \addORCIDlink{[Author]}{[ORCID]}
+
+  Correspondence concerning this article should be addressed to [Author Name], [Department], [Institution], [Address]. E-mail: [email]
+}
+
+\abstract{This study investigated how individuals with varying levels of psychotic-like experiences predict physical outcomes in collision events with systematic physics violations. \textbf{N~=~\Nparticipants} participants completed a physics prediction task (\textbf{\Ntrials{} trials}) while we systematically manipulated five physical properties (egress angle, object overlap, temporal delay, mass ratio, and size ratio). Participants were assessed on three validated psychometric scales (PDI, SPQ-BRU, CAPS). We employed multiple analytic approaches including mixed-effects regression, k-means clustering on psychometric subscales, mouse trajectory analysis, and principal component analysis. Results revealed significant effects of physics violations on prediction accuracy, with individual differences in psychometric profiles associated with distinct performance patterns and decision-making styles.}
+
+\keywords{physics prediction, intuitive physics, psychosis, schizotypy, decision-making, mouse tracking}
+
+\begin{document}
+
+\maketitle
+
+\section{Method}
+
+\subsection{Participants}
+
+\textbf{\Nparticipants} participants (after quality control exclusions) completed the physics prediction task, contributing a total of \textbf{\Ntrials} experimental trials. All participants provided informed consent and completed three validated psychometric assessments measuring psychotic-like experiences. Participants were recruited online and compensated for their time.
+
+\subsection{Psychometric Assessments}
+
+\subsubsection{Peters Delusion Inventory (PDI)}
+
+The 21-item PDI \citep{peters2004measuring} assesses delusional ideation. For each item, participants indicate binary endorsement (yes/no) and, if endorsed, rate three dimensions: distress, preoccupation, and conviction (each on a 5-point scale). We computed four subscales: Endorsement (count of endorsed items), Distress (sum of distress ratings), Preoccupation (sum of preoccupation ratings), and Conviction (sum of conviction ratings). In our sample, PDI scores ranged from X to Y ($M$~=~\PDImean, $SD$~=~\PDISD).
+
+\subsubsection{Schizotypal Personality Questionnaire - Brief Revised Updated (SPQ-BRU)}
+
+The 32-item SPQ-BRU \citep{davidson2016schizotypal} measures schizotypal personality traits on a 5-point Likert scale (0--4). Following the validated factor structure, we computed four subscales: Paranoid/Suspiciousness (items 1--6), Negative/Interpersonal (items 7--12), Disorganized/Odd (items 13--20), and Cognitive-Perceptual (items 21--32). In our sample, SPQ scores ranged from X to Y ($M$~=~\SPQmean, $SD$~=~\SPQSD).
+
+\subsubsection{Cardiff Anomalous Perceptions Scale (CAPS)}
+
+The 32-item CAPS \citep{bell2006cardiff} assesses anomalous perceptual experiences. Similar to the PDI, participants indicate binary endorsement and rate distress, intrusiveness, and frequency for endorsed items. We computed four subscales: Endorsement, Distress, Intrusiveness, and Frequency. In our sample, CAPS scores ranged from X to Y ($M$~=~\CAPSmean, $SD$~=~\CAPSSD).
+
+\subsection{Physics Prediction Task}
+
+\subsubsection{Stimuli and Procedure}
+
+On each trial, participants observed two circular objects collide in a physics simulation. Following the collision, participants: (1) indicated the predicted final location of the target object via mouse click, and (2) rated their confidence on a continuous scale (0--100). Trials were presented in a randomized order across seven experimental blocks.
+
+\subsubsection{Experimental Manipulations}
+
+We systematically varied five physical properties relative to natural physics:
+
+\begin{enumerate}
+    \item \textbf{Egress angle}: The post-collision trajectory angle ($\pm$15\textdegree, $\pm$7.5\textdegree, $\pm$4.5\textdegree, or 0\textdegree{} deviation from natural physics)
+    \item \textbf{Object overlap}: The degree of object interpenetration at collision (0.75, 0.90, 1.00, 1.10, or 1.25 times natural physics)
+    \item \textbf{Temporal delay}: Delay between collision and object separation (0, 1, 2, 3, 4, or 5 units)
+    \item \textbf{Mass ratio}: Ratio of object masses (0.6, 1.0, or 1.4)
+    \item \textbf{Size ratio}: Ratio of object sizes (0.71, 1.00, or 1.30)
+\end{enumerate}
+
+These manipulations were organized into seven condition groups: control natural physics, egress only, overlap only, temporal only, size $\times$ mass, overlap $\times$ egress, and temporal $\times$ egress.
+
+\subsubsection{Dependent Variables}
+
+\paragraph{Primary Performance Metrics}
+
+\begin{itemize}
+    \item \textit{Directional error (error from physics)}: Signed prediction error accounting for physics-aligned vs. physics-violating endpoint separation, with winsorization at $\pm$5 to handle outliers from small endpoint separations (see Technical Notes). This metric captures systematic bias toward physics-aligned or physics-violating endpoints. Overall mean absolute error: \Meanabsoluteerror.
+    \item \textit{Absolute error}: Unsigned Euclidean distance between predicted and physics-aligned locations (normalized units, where 1.0 = screen height). Used to characterize overall prediction accuracy.
+    \item \textit{Confidence}: Self-reported confidence rating (0--100 scale). Mean confidence across all trials: \Meanconfidence.
+    \item \textit{Response time}: Time taken to complete the confidence rating (seconds)
+\end{itemize}
+
+\section{Results}
+
+\subsection{Effects of Physics Manipulations}
+
+\subsubsection{Egress Angle Manipulation}
+
+A one-way repeated-measures ANOVA examined the effect of egress angle (6 levels) on performance metrics:
+
+\paragraph{Directional Error.} The egress manipulation showed a significant effect on directional error, $F$(\egressDirectionalErrorANOVADFbetween, \egressDirectionalErrorANOVADFwithin) = \egressDirectionalErrorANOVAF, $p$ \egressDirectionalErrorANOVAP{} \egressDirectionalErrorANOVASig, $\eta^2$ = \egressDirectionalErrorANOVAEtaSq. This indicates that participants' prediction errors systematically varied with the magnitude and direction of egress angle violations.
+
+Post-hoc pairwise comparisons (paired $t$-tests with FDR-Benjamini-Hochberg correction) revealed significant differences between specific egress levels. Notably, predictions at extreme egress angles ($\pm$15\textdegree) differed significantly from intermediate angles ($\pm$7.5\textdegree), consistent with a graded sensitivity to physics violations.
+
+\paragraph{Absolute Error.} No significant effect was observed for absolute error, $F$(\egressAbsoluteErrorANOVADFbetween, \egressAbsoluteErrorANOVADFwithin) = \egressAbsoluteErrorANOVAF, $p$ \egressAbsoluteErrorANOVAP{} \egressAbsoluteErrorANOVASig, $\eta^2$ = \egressAbsoluteErrorANOVAEtaSq. This suggests that while directional biases varied, overall prediction accuracy remained stable across egress levels.
+
+\paragraph{Confidence.} Egress angle did not significantly affect confidence ratings, $F$(\egressConfidenceANOVADFbetween, \egressConfidenceANOVADFwithin) = \egressConfidenceANOVAF, $p$ \egressConfidenceANOVAP{} \egressConfidenceANOVASig, $\eta^2$ = \egressConfidenceANOVAEtaSq.
+
+\paragraph{Reaction Time.} Response times did not differ across egress levels, $F$(\egressReactionTimeANOVADFbetween, \egressReactionTimeANOVADFwithin) = \egressReactionTimeANOVAF, $p$ \egressReactionTimeANOVAP{} \egressReactionTimeANOVASig, $\eta^2$ = \egressReactionTimeANOVAEtaSq.
+
+\subsection{Individual Differences in Psychometric Profiles}
+
+\subsubsection{Hallucinatory Quotient Groups}
+
+Participants were divided into High HQ (high psychometric scores) and Low HQ (low psychometric scores) groups based on k-means clustering on standardized grand total scores across all three psychometric scales. The clustering procedure identified two distinct groups with clear psychometric profile separation.
+
+\paragraph{Psychometric Profile by Group.}
+
+The High HQ group ($n$ = 16) was characterized by elevated scores across all three scales: PDI Grand Total ($M$ = 52.06, $SD$ = 35.64, range 0--134), SPQ Total Score ($M$ = 74.12, $SD$ = 11.99, range 12--104), and CAPS Grand Total ($M$ = 54.12, $SD$ = 52.55, range 0--164). In contrast, the Low HQ group ($n$ = 12) showed substantially lower scores: PDI Grand Total ($M$ = 12.75, $SD$ = 13.28), SPQ Total Score ($M$ = 36.42, $SD$ = 13.49), and CAPS Grand Total ($M$ = 7.42, $SD$ = 10.36).
+
+\paragraph{Scale Intercorrelations.}
+
+The three psychometric scales showed strong positive intercorrelations using grand total scores: PDI-SPQ ($r$ = .80), PDI-CAPS ($r$ = .82), and SPQ-CAPS ($r$ = .67). These correlations support the use of clustering to identify a unified ``hallucinatory quotient'' dimension while preserving information from all scales. Notably, these correlations are substantially higher than those observed when using endorsement-only scores, suggesting that the subscale dimensions (distress, preoccupation/conviction, intrusiveness/frequency) capture meaningful variance in psychotic-like experiences.
+
+\paragraph{Group Differences in Performance.}
+
+We examined group differences across physics conditions using independent-samples $t$-tests.
+
+\paragraph{Egress Condition.}
+
+\textit{Confidence:} High HQ participants ($n$ = \HQegressConfidenceHighN) reported significantly higher confidence ($M$ = \HQegressConfidenceHighMean) compared to Low HQ participants ($n$ = \HQegressConfidenceLowN, $M$ = \HQegressConfidenceLowMean), $t$ = \HQegressConfidenceT, $p$ \HQegressConfidenceP{} \HQegressConfidenceSig, Cohen's $d$ = \HQegressConfidenceD. This represents a medium effect size.
+
+\textit{Reaction Time:} High HQ participants ($M$ = \HQegressReactionTimeHighMean{} s) responded significantly faster than Low HQ participants ($M$ = \HQegressReactionTimeLowMean{} s), $t$ = \HQegressReactionTimeT, $p$ \HQegressReactionTimeP{} \HQegressReactionTimeSig, $d$ = \HQegressReactionTimeD.
+
+\textit{Directional Error:} No significant difference was found between High HQ ($M$ = \HQegressDirectionalErrorHighMean) and Low HQ ($M$ = \HQegressDirectionalErrorLowMean) groups, $t$ = \HQegressDirectionalErrorT, $p$ \HQegressDirectionalErrorP{} \HQegressDirectionalErrorSig, $d$ = \HQegressDirectionalErrorD.
+
+\textit{Absolute Error:} Similarly, absolute error did not differ between High HQ ($M$ = \HQegressAbsoluteErrorHighMean) and Low HQ ($M$ = \HQegressAbsoluteErrorLowMean) groups, $t$ = \HQegressAbsoluteErrorT, $p$ \HQegressAbsoluteErrorP{} \HQegressAbsoluteErrorSig, $d$ = \HQegressAbsoluteErrorD.
+
+\paragraph{Overlap Condition.}
+
+\textit{Confidence:} The pattern of elevated confidence in High HQ replicated for overlap trials. High HQ participants ($n$ = \HQoverlapConfidenceHighN, $M$ = \HQoverlapConfidenceHighMean) showed significantly higher confidence than Low HQ participants ($n$ = \HQoverlapConfidenceLowN, $M$ = \HQoverlapConfidenceLowMean), $t$ = \HQoverlapConfidenceT, $p$ \HQoverlapConfidenceP{} \HQoverlapConfidenceSig, $d$ = \HQoverlapConfidenceD.
+
+\textit{Reaction Time:} High HQ responded faster ($M$ = \HQoverlapReactionTimeHighMean{} s) than Low HQ ($M$ = \HQoverlapReactionTimeLowMean{} s), though this difference was not statistically significant, $t$ = \HQoverlapReactionTimeT, $p$ \HQoverlapReactionTimeP{} \HQoverlapReactionTimeSig, $d$ = \HQoverlapReactionTimeD.
+
+\textit{Prediction Accuracy:} No significant group differences emerged for either directional error ($t$ = \HQoverlapDirectionalErrorT, $p$ \HQoverlapDirectionalErrorP{} \HQoverlapDirectionalErrorSig, $d$ = \HQoverlapDirectionalErrorD) or absolute error ($t$ = \HQoverlapAbsoluteErrorT, $p$ \HQoverlapAbsoluteErrorP{} \HQoverlapAbsoluteErrorSig, $d$ = \HQoverlapAbsoluteErrorD).
+
+\paragraph{Temporal Condition.}
+
+\textit{Confidence:} Again, High HQ participants ($n$ = \HQtemporalConfidenceHighN, $M$ = \HQtemporalConfidenceHighMean) demonstrated significantly higher confidence than Low HQ participants ($n$ = \HQtemporalConfidenceLowN, $M$ = \HQtemporalConfidenceLowMean), $t$ = \HQtemporalConfidenceT, $p$ \HQtemporalConfidenceP{} \HQtemporalConfidenceSig, $d$ = \HQtemporalConfidenceD.
+
+\textit{Reaction Time:} High HQ responded significantly faster ($M$ = \HQtemporalReactionTimeHighMean{} s) than Low HQ ($M$ = \HQtemporalReactionTimeLowMean{} s), $t$ = \HQtemporalReactionTimeT, $p$ \HQtemporalReactionTimeP{} \HQtemporalReactionTimeSig, $d$ = \HQtemporalReactionTimeD.
+
+\textit{Prediction Accuracy:} No significant group differences for directional error ($t$ = \HQtemporalDirectionalErrorT, $p$ \HQtemporalDirectionalErrorP{} \HQtemporalDirectionalErrorSig, $d$ = \HQtemporalDirectionalErrorD) or absolute error ($t$ = \HQtemporalAbsoluteErrorT, $p$ \HQtemporalAbsoluteErrorP{} \HQtemporalAbsoluteErrorSig, $d$ = \HQtemporalAbsoluteErrorD).
+
+\subsection{Summary of Key Findings}
+
+Across all physics manipulation conditions (egress, overlap, temporal), a consistent pattern emerged:
+
+\begin{enumerate}
+    \item \textbf{Metacognitive Confidence}: High HQ participants consistently reported higher confidence in their predictions, with medium-to-large effect sizes (Cohen's $d$ ranging from \HQtemporalConfidenceD{} to \HQoverlapConfidenceD).
+
+    \item \textbf{Response Speed}: High HQ participants responded faster in most conditions, particularly for egress and temporal manipulations.
+
+    \item \textbf{Prediction Accuracy}: \textit{Crucially}, no significant differences in prediction accuracy (directional or absolute error) were observed between HQ groups. All effect sizes for accuracy metrics were small (|$d$| < 0.20), suggesting that elevated confidence in High HQ was \textit{not} accompanied by improved performance.
+\end{enumerate}
+
+This pattern indicates a metacognitive dissociation in High HQ individuals: increased subjective confidence without corresponding increases in objective accuracy.
+
+\section{Discussion}
+
+[Discussion sections would continue here using the same macro integration approach...]
+
+\section{Technical Notes}
+
+\textbf{Report Version:} \reportVersion{} \\
+\textbf{Generated:} \reportDate{} \\
+\textbf{Sample Size:} N = \Nparticipants \\
+\textbf{Total Trials:} \Ntrials
+
+\textbf{Statistical Macros:} This report automatically integrates statistical results from CSV outputs. To update all statistics when sample size increases, run:
+
+\begin{verbatim}
+python scripts/reporting/generate_latex_macros.py
+pdflatex V5_SCIENTIFIC_REPORT_MASTER.tex
+\end{verbatim}
+
+All statistical values will update automatically based on the latest analysis outputs.
+
+\bibliographystyle{apa}
+\bibliography{references}
+
+\end{document}

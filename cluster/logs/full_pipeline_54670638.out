@@ -1,0 +1,216 @@
+============================================================
+Physics Dev — Base Pipeline
+============================================================
+Job ID: 54670638
+Node: m3j004
+CPUs: 4
+Skip clean: 0
+Start: Thu Apr  9 06:16:21 AM AEST 2026
+============================================================
+
+Environment:
+  jax: 0.4.31
+  jaxlib: 0.4.31
+  numpyro: 0.19.0
+  pymc: 5.25.1
+  numpy: 2.2.6
+
+Running: python 00_run_pipeline.py --clean --bayesian --skip-extraction
+Started: Thu Apr  9 06:17:28 AM AEST 2026
+
+2026-04-09 06:17:28,269 __main__ INFO TASK V5 ANALYSIS PIPELINE - MASTER RUNNER
+2026-04-09 06:17:28,269 __main__ INFO Start time: 2026-04-09 06:17:28
+2026-04-09 06:17:28,269 __main__ INFO Project root: /fs04/fc37/adam/projects/physics_dev
+2026-04-09 06:17:28,278 __main__ INFO Cleaning generated outputs...
+2026-04-09 06:17:28,647 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/figures/v5
+2026-04-09 06:17:28,958 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs
+2026-04-09 06:17:28,959 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/participant_slow_trial_effects.csv
+2026-04-09 06:17:28,960 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/hallucinatory_quotient_scores.csv
+2026-04-09 06:17:28,960 __main__ INFO Clean complete. All generated outputs removed.
+2026-04-09 06:17:28,960 __main__ INFO Mode: FULL+CLEAN+BAYESIAN+SKIP-EXTRACTION
+2026-04-09 06:17:28,960 __main__ INFO Note: Bayesian analyses may take 5-7 hours (Stage S06)
+2026-04-09 06:17:28,960 __main__ INFO Starting pipeline execution...
+2026-04-09 06:17:28,960 __main__ INFO Note: This may take 5-7 hours (with Bayesian analyses) depending on data size
+2026-04-09 06:17:28,960 __main__ INFO STAGE 1: S00 - STIMULUS GENERATION
+2026-04-09 06:17:28,960 __main__ INFO [SKIP] Stimulus generation skipped (use --regenerate-stimuli flag to enable)
+2026-04-09 06:17:28,961 __main__ INFO STAGE 2: S01 - DATA EXTRACTION & CLEANING
+2026-04-09 06:17:28,961 __main__ INFO [SKIP] Data extraction skipped (--skip-extraction, using existing human_data_filtered.csv)
+2026-04-09 06:17:28,961 __main__ INFO STAGE 3: S02 - QUALITY CONTROL & HQ SCORING
+2026-04-09 06:17:28,961 __main__ INFO [3.1] Running: S02_01_participant_timing_quality.py
+2026-04-09 06:17:28,962 __main__ INFO Check completion times and quality flags
+2026-04-09 06:17:28,962 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:17:29,734 __main__ INFO [SUCCESS] Completed in 0.8s
+2026-04-09 06:17:29,735 __main__ INFO [3.2] Running: S02_02_hq_pca_clustering.py
+2026-04-09 06:17:29,735 __main__ INFO Compute HQ composite scores and cluster labels -> hallucinatory_quotient_scores.csv
+2026-04-09 06:17:29,735 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:17:46,629 __main__ INFO [SUCCESS] Completed in 16.9s
+2026-04-09 06:17:46,630 __main__ INFO [3.3] Running: S02_03_plot_hq_visualizations.py
+2026-04-09 06:17:46,630 __main__ INFO Plot HQ score distributions and scale comparisons
+2026-04-09 06:17:46,630 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:17:49,406 __main__ INFO [FAILED] Exit code 1
+2026-04-09 06:17:49,406 __main__ INFO Error:     raise KeyError(key) from err
+2026-04-09 06:17:49,406 __main__ INFO STAGE 4: S03 - MOUSE TRACKING & BEHAVIORAL METRICS
+2026-04-09 06:17:49,407 __main__ INFO [4.1] Running: S03_01_extract_mouse_trajectories.py
+2026-04-09 06:17:49,407 __main__ INFO Extract mouse position trajectories
+2026-04-09 06:17:49,407 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:17:50,135 __main__ INFO [SUCCESS] Completed in 0.7s
+2026-04-09 06:17:50,136 __main__ INFO [4.2] Running: S03_02_compute_mouse_metrics.py
+2026-04-09 06:17:50,136 __main__ INFO Compute behavioral metrics from trajectories
+2026-04-09 06:17:50,136 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:17:52,808 __main__ INFO [SUCCESS] Completed in 2.7s
+2026-04-09 06:17:52,808 __main__ INFO [4.3] Running: S03_07_plot_mouse_metrics.py
+2026-04-09 06:17:52,808 __main__ INFO Visualize mouse metrics
+2026-04-09 06:17:52,808 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:17:56,733 __main__ INFO [SUCCESS] Completed in 3.9s
+2026-04-09 06:17:56,734 __main__ INFO [4.4] Running: S03_08_plot_directional_bias_by_egress.py
+2026-04-09 06:17:56,734 __main__ INFO Plot directional bias by egress level
+2026-04-09 06:17:56,734 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:17:59,497 __main__ INFO [SUCCESS] Completed in 2.8s
+2026-04-09 06:17:59,498 __main__ INFO [4.5] Running: S03_09_plot_confidence_curves.py
+2026-04-09 06:17:59,498 __main__ INFO Plot confidence curves across subconditions with inflection points
+2026-04-09 06:17:59,498 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:18:06,610 __main__ INFO [SUCCESS] Completed in 7.1s
+2026-04-09 06:18:06,610 __main__ INFO STAGE 5: S04 - TRIAL SELECTION & CONDITION ANALYSIS
+2026-04-09 06:18:06,612 __main__ INFO [5.1] Running: S04_01_select_representative_trials.py
+2026-04-09 06:18:06,612 __main__ INFO Select exemplar trials for visualization
+2026-04-09 06:18:06,612 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:18:07,143 __main__ INFO [SUCCESS] Completed in 0.5s
+2026-04-09 06:18:07,144 __main__ INFO [5.2] Running: S04_02_control_directional_error.py
+2026-04-09 06:18:07,145 __main__ INFO Control trial directional errors
+2026-04-09 06:18:07,145 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:18:08,895 __main__ INFO [SUCCESS] Completed in 1.7s
+2026-04-09 06:18:08,895 __main__ INFO [5.3] Running: S04_03_egress_trajectory_shift.py
+2026-04-09 06:18:08,896 __main__ INFO Egress x launch angle interaction
+2026-04-09 06:18:08,896 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:18:12,080 __main__ INFO [SUCCESS] Completed in 3.2s
+2026-04-09 06:18:12,081 __main__ INFO [5.4] Running: S04_05_confidence_threshold.py
+2026-04-09 06:18:12,081 __main__ INFO Confidence calibration by scales
+2026-04-09 06:18:12,081 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:18:13,660 __main__ INFO [SUCCESS] Completed in 1.6s
+2026-04-09 06:18:13,660 __main__ INFO STAGE 6: S06 - BAYESIAN GLMM ANALYSES
+2026-04-09 06:18:13,660 __main__ INFO [6.1] Running: S06_01_bayesian_glmm_hq_outcome.py
+2026-04-09 06:18:13,660 __main__ INFO Bayesian GLMM: HQ to Error/Confidence + cross-condition forest plot
+2026-04-09 06:18:13,660 __main__ INFO CLI args: --outcome both --hq-variance --all --regression-panels --forest-plot --covariates
+2026-04-09 06:18:13,660 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:23:16,405 __main__ INFO [SUCCESS] Completed in 302.7s
+2026-04-09 06:23:16,407 __main__ INFO [6.2] Running: S06_02_bayesian_metacognition.py
+2026-04-09 06:23:16,407 __main__ INFO Bayesian metacognition: Error x HQ to Confidence (per-level + hierarchical)
+2026-04-09 06:23:16,407 __main__ INFO CLI args: --hierarchical --all --regression-panels
+2026-04-09 06:23:16,407 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:26:46,126 __main__ INFO [SUCCESS] Completed in 209.7s
+2026-04-09 06:26:46,128 __main__ INFO [6.3] Running: S06_03_bayesian_bivariate.py
+2026-04-09 06:26:46,128 __main__ INFO Bayesian bivariate error-confidence model (all conditions)
+2026-04-09 06:26:46,128 __main__ INFO CLI args: --all
+2026-04-09 06:26:46,128 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:49:23,719 __main__ INFO [SUCCESS] Completed in 1357.6s
+2026-04-09 06:49:23,720 __main__ INFO [6.4] Running: S06_04_bayesian_latent_class.py
+2026-04-09 06:49:23,721 __main__ INFO Bayesian latent class mixture (3 model types)
+2026-04-09 06:49:23,721 __main__ INFO CLI args: --model-type error-confidence --all
+2026-04-09 06:49:23,721 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:50:23,021 __main__ INFO [FAILED] Exit code 1
+2026-04-09 06:50:23,022 __main__ INFO Error:     raise KeyError(f"{not_found} not in index")
+2026-04-09 06:50:23,023 __main__ INFO [6.5] Running: S06_05_bayesian_combined_glmm.py
+2026-04-09 06:50:23,023 __main__ INFO Combined hierarchical GLMM across conditions (pooled HQ effect)
+2026-04-09 06:50:23,023 __main__ INFO CLI args: --outcome both --compare --covariates
+2026-04-09 06:50:23,023 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:52:26,681 __main__ INFO [SUCCESS] Completed in 123.7s
+2026-04-09 06:52:26,719 __main__ INFO [6.6] Running: S06_06_bayesian_mediation_egress.py
+2026-04-09 06:52:26,719 __main__ INFO Bayesian mediation analysis (egress: HQ->Error->Confidence)
+2026-04-09 06:52:26,719 __main__ INFO CLI args: --samples 1000 --chains 4
+2026-04-09 06:52:26,719 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:53:13,741 __main__ INFO [SUCCESS] Completed in 47.0s
+2026-04-09 06:53:13,747 __main__ INFO [6.7] Running: S06_07_bayesian_halfeye_plots.py
+2026-04-09 06:53:13,747 __main__ INFO Half-eye posterior distribution plots for all conditions
+2026-04-09 06:53:13,747 __main__ INFO CLI args: --combined --all --formula
+2026-04-09 06:53:13,748 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:53:20,963 __main__ INFO [SUCCESS] Completed in 7.2s
+2026-04-09 06:53:20,963 __main__ INFO STAGE 7: S07 - SUBCONDITION ANALYSIS
+2026-04-09 06:53:20,967 __main__ INFO [7.1] Running: S07_01_subcondition_boxplots.py
+2026-04-09 06:53:20,967 __main__ INFO HQ-grouped boxplots by subcondition
+2026-04-09 06:53:20,967 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:53:26,303 __main__ INFO [SUCCESS] Completed in 5.3s
+2026-04-09 06:53:26,304 __main__ INFO [7.2] Running: S07_02_sublevel_regression_panels.py
+2026-04-09 06:53:26,304 __main__ INFO Standardized HQ sublevel regression panels
+2026-04-09 06:53:26,304 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:53:34,631 __main__ INFO [SUCCESS] Completed in 8.3s
+2026-04-09 06:53:34,632 __main__ INFO [7.3] Running: S07_03_subcondition_statistics.py
+2026-04-09 06:53:34,633 __main__ INFO Statistical summaries by subcondition
+2026-04-09 06:53:34,633 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:53:38,643 __main__ INFO [SUCCESS] Completed in 4.0s
+2026-04-09 06:53:38,644 __main__ INFO [7.4] Running: S07_04_speed_regression_plots.py
+2026-04-09 06:53:38,644 __main__ INFO HQ × Error/Confidence regression by animation speed level
+2026-04-09 06:53:38,644 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:53:42,517 __main__ INFO [SUCCESS] Completed in 3.9s
+2026-04-09 06:53:42,518 __main__ INFO STAGE 8: S08 - SLOW TRIALS & MOUSE TRAJECTORIES
+2026-04-09 06:53:42,518 __main__ INFO [8.1] Running: S08_04_slow_trial_scale_correlations.py
+2026-04-09 06:53:42,519 __main__ INFO Scale correlations for slow trials
+2026-04-09 06:53:42,519 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:53:50,401 __main__ INFO [SUCCESS] Completed in 7.9s
+2026-04-09 06:53:50,402 __main__ INFO [8.2] Running: S08_05_mouse_trajectory_pipeline.py
+2026-04-09 06:53:50,402 __main__ INFO Mouse trajectory visualization pipeline
+2026-04-09 06:53:50,402 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:56:33,434 __main__ INFO [SUCCESS] Completed in 163.0s
+2026-04-09 06:56:33,436 __main__ INFO [8.3] Running: S08_06_mouse_trajectory_by_subcondition.py
+2026-04-09 06:56:33,436 __main__ INFO Mouse trajectories by subcondition
+2026-04-09 06:56:33,436 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:57:26,624 __main__ INFO [SUCCESS] Completed in 53.2s
+2026-04-09 06:57:26,624 __main__ INFO STAGE 9: S09 - LEARNING CURVES & BASELINE
+2026-04-09 06:57:26,629 __main__ INFO [9.1] Running: S09_01_learning_curves.py
+2026-04-09 06:57:26,629 __main__ INFO Learning curves and trial progression analysis
+2026-04-09 06:57:26,629 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:57:37,727 __main__ INFO [SUCCESS] Completed in 11.1s
+2026-04-09 06:57:37,727 __main__ INFO [9.2] Running: S09_02_baseline_pre_post.py
+2026-04-09 06:57:37,727 __main__ INFO Control condition pre vs post analysis
+2026-04-09 06:57:37,727 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:57:46,306 __main__ INFO [SUCCESS] Completed in 8.6s
+2026-04-09 06:57:46,306 __main__ INFO STAGE 10: S10 - STATISTICS & REPORTING
+2026-04-09 06:57:46,307 __main__ INFO [10.1] Running: S10_01_collate_summary.py
+2026-04-09 06:57:46,307 __main__ INFO Collate all analysis results into summary
+2026-04-09 06:57:46,307 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:57:47,313 __main__ INFO [SUCCESS] Completed in 1.0s
+2026-04-09 06:57:47,314 __main__ INFO [10.2] Running: S10_03_export_statistics.py
+2026-04-09 06:57:47,314 __main__ INFO Export document-ready statistics
+2026-04-09 06:57:47,314 __main__ INFO ----------------------------------------------------------------------------
+2026-04-09 06:57:50,654 __main__ INFO [SUCCESS] Completed in 3.3s
+2026-04-09 06:57:50,654 __main__ INFO PIPELINE EXECUTION COMPLETE - FULL+CLEAN+BAYESIAN+SKIP-EXTRACTION
+2026-04-09 06:57:50,654 __main__ INFO Total time: 40.4 minutes
+2026-04-09 06:57:50,654 __main__ INFO Results:
+2026-04-09 06:57:50,654 __main__ INFO Total scripts: 30
+2026-04-09 06:57:50,654 __main__ INFO Successful: 28 (93.3%)
+2026-04-09 06:57:50,654 __main__ INFO Failed:        2
+2026-04-09 06:57:50,654 __main__ INFO Skipped:       0
+2026-04-09 06:57:50,654 __main__ INFO Errors encountered:
+2026-04-09 06:57:50,654 __main__ INFO 1. S02_03_plot_hq_visualizations.py: Traceback (most recent call last):
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/s
+2026-04-09 06:57:50,654 __main__ INFO 2. S06_04_bayesian_latent_class.py: 
+  0%|          | 0/3500 [00:00<?, ?it/s]
+Compiling.. :   0%|          | 0/3500 [00:00<?, ?it/s]
+
+  
+2026-04-09 06:57:50,654 __main__ INFO Output locations:
+2026-04-09 06:57:50,654 __main__ INFO - Filtered data: /fs04/fc37/adam/projects/physics_dev/data/human_v5/human_data_filtered.csv
+2026-04-09 06:57:50,654 __main__ INFO - Raw data: /fs04/fc37/adam/projects/physics_dev/data/human_v5/human_data_raw.csv
+2026-04-09 06:57:50,654 __main__ INFO - Quality log: /fs04/fc37/adam/projects/physics_dev/data/human_v5/quality_filter_log.csv
+2026-04-09 06:57:50,654 __main__ INFO - Figures: /fs04/fc37/adam/projects/physics_dev/figures/v5
+2026-04-09 06:57:50,654 __main__ INFO End time: 2026-04-09 06:57:50
+
+============================================================
+Base Pipeline Verification
+============================================================
+  OK: data/human_v5/human_data_filtered.csv
+  OK: data/hallucinatory_quotient_scores.csv
+  Default Bayesian CSVs: 108
+  Figures: 252 PNGs
+
+============================================================
+Start: Thu Apr  9 06:16:21 AM AEST 2026
+End: Thu Apr  9 06:57:50 AM AEST 2026
+Exit code: 0
+Missing: 0
+JobID           Elapsed     MaxRSS  AllocCPUS      State 
+------------ ---------- ---------- ---------- ---------- 
+54670638       00:41:29                     4    RUNNING 
+54670638.ba+   00:41:29                     4    RUNNING 
+54670638.ex+   00:41:29                     4    RUNNING 
+============================================================
+STATUS: BASE PIPELINE COMPLETED SUCCESSFULLY

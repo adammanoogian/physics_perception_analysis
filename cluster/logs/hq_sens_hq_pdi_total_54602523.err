@@ -1,0 +1,2 @@
+2026-04-08 03:39:20.477232: F external/xla/xla/parse_flags_from_env.cc:224] Unknown flags in XLA_FLAGS: --xla_cpu_parallel_codegen_split_count=1  --xla_cpu_parallel_codegen_split_count=1 
+/var/spool/slurmd/job54602523/slurm_script: line 103: 42774 Aborted                 (core dumped) python scripts/pipeline/S06_01_bayesian_glmm_hq_outcome.py --outcome both --hq-variance --egress-mag --temporal --overlap --mass-size --hq-variant "$VARIANT" --nuts-sampler numpyro

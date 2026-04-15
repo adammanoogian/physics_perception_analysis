@@ -1,0 +1,2 @@
+max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass,condition
+1.0033497321021814,True,1519.0036937645136,True,2085.616691408562,True,0,True,temporal

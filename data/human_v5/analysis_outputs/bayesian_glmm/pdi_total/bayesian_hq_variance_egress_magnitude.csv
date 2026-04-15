@@ -1,0 +1,2 @@
+condition,parameter,mean,std,ci_2.5,ci_97.5,prob_positive,prob_negative,interpretation,credible,max_rhat,min_ess_bulk,min_ess_tail,n_divergences,convergence_note
+egress_magnitude,beta_sigma_hq,-0.06736819982784231,0.019765790087514983,-0.10644828549735232,-0.028483991382720366,0.000625,0.999375,Higher HQ = LESS variable,True,1.0030508346685105,1255.5122997041524,2208.7232253089373,0,

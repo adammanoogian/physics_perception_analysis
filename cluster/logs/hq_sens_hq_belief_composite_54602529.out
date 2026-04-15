@@ -1,0 +1,66 @@
+============================================================
+HQ Sensitivity: belief_composite
+============================================================
+Job ID: 54602529
+Node: m3s117
+CPUs: 4
+Variant: belief_composite
+Start: Wed Apr  8 03:33:11 AM AEST 2026
+============================================================
+Environment OK
+
+Running S06_01 --outcome both --hq-variance --hq-variant belief_composite
+Conditions: egress_magnitude, temporal, overlap, mass_size
+Started: Wed Apr  8 03:33:48 AM AEST 2026
+
+2026-04-08 03:33:51,159 __main__ INFO S06_01 BAYESIAN GLMM: HQ x Level -> ERROR (Normal likelihood)
+2026-04-08 03:33:51,160 __main__ INFO + HQ-DEPENDENT VARIANCE MODEL
+2026-04-08 03:33:51,160 __main__ INFO HQ VARIANT: belief_composite (sensitivity analysis)
+2026-04-08 03:33:51,160 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-08 03:33:51,160 __main__ INFO Loading data...
+2026-04-08 03:33:52,400 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-08 03:33:52,401 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - ERROR (Normal likelihood)
+2026-04-08 03:33:52,401 __main__ INFO Preparing data...
+2026-04-08 03:33:52,694 __main__ INFO Correlation belief_composite vs HQ_composite: r=0.918
+2026-04-08 03:33:52,699 __main__ INFO Trials: 1794, Participants: 120, Levels: 3
+2026-04-08 03:33:52,699 __main__ INFO Observed variance structure (error):
+2026-04-08 03:33:52,700 __main__ INFO |4.5|: Mean = 0.0060, SD = 0.0554, N = 683
+2026-04-08 03:33:52,701 __main__ INFO |7.5|: Mean = 0.0072, SD = 0.0716, N = 668
+2026-04-08 03:33:52,701 __main__ INFO |15|: Mean = 0.0023, SD = 0.0773, N = 443
+2026-04-08 03:33:52,701 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-08 03:33:52,772 __main__ INFO Sampling posterior...
+
+============================================================
+Output Verification
+============================================================
+  MISSING: error for egress_magnitude
+  MISSING: confidence for egress_magnitude
+  MISSING: variance for egress_magnitude
+  MISSING: error for temporal
+  MISSING: confidence for temporal
+  MISSING: variance for temporal
+  MISSING: error for overlap
+  MISSING: confidence for overlap
+  MISSING: variance for overlap
+  MISSING: error for mass_size
+  MISSING: confidence for mass_size
+  MISSING: variance for mass_size
+  Output dir: data/human_v5/analysis_outputs/bayesian_glmm/belief_composite
+  Files found: 0
+  Missing: 12
+
+============================================================
+JOB METRICS
+============================================================
+Variant: belief_composite
+Start: Wed Apr  8 03:33:11 AM AEST 2026
+End: Wed Apr  8 03:36:20 AM AEST 2026
+Exit code: 134
+
+JobID           Elapsed     MaxRSS  MaxVMSize  AllocCPUS      State 
+------------ ---------- ---------- ---------- ---------- ---------- 
+54602529       00:03:10                                4    RUNNING 
+54602529.ba+   00:03:10                                4    RUNNING 
+54602529.ex+   00:03:10                                4    RUNNING 
+============================================================
+STATUS: belief_composite FAILED (exit=134, missing=12)

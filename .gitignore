@@ -1,0 +1,75 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# Data files (large binary files)
+*.npy
+data/batch_data*.npy
+!data/task_v5/batch_data.npy
+
+
+# Claude Code configuration
+.claude/
+
+# Stack dumps
+*.stackdump
+
+# Temporary/backup files
+*_backup.*
+*_old.*
+figures_old/
+tmpclaude-*
+pipeline_run.log
+s06_*.log
+*.run.log
+
+# PsychoJS lib (belongs in experiment repo, not analysis)
+lib/
+
+# physicsTask (now a separate repo — pip install from GitHub)
+physicsTask/
+
+# Legacy/archived folders (not for public release)
+/_archive/
+data/v2/
+data/v4/
+figures/v2/
+figures/v4/
+figures/v5_legacy/
+figures/archive/
+figures/v5/_archive*/
+data/human_v5/archive/
+
+# Validation scripts and figures
+validation/
+figures/validation/
+scripts/validation/
+
+# Scripts archive
+scripts/analysis/_archive/
+pyExps/
+
+# GSD planning files
+.planning/

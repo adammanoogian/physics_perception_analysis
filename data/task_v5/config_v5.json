@@ -1,0 +1,251 @@
+{
+  "experiment_name": "physics_task_v5_slow_trials",
+  "design_type": "full_factorial",
+  "n_trials": 84,
+
+  "block_types": [
+    "michotte",
+    "michotte_angle",
+    "two_random"
+  ],
+
+  "condition_groups": [
+    {
+      "name": "control_natural_physics_start",
+      "description": "Control trials with natural physics at START (no manipulations, not randomized)",
+      "block_types": ["michotte", "michotte_angle", "two_random"],
+      "trials_per_block": 2,
+      "no_randomize": true,
+      "occlusion_type": "pre-collision_occlusion",
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {"values": [60, 75]}
+      }
+    },
+    {
+      "name": "overlap_only",
+      "description": "Spatial contact: 5 overlap × 2 trials = 10 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [0.75, 0.9, 1.0, 1.1, 1.25]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "egress_only",
+      "description": "Angular deviation manipulation: 7 egress × 3 trials = 21 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [-15.0, -7.5, -4.5, 0.0, 4.5, 7.5, 15.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 3,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "temporal_only",
+      "description": "Asynchrony: 5 temporal × 2 trials = 10 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [1, 2, 3, 4, 5]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "overlap_x_egress",
+      "description": "Overlap × Egress interaction: 4 combinations × 2 trials = 8 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [0.75, 1.25]},
+        "egress": {"values": [-15.0, 15.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "temporal_x_egress",
+      "description": "Temporal × Egress interaction: 4 combinations × 2 trials = 8 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [-15.0, 15.0]},
+        "temporal": {"values": [2, 5]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "size_x_mass",
+      "description": "Size × Mass interaction - EXPANDED with 2 reps (strongest effect from pilot data), size reduced from 1.4 to 1.3 to prevent wall bounces",
+      "block_types": ["two_random"],
+      "trials_per_combination": 2,
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [0.6, 1.0, 1.4]},
+        "size": {"values": [0.71, 1.0, 1.3]}
+      }
+    },
+    {
+      "name": "control_natural_physics_end",
+      "description": "Control trials with natural physics at END (no manipulations, not randomized)",
+      "block_types": ["michotte", "michotte_angle", "two_random"],
+      "trials_per_block": 2,
+      "no_randomize": true,
+      "occlusion_type": "pre-collision_occlusion",
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {"values": [60, 75]}
+      }
+    },
+    {
+      "name": "egress_only_slow",
+      "description": "Egress only at very slow speed (0.5): 7 egress × 1 trial = 7 trials (sampling from 5 angles without replacement)",
+      "block_types": ["michotte_angle"],
+      "fixed_speed_factor": 0.5,
+      "no_randomize": true,
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [-15.0, -7.5, -4.5, 0.0, 4.5, 7.5, 15.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 1,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "size_x_mass_slow",
+      "description": "Size × Mass at very slow speed (0.5): 3 mass levels × 1 size = 3 trials",
+      "block_types": ["two_random"],
+      "fixed_speed_factor": 0.5,
+      "no_randomize": true,
+      "trials_per_combination": 1,
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [0.6, 1.0, 1.4]},
+        "size": {"values": [1.0]}
+      }
+    }
+  ],
+
+  "simulation": {
+    "frameN": 300,
+    "max_retries": 3,
+    "seed": 42,
+    "reject_wall_bounces": true,
+    "speed_factors": [1.25, 1.77, 2.25],
+    "speed_balance": "33/33/33"
+  },
+
+  "output": {
+    "directory": "data/task_v5",
+    "save_batch_data": true,
+    "save_reduced_paths": true,
+    "save_full_paths": true,
+    "save_design_excel": true,
+    "save_failed_trials_log": true
+  },
+
+  "notes": {
+    "version": "v5_slow_trials",
+    "date_created": "2025-11-09",
+    "purpose": "Add slow speed trials (0.5) to test slow motion effects on perception",
+    "changes": [
+      "Added egress_only_slow: 7 trials with speed_factor=0.5",
+      "Added size_x_mass_slow: 3 trials with speed_factor=0.5",
+      "All slow trials placed at absolute end (after control_natural_physics_end)",
+      "All v4 trials (74) remain unchanged",
+      "Total trials increased from 74 to 84"
+    ],
+    "total_trials": 84,
+    "expected_duration_minutes": 21,
+    "trials_per_block": {
+      "michotte": "4",
+      "michotte_angle": "64",
+      "two_random": "16"
+    },
+    "breakdown": {
+      "control_natural_physics_start": "2 trials × 3 blocks = 6 trials [NO MANIPULATIONS, SHOWN FIRST]",
+      "overlap_only": "5 overlap × 2 trials = 10 trials [ANGLE SAMPLING: without replacement]",
+      "egress_only": "7 egress × 3 trials = 21 trials [ANGLE SAMPLING: without replacement]",
+      "temporal_only": "5 temporal × 2 trials = 10 trials [ANGLE SAMPLING: without replacement]",
+      "overlap_x_egress": "4 combinations × 2 trials = 8 trials [ANGLE SAMPLING: without replacement]",
+      "temporal_x_egress": "4 combinations × 2 trials = 8 trials [ANGLE SAMPLING: without replacement]",
+      "size_x_mass": "3×3 levels × 2 reps = 18 trials",
+      "control_natural_physics_end": "2 trials × 3 blocks = 6 trials [NO MANIPULATIONS, SHOWN LAST]",
+      "egress_only_slow": "7 egress × 1 trial = 7 trials [SLOW SPEED 0.5]",
+      "size_x_mass_slow": "3 mass × 1 size × 1 rep = 3 trials [SLOW SPEED 0.5]"
+    },
+    "power_analysis": {
+      "target_sample_size": "N=100-150",
+      "expected_effect_size": "r=0.25-0.30 (individual differences)",
+      "per_condition_reliability": "8-35 trials per condition → α>0.75",
+      "estimated_power": "80% to detect r=0.25 at N=120"
+    },
+    "speed_implementation": {
+      "standard_speeds": [1.25, 1.77, 2.25],
+      "slow_speed": 0.5,
+      "slow_speed_rationale": "Test if slower motion improves prediction accuracy or changes decision style"
+    }
+  }
+}

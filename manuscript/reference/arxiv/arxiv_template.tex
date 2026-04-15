@@ -1,0 +1,141 @@
+% arxiv_template.tex
+% Custom LaTeX template for Quarto → arXiv-style PDF output.
+% This replaces Quarto's default Pandoc template.
+% Pandoc variables are injected via $variable$ syntax.
+
+\documentclass{article}
+
+% ── Core packages ──────────────────────────────────────────────────────────────
+\usepackage{arxiv}            % arXiv style — upload arxiv.sty to project root
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Map Unicode Greek letters to LaTeX math equivalents (for pdflatex)
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+% Constrain all images to fit within text column (fixes Overfull for wide PNGs)
+\setkeys{Gin}{width=\linewidth,totalheight=\textheight,keepaspectratio}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{xfp}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{enumitem}
+% geometry already loaded by arxiv.sty — do not reload
+
+% ── Citations ──────────────────────────────────────────────────────────────────
+$if(natbib)$
+\usepackage{natbib}
+\bibliographystyle{$if(biblio-style)$$biblio-style$$else$unsrtnat$endif$}
+$endif$
+$if(biblatex)$
+\usepackage[$if(biblio-style)$style=$biblio-style$,$endif$$for(biblatexoptions)$$biblatexoptions$$sep$,$endfor$]{biblatex}
+$for(bibliography)$
+\addbibresource{$bibliography$}
+$endfor$
+$endif$
+
+% ── Cross-referencing ──────────────────────────────────────────────────────────
+\usepackage{hyperref}
+\usepackage{cleveref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue,
+  pdftitle={$title$},
+  pdfauthor={$for(by-author)$$by-author.name.literal$$sep$, $endfor$},
+}
+
+% ── Float spacing ─────────────────────────────────────────────────────────────
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+
+% ── Author block ──────────────────────────────────────────────────────────────
+\usepackage{authblk}
+\renewcommand\Authfont{\bfseries}
+\setlength{\affilsep}{0em}
+
+% ── ORCID icon ────────────────────────────────────────────────────────────────
+% Place orcid.pdf in manuscript/ for ORCID icons next to author names
+\newbox{\orcidbox}
+\IfFileExists{orcid.pdf}{%
+  \sbox{\orcidbox}{\includegraphics[scale=0.06]{orcid.pdf}}%
+}{%
+  \sbox{\orcidbox}{}% no icon if file missing
+}
+
+% ── Title / authors (injected by Quarto) ─────────────────────────────────────
+\title{$title$}
+
+$for(by-author)$
+\author[$for(by-author.affiliations)$$it.id$$sep$,$endfor$]{%
+  $if(by-author.orcid)$\href{https://orcid.org/$by-author.orcid$}{\usebox{\orcidbox}\hspace{1mm}}$endif$%
+  $by-author.name.literal$%
+  $if(by-author.email)$\thanks{\texttt{$by-author.email$}}$endif$%
+}
+$endfor$
+
+$for(by-affiliation)$
+\affil[$by-affiliation.id$]{$by-affiliation.name$}
+$endfor$
+
+% ── Pandoc internals ──────────────────────────────────────────────────────────
+$-- Required for Pandoc's table/figure output
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}  % Pandoc 3.x image wrapper
+
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+% ── Document ──────────────────────────────────────────────────────────────────
+\begin{document}
+\maketitle
+
+$if(abstract)$
+\begin{abstract}
+$abstract$
+\end{abstract}
+$endif$
+
+$if(keywords)$
+\keywords{$for(keywords)$$keywords$$sep$ \and $endfor$}
+$endif$
+
+$body$
+
+$if(natbib)$
+$if(bibliography)$
+\bibliography{$for(bibliography)$$bibliography$$sep$,$endfor$}
+$endif$
+$endif$
+
+$if(biblatex)$
+\printbibliography$if(biblio-title)$[title=$biblio-title$]$endif$
+$endif$
+
+\end{document}

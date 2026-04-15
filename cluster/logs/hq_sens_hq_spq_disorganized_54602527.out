@@ -1,0 +1,66 @@
+============================================================
+HQ Sensitivity: spq_disorganized
+============================================================
+Job ID: 54602527
+Node: m3s117
+CPUs: 4
+Variant: spq_disorganized
+Start: Wed Apr  8 03:33:11 AM AEST 2026
+============================================================
+Environment OK
+
+Running S06_01 --outcome both --hq-variance --hq-variant spq_disorganized
+Conditions: egress_magnitude, temporal, overlap, mass_size
+Started: Wed Apr  8 03:33:48 AM AEST 2026
+
+2026-04-08 03:33:51,158 __main__ INFO S06_01 BAYESIAN GLMM: HQ x Level -> ERROR (Normal likelihood)
+2026-04-08 03:33:51,158 __main__ INFO + HQ-DEPENDENT VARIANCE MODEL
+2026-04-08 03:33:51,158 __main__ INFO HQ VARIANT: spq_disorganized (sensitivity analysis)
+2026-04-08 03:33:51,159 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-08 03:33:51,159 __main__ INFO Loading data...
+2026-04-08 03:33:52,400 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-08 03:33:52,401 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - ERROR (Normal likelihood)
+2026-04-08 03:33:52,401 __main__ INFO Preparing data...
+2026-04-08 03:33:52,694 __main__ INFO Correlation spq_disorganized vs HQ_composite: r=0.581
+2026-04-08 03:33:52,698 __main__ INFO Trials: 1794, Participants: 120, Levels: 3
+2026-04-08 03:33:52,699 __main__ INFO Observed variance structure (error):
+2026-04-08 03:33:52,700 __main__ INFO |4.5|: Mean = 0.0060, SD = 0.0554, N = 683
+2026-04-08 03:33:52,700 __main__ INFO |7.5|: Mean = 0.0072, SD = 0.0716, N = 668
+2026-04-08 03:33:52,701 __main__ INFO |15|: Mean = 0.0023, SD = 0.0773, N = 443
+2026-04-08 03:33:52,701 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-08 03:33:52,772 __main__ INFO Sampling posterior...
+
+============================================================
+Output Verification
+============================================================
+  MISSING: error for egress_magnitude
+  MISSING: confidence for egress_magnitude
+  MISSING: variance for egress_magnitude
+  MISSING: error for temporal
+  MISSING: confidence for temporal
+  MISSING: variance for temporal
+  MISSING: error for overlap
+  MISSING: confidence for overlap
+  MISSING: variance for overlap
+  MISSING: error for mass_size
+  MISSING: confidence for mass_size
+  MISSING: variance for mass_size
+  Output dir: data/human_v5/analysis_outputs/bayesian_glmm/spq_disorganized
+  Files found: 0
+  Missing: 12
+
+============================================================
+JOB METRICS
+============================================================
+Variant: spq_disorganized
+Start: Wed Apr  8 03:33:11 AM AEST 2026
+End: Wed Apr  8 03:36:15 AM AEST 2026
+Exit code: 134
+
+JobID           Elapsed     MaxRSS  MaxVMSize  AllocCPUS      State 
+------------ ---------- ---------- ---------- ---------- ---------- 
+54602527       00:03:05                                4    RUNNING 
+54602527.ba+   00:03:05                                4    RUNNING 
+54602527.ex+   00:03:05                                4    RUNNING 
+============================================================
+STATUS: spq_disorganized FAILED (exit=134, missing=12)

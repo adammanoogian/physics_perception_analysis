@@ -1,0 +1,568 @@
+============================================================
+HQ Sensitivity: pc1_score
+============================================================
+Job ID: 54604353
+Node: m3k038
+CPUs: 4
+Variant: pc1_score
+Start: Wed Apr  8 04:56:59 AM AEST 2026
+============================================================
+Environment OK
+
+Running S06_01 --outcome both --hq-variance --hq-variant pc1_score
+Conditions: egress_magnitude, temporal, overlap, mass_size
+Started: Wed Apr  8 04:57:44 AM AEST 2026
+
+2026-04-08 04:57:47,774 __main__ INFO S06_01 BAYESIAN GLMM: HQ x Level -> ERROR (Normal likelihood)
+2026-04-08 04:57:47,775 __main__ INFO + HQ-DEPENDENT VARIANCE MODEL
+2026-04-08 04:57:47,775 __main__ INFO HQ VARIANT: pc1_score (sensitivity analysis)
+2026-04-08 04:57:47,775 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-08 04:57:47,775 __main__ INFO Loading data...
+2026-04-08 04:57:49,018 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-08 04:57:49,018 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - ERROR (Normal likelihood)
+2026-04-08 04:57:49,018 __main__ INFO Preparing data...
+2026-04-08 04:57:49,050 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.995
+2026-04-08 04:57:49,056 __main__ INFO Trials: 1794, Participants: 120, Levels: 3
+2026-04-08 04:57:49,056 __main__ INFO Observed variance structure (error):
+2026-04-08 04:57:49,057 __main__ INFO |4.5|: Mean = 0.0060, SD = 0.0554, N = 683
+2026-04-08 04:57:49,058 __main__ INFO |7.5|: Mean = 0.0072, SD = 0.0716, N = 668
+2026-04-08 04:57:49,059 __main__ INFO |15|: Mean = 0.0023, SD = 0.0773, N = 443
+2026-04-08 04:57:49,059 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-08 04:57:49,131 __main__ INFO Sampling posterior...
+2026-04-08 04:58:37,091 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 04:58:37,091 __main__ INFO Overall: PASS
+2026-04-08 04:58:37,092 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-08 04:58:37,092 __main__ INFO ESS bulk (min)      :  1041.65  (target: > 400)  [PASS]
+2026-04-08 04:58:37,092 __main__ INFO ESS tail (min)      :  1173.58  (target: > 400)  [PASS]
+2026-04-08 04:58:37,092 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 04:58:37,096 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-08 04:58:37,096 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 04:58:37,097 __main__ INFO |4.5|           +0.0013     [-0.0034, +0.0061]   70.9%
+2026-04-08 04:58:37,097 __main__ INFO |7.5|           -0.0001     [-0.0062, +0.0060]   49.6%
+2026-04-08 04:58:37,097 __main__ INFO |15|            +0.0069     [-0.0008, +0.0146]   96.0% *
+2026-04-08 04:58:37,097 __main__ INFO COMPARISON WITH OLS
+2026-04-08 04:58:37,097 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 04:58:37,097 __main__ INFO |4.5|                  0.328          70.9%          Yes
+2026-04-08 04:58:37,098 __main__ INFO |7.5|                  0.868          49.6%          Yes
+2026-04-08 04:58:37,098 __main__ INFO |15|                  0.012*          96.0%          Yes
+2026-04-08 04:58:37,136 __main__ INFO Saved error results for egress_magnitude
+2026-04-08 04:58:39,008 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/bayesian_summary.png
+2026-04-08 04:58:39,593 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_error_scatter.png
+2026-04-08 04:58:39,593 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Egress Magnitude (combined +/-)
+2026-04-08 04:58:39,593 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 04:58:39,632 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 04:58:57,649 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 04:58:57,649 __main__ INFO Overall: PASS
+2026-04-08 04:58:57,650 __main__ INFO R-hat (max)         :     1.01  (target: < 1.05)  [PASS]
+2026-04-08 04:58:57,650 __main__ INFO ESS bulk (min)      :   997.42  (target: > 400)  [PASS]
+2026-04-08 04:58:57,650 __main__ INFO ESS tail (min)      :   965.70  (target: > 400)  [PASS]
+2026-04-08 04:58:57,650 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 04:58:57,657 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 04:58:57,657 __main__ INFO beta_sigma_hq = +0.0984
+2026-04-08 04:58:57,658 __main__ INFO 95% CI: [+0.0672, +0.1313]
+2026-04-08 04:58:57,658 __main__ INFO P(beta > 0) = 100.0%
+2026-04-08 04:58:57,658 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-08 04:58:57,658 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-08 04:58:57,658 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 04:58:57,658 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 04:58:57,658 __main__ INFO |4.5|           0.047           0.057                1.22x   100.0% *
+2026-04-08 04:58:57,658 __main__ INFO |7.5|           0.064           0.077                1.22x   100.0% *
+2026-04-08 04:58:57,658 __main__ INFO |15|            0.069           0.085                1.22x   100.0% *
+2026-04-08 04:58:57,666 __main__ INFO Saved HQ-variance results for egress_magnitude
+2026-04-08 04:58:57,979 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_variance_posterior.png
+2026-04-08 04:58:58,188 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 04:58:59,863 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_variance_trace.png
+2026-04-08 04:58:59,871 __main__ INFO CONDITION: Temporal Delay (frames) - ERROR (Normal likelihood)
+2026-04-08 04:58:59,871 __main__ INFO Preparing data...
+2026-04-08 04:58:59,901 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.995
+2026-04-08 04:58:59,906 __main__ INFO Trials: 1133, Participants: 120, Levels: 5
+2026-04-08 04:58:59,906 __main__ INFO Observed variance structure (error):
+2026-04-08 04:58:59,907 __main__ INFO 1 frame: Mean = 0.0453, SD = 0.0599, N = 221
+2026-04-08 04:58:59,908 __main__ INFO 2 frames: Mean = 0.0437, SD = 0.0456, N = 229
+2026-04-08 04:58:59,909 __main__ INFO 3 frames: Mean = 0.0367, SD = 0.0371, N = 228
+2026-04-08 04:58:59,910 __main__ INFO 4 frames: Mean = 0.0343, SD = 0.0383, N = 229
+2026-04-08 04:58:59,910 __main__ INFO 5 frames: Mean = 0.0532, SD = 0.0625, N = 226
+2026-04-08 04:58:59,910 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-08 04:58:59,955 __main__ INFO Sampling posterior...
+2026-04-08 04:59:13,549 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 04:59:13,549 __main__ INFO Overall: PASS
+2026-04-08 04:59:13,549 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-08 04:59:13,549 __main__ INFO ESS bulk (min)      :  1998.83  (target: > 400)  [PASS]
+2026-04-08 04:59:13,549 __main__ INFO ESS tail (min)      :  3460.05  (target: > 400)  [PASS]
+2026-04-08 04:59:13,549 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 04:59:13,555 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-08 04:59:13,556 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 04:59:13,556 __main__ INFO 1 frame         +0.0101     [+0.0020, +0.0183]   99.2% *
+2026-04-08 04:59:13,556 __main__ INFO 2 frames        +0.0102     [+0.0028, +0.0175]   99.7% *
+2026-04-08 04:59:13,556 __main__ INFO 3 frames        +0.0095     [+0.0022, +0.0166]   99.4% *
+2026-04-08 04:59:13,556 __main__ INFO 4 frames        +0.0048     [-0.0017, +0.0113]   92.8%
+2026-04-08 04:59:13,557 __main__ INFO 5 frames        +0.0150     [+0.0070, +0.0229]   100.0% *
+2026-04-08 04:59:13,557 __main__ INFO COMPARISON WITH OLS
+2026-04-08 04:59:13,557 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 04:59:13,557 __main__ INFO 1 frame                0.051          99.2%           NO
+2026-04-08 04:59:13,557 __main__ INFO 2 frames              0.005*          99.7%          Yes
+2026-04-08 04:59:13,557 __main__ INFO 3 frames              0.001*          99.4%          Yes
+2026-04-08 04:59:13,557 __main__ INFO 4 frames               0.216          92.8%          Yes
+2026-04-08 04:59:13,557 __main__ INFO 5 frames              0.010*         100.0%          Yes
+2026-04-08 04:59:13,569 __main__ INFO Saved error results for temporal
+2026-04-08 04:59:15,137 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/bayesian_summary.png
+2026-04-08 04:59:16,122 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_error_scatter.png
+2026-04-08 04:59:16,123 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Temporal Delay (frames)
+2026-04-08 04:59:16,123 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 04:59:16,169 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 04:59:33,934 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 04:59:33,934 __main__ INFO Overall: PASS
+2026-04-08 04:59:33,934 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-08 04:59:33,934 __main__ INFO ESS bulk (min)      :  1638.47  (target: > 400)  [PASS]
+2026-04-08 04:59:33,934 __main__ INFO ESS tail (min)      :  2951.21  (target: > 400)  [PASS]
+2026-04-08 04:59:33,934 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 04:59:33,945 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 04:59:33,946 __main__ INFO beta_sigma_hq = +0.1773
+2026-04-08 04:59:33,946 __main__ INFO 95% CI: [+0.1323, +0.2232]
+2026-04-08 04:59:33,946 __main__ INFO P(beta > 0) = 100.0%
+2026-04-08 04:59:33,946 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-08 04:59:33,946 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-08 04:59:33,946 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 04:59:33,946 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 04:59:33,946 __main__ INFO 1 frame         0.037           0.053                1.43x   100.0% *
+2026-04-08 04:59:33,946 __main__ INFO 2 frames        0.029           0.041                1.43x   100.0% *
+2026-04-08 04:59:33,946 __main__ INFO 3 frames        0.029           0.042                1.43x   100.0% *
+2026-04-08 04:59:33,946 __main__ INFO 4 frames        0.022           0.031                1.43x   100.0% *
+2026-04-08 04:59:33,947 __main__ INFO 5 frames        0.036           0.051                1.43x   100.0% *
+2026-04-08 04:59:33,953 __main__ INFO Saved HQ-variance results for temporal
+2026-04-08 04:59:34,261 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_variance_posterior.png
+2026-04-08 04:59:34,504 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 04:59:36,002 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_variance_trace.png
+2026-04-08 04:59:36,003 __main__ INFO CONDITION: Overlap Ratio - ERROR (Normal likelihood)
+2026-04-08 04:59:36,004 __main__ INFO Preparing data...
+2026-04-08 04:59:36,014 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.995
+2026-04-08 04:59:36,019 __main__ INFO Trials: 897, Participants: 120, Levels: 4
+2026-04-08 04:59:36,019 __main__ INFO Observed variance structure (error):
+2026-04-08 04:59:36,020 __main__ INFO 0.75: Mean = 0.0350, SD = 0.0519, N = 223
+2026-04-08 04:59:36,021 __main__ INFO 0.90: Mean = 0.0430, SD = 0.0431, N = 218
+2026-04-08 04:59:36,022 __main__ INFO 1.10: Mean = 0.0353, SD = 0.0366, N = 227
+2026-04-08 04:59:36,022 __main__ INFO 1.25: Mean = 0.0355, SD = 0.0431, N = 229
+2026-04-08 04:59:36,022 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-08 04:59:36,062 __main__ INFO Sampling posterior...
+2026-04-08 04:59:47,768 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 04:59:47,768 __main__ INFO Overall: PASS
+2026-04-08 04:59:47,768 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-08 04:59:47,768 __main__ INFO ESS bulk (min)      :  2664.44  (target: > 400)  [PASS]
+2026-04-08 04:59:47,768 __main__ INFO ESS tail (min)      :  4257.12  (target: > 400)  [PASS]
+2026-04-08 04:59:47,768 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 04:59:47,773 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-08 04:59:47,773 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 04:59:47,774 __main__ INFO 0.75            +0.0038     [-0.0037, +0.0113]   83.8%
+2026-04-08 04:59:47,774 __main__ INFO 0.90            +0.0069     [-0.0001, +0.0138]   97.4% *
+2026-04-08 04:59:47,774 __main__ INFO 1.10            +0.0085     [+0.0025, +0.0144]   99.9% *
+2026-04-08 04:59:47,774 __main__ INFO 1.25            +0.0083     [+0.0016, +0.0148]   99.3% *
+2026-04-08 04:59:47,774 __main__ INFO COMPARISON WITH OLS
+2026-04-08 04:59:47,774 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 04:59:47,774 __main__ INFO 0.75                   0.300          83.8%          Yes
+2026-04-08 04:59:47,774 __main__ INFO 0.90                  0.034*          97.4%          Yes
+2026-04-08 04:59:47,774 __main__ INFO 1.10                  0.018*          99.9%          Yes
+2026-04-08 04:59:47,775 __main__ INFO 1.25                  0.020*          99.3%          Yes
+2026-04-08 04:59:47,787 __main__ INFO Saved error results for overlap
+2026-04-08 04:59:48,955 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/bayesian_summary.png
+2026-04-08 04:59:49,757 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_error_scatter.png
+2026-04-08 04:59:49,758 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Overlap Ratio
+2026-04-08 04:59:49,758 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 04:59:49,801 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 05:00:04,202 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:00:04,202 __main__ INFO Overall: PASS
+2026-04-08 05:00:04,202 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-08 05:00:04,202 __main__ INFO ESS bulk (min)      :  1800.31  (target: > 400)  [PASS]
+2026-04-08 05:00:04,202 __main__ INFO ESS tail (min)      :  3562.88  (target: > 400)  [PASS]
+2026-04-08 05:00:04,202 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 05:00:04,211 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 05:00:04,211 __main__ INFO beta_sigma_hq = +0.1059
+2026-04-08 05:00:04,211 __main__ INFO 95% CI: [+0.0602, +0.1531]
+2026-04-08 05:00:04,211 __main__ INFO P(beta > 0) = 100.0%
+2026-04-08 05:00:04,211 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-08 05:00:04,211 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-08 05:00:04,211 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 05:00:04,211 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 05:00:04,212 __main__ INFO 0.75            0.039           0.049                1.24x   100.0% *
+2026-04-08 05:00:04,212 __main__ INFO 0.90            0.032           0.039                1.24x   100.0% *
+2026-04-08 05:00:04,212 __main__ INFO 1.10            0.022           0.028                1.24x   100.0% *
+2026-04-08 05:00:04,212 __main__ INFO 1.25            0.029           0.035                1.24x   100.0% *
+2026-04-08 05:00:04,218 __main__ INFO Saved HQ-variance results for overlap
+2026-04-08 05:00:04,545 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_variance_posterior.png
+2026-04-08 05:00:04,768 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 05:00:06,530 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_variance_trace.png
+2026-04-08 05:00:06,531 __main__ INFO CONDITION: Mass Ratio - ERROR (Normal likelihood)
+2026-04-08 05:00:06,532 __main__ INFO Preparing data...
+2026-04-08 05:00:06,542 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.996
+2026-04-08 05:00:06,547 __main__ INFO Trials: 1240, Participants: 119, Levels: 3
+2026-04-08 05:00:06,547 __main__ INFO Observed variance structure (error):
+2026-04-08 05:00:06,548 __main__ INFO Light (0.6): Mean = 0.0532, SD = 0.1007, N = 336
+2026-04-08 05:00:06,549 __main__ INFO Balanced (1.0): Mean = -0.0134, SD = 0.1217, N = 457
+2026-04-08 05:00:06,550 __main__ INFO Heavy (1.4): Mean = -0.0678, SD = 0.1378, N = 447
+2026-04-08 05:00:06,550 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-08 05:00:06,587 __main__ INFO Sampling posterior...
+2026-04-08 05:00:18,177 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:00:18,177 __main__ INFO Overall: PASS
+2026-04-08 05:00:18,177 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-08 05:00:18,177 __main__ INFO ESS bulk (min)      :  1204.64  (target: > 400)  [PASS]
+2026-04-08 05:00:18,177 __main__ INFO ESS tail (min)      :  2631.49  (target: > 400)  [PASS]
+2026-04-08 05:00:18,177 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 05:00:18,181 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-08 05:00:18,181 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 05:00:18,182 __main__ INFO Light (0.6)     -0.0045     [-0.0241, +0.0153]   32.5%
+2026-04-08 05:00:18,182 __main__ INFO Balanced (1.0)  -0.0063     [-0.0251, +0.0128]   25.8%
+2026-04-08 05:00:18,182 __main__ INFO Heavy (1.4)     -0.0183     [-0.0378, +0.0013]   3.2% *
+2026-04-08 05:00:18,182 __main__ INFO COMPARISON WITH OLS
+2026-04-08 05:00:18,182 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 05:00:18,182 __main__ INFO Light (0.6)            0.614          32.5%          Yes
+2026-04-08 05:00:18,182 __main__ INFO Balanced (1.0)        0.011*          25.8%           NO
+2026-04-08 05:00:18,182 __main__ INFO Heavy (1.4)            0.094           3.2%          Yes
+2026-04-08 05:00:18,194 __main__ INFO Saved error results for mass_size
+2026-04-08 05:00:19,261 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/bayesian_summary.png
+2026-04-08 05:00:19,818 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_error_scatter.png
+2026-04-08 05:00:19,818 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Mass Ratio
+2026-04-08 05:00:19,818 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 05:00:19,855 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 05:00:34,202 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:00:34,202 __main__ INFO Overall: PASS
+2026-04-08 05:00:34,202 __main__ INFO R-hat (max)         :     1.01  (target: < 1.05)  [PASS]
+2026-04-08 05:00:34,202 __main__ INFO ESS bulk (min)      :  1131.53  (target: > 400)  [PASS]
+2026-04-08 05:00:34,202 __main__ INFO ESS tail (min)      :  2166.03  (target: > 400)  [PASS]
+2026-04-08 05:00:34,202 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 05:00:34,210 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 05:00:34,210 __main__ INFO beta_sigma_hq = +0.0763
+2026-04-08 05:00:34,210 __main__ INFO 95% CI: [+0.0369, +0.1168]
+2026-04-08 05:00:34,210 __main__ INFO P(beta > 0) = 100.0%
+2026-04-08 05:00:34,210 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-08 05:00:34,210 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-08 05:00:34,210 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 05:00:34,210 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 05:00:34,210 __main__ INFO Light (0.6)     0.073           0.085                1.17x   100.0% *
+2026-04-08 05:00:34,211 __main__ INFO Balanced (1.0)  0.072           0.084                1.17x   100.0% *
+2026-04-08 05:00:34,211 __main__ INFO Heavy (1.4)     0.080           0.093                1.17x   100.0% *
+2026-04-08 05:00:34,217 __main__ INFO Saved HQ-variance results for mass_size
+2026-04-08 05:00:34,548 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_variance_posterior.png
+2026-04-08 05:00:34,768 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 05:00:36,192 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_variance_trace.png
+2026-04-08 05:00:36,193 __main__ INFO FINAL SUMMARY: ALL CONDITIONS - ERROR (Normal)
+2026-04-08 05:00:36,195 __main__ INFO Condition            Level                OLS p    Bayes P(b>0)    Agree
+2026-04-08 05:00:36,196 __main__ INFO egress_magnitude     |4.5|                0.328           70.9%      Yes
+2026-04-08 05:00:36,196 __main__ INFO egress_magnitude     |7.5|                0.868           49.6%      Yes
+2026-04-08 05:00:36,196 __main__ INFO egress_magnitude     |15|                0.012*          96.0%*      Yes
+2026-04-08 05:00:36,196 __main__ INFO temporal             1 frame              0.051          99.2%*     DIFF
+2026-04-08 05:00:36,196 __main__ INFO temporal             2 frames            0.005*          99.7%*      Yes
+2026-04-08 05:00:36,196 __main__ INFO temporal             3 frames            0.001*          99.4%*      Yes
+2026-04-08 05:00:36,197 __main__ INFO temporal             4 frames             0.216           92.8%      Yes
+2026-04-08 05:00:36,197 __main__ INFO temporal             5 frames            0.010*         100.0%*      Yes
+2026-04-08 05:00:36,197 __main__ INFO overlap              0.75                 0.300           83.8%      Yes
+2026-04-08 05:00:36,197 __main__ INFO overlap              0.90                0.034*          97.4%*      Yes
+2026-04-08 05:00:36,197 __main__ INFO overlap              1.10                0.018*          99.9%*      Yes
+2026-04-08 05:00:36,197 __main__ INFO overlap              1.25                0.020*          99.3%*      Yes
+2026-04-08 05:00:36,197 __main__ INFO mass_size            Light (0.6)          0.614           32.5%      Yes
+2026-04-08 05:00:36,197 __main__ INFO mass_size            Balanced (1.0)      0.011*           25.8%     DIFF
+2026-04-08 05:00:36,198 __main__ INFO mass_size            Heavy (1.4)          0.094            3.2%      Yes
+2026-04-08 05:00:36,200 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/pc1_score/bayesian_all_conditions_summary.csv
+2026-04-08 05:00:36,200 __main__ INFO HQ-DEPENDENT VARIANCE SUMMARY
+2026-04-08 05:00:36,200 __main__ INFO Condition              beta_sigma_hq                    95% CI      P(>0)   Credible
+2026-04-08 05:00:36,200 __main__ INFO egress_magnitude     +0.0984 [+0.067, +0.131]     100.0%        YES
+2026-04-08 05:00:36,200 __main__ INFO temporal             +0.1773 [+0.132, +0.223]     100.0%        YES
+2026-04-08 05:00:36,200 __main__ INFO overlap              +0.1059 [+0.060, +0.153]     100.0%        YES
+2026-04-08 05:00:36,200 __main__ INFO mass_size            +0.0763 [+0.037, +0.117]     100.0%        YES
+2026-04-08 05:00:36,200 __main__ INFO INTERPRETATION
+2026-04-08 05:00:36,200 __main__ INFO 4/4 conditions show CREDIBLE positive HQ-variance relationship
+2026-04-08 05:00:36,200 __main__ INFO -> High-HQ individuals have MORE variable responses (confirms frequentist r=+.28)
+2026-04-08 05:00:36,200 __main__ INFO Done!
+2026-04-08 05:00:36,205 __main__ INFO S06_01 BAYESIAN GLMM: HQ x Level -> CONFIDENCE (Normal likelihood)
+2026-04-08 05:00:36,205 __main__ INFO + HQ-DEPENDENT VARIANCE MODEL
+2026-04-08 05:00:36,205 __main__ INFO HQ VARIANT: pc1_score (sensitivity analysis)
+2026-04-08 05:00:36,205 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-08 05:00:36,205 __main__ INFO Loading data...
+2026-04-08 05:00:37,305 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-08 05:00:37,306 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - CONFIDENCE (Normal likelihood)
+2026-04-08 05:00:37,306 __main__ INFO Preparing data...
+2026-04-08 05:00:37,358 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.995
+2026-04-08 05:00:37,363 __main__ INFO Trials: 1794, Participants: 120, Levels: 3
+2026-04-08 05:00:37,363 __main__ INFO Observed variance structure (confidence):
+2026-04-08 05:00:37,364 __main__ INFO |4.5|: Mean = 0.8936, SD = 0.1920, N = 683
+2026-04-08 05:00:37,365 __main__ INFO |7.5|: Mean = 0.8751, SD = 0.2126, N = 668
+2026-04-08 05:00:37,366 __main__ INFO |15|: Mean = 0.8549, SD = 0.2397, N = 443
+2026-04-08 05:00:37,366 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-08 05:00:37,401 __main__ INFO Sampling posterior...
+2026-04-08 05:00:50,346 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:00:50,347 __main__ INFO Overall: PASS
+2026-04-08 05:00:50,347 __main__ INFO R-hat (max)         :     1.01  (target: < 1.01)  [PASS]
+2026-04-08 05:00:50,347 __main__ INFO ESS bulk (min)      :  1454.11  (target: > 400)  [PASS]
+2026-04-08 05:00:50,347 __main__ INFO ESS tail (min)      :  2913.71  (target: > 400)  [PASS]
+2026-04-08 05:00:50,347 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 05:00:50,351 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-08 05:00:50,351 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 05:00:50,351 __main__ INFO |4.5|           +0.0272     [+0.0006, +0.0529]   97.7% *
+2026-04-08 05:00:50,352 __main__ INFO |7.5|           +0.0324     [+0.0056, +0.0588]   99.0% *
+2026-04-08 05:00:50,352 __main__ INFO |15|            +0.0194     [-0.0115, +0.0498]   89.1%
+2026-04-08 05:00:50,352 __main__ INFO COMPARISON WITH OLS
+2026-04-08 05:00:50,352 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 05:00:50,352 __main__ INFO |4.5|                 0.044*          97.7%          Yes
+2026-04-08 05:00:50,352 __main__ INFO |7.5|                 0.020*          99.0%          Yes
+2026-04-08 05:00:50,352 __main__ INFO |15|                   0.168          89.1%          Yes
+2026-04-08 05:00:50,364 __main__ INFO Saved confidence results for egress_magnitude
+2026-04-08 05:00:51,402 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/bayesian_confidence_summary.png
+2026-04-08 05:00:51,989 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_confidence_scatter.png
+2026-04-08 05:00:51,990 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Egress Magnitude (combined +/-)
+2026-04-08 05:00:51,990 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 05:00:52,028 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 05:01:09,056 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:01:09,056 __main__ INFO Overall: PASS
+2026-04-08 05:01:09,056 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-08 05:01:09,056 __main__ INFO ESS bulk (min)      :   994.82  (target: > 400)  [PASS]
+2026-04-08 05:01:09,056 __main__ INFO ESS tail (min)      :  1899.66  (target: > 400)  [PASS]
+2026-04-08 05:01:09,056 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 05:01:09,063 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 05:01:09,064 __main__ INFO beta_sigma_hq = -0.0992
+2026-04-08 05:01:09,064 __main__ INFO 95% CI: [-0.1401, -0.0578]
+2026-04-08 05:01:09,064 __main__ INFO P(beta > 0) = 0.0%
+2026-04-08 05:01:09,064 __main__ INFO Interpretation: Higher-HQ individuals have LESS variable responses
+2026-04-08 05:01:09,064 __main__ INFO Evidence: CREDIBLE negative effect (challenges frequentist r=+.28)
+2026-04-08 05:01:09,064 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 05:01:09,064 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 05:01:09,064 __main__ INFO |4.5|           0.151           0.124                0.82x       0.0%
+2026-04-08 05:01:09,064 __main__ INFO |7.5|           0.161           0.132                0.82x       0.0%
+2026-04-08 05:01:09,065 __main__ INFO |15|            0.223           0.183                0.82x       0.0%
+2026-04-08 05:01:09,071 __main__ INFO Saved HQ-variance results for egress_magnitude
+2026-04-08 05:01:09,811 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_variance_posterior.png
+2026-04-08 05:01:10,028 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 05:01:11,358 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/pc1_score/hq_variance_trace.png
+2026-04-08 05:01:11,359 __main__ INFO CONDITION: Temporal Delay (frames) - CONFIDENCE (Normal likelihood)
+2026-04-08 05:01:11,360 __main__ INFO Preparing data...
+2026-04-08 05:01:11,409 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.995
+2026-04-08 05:01:11,414 __main__ INFO Trials: 1133, Participants: 120, Levels: 5
+2026-04-08 05:01:11,414 __main__ INFO Observed variance structure (confidence):
+2026-04-08 05:01:11,415 __main__ INFO 1 frame: Mean = 0.8763, SD = 0.2172, N = 221
+2026-04-08 05:01:11,416 __main__ INFO 2 frames: Mean = 0.8995, SD = 0.1660, N = 229
+2026-04-08 05:01:11,417 __main__ INFO 3 frames: Mean = 0.8870, SD = 0.2063, N = 228
+2026-04-08 05:01:11,418 __main__ INFO 4 frames: Mean = 0.8283, SD = 0.2854, N = 229
+2026-04-08 05:01:11,418 __main__ INFO 5 frames: Mean = 0.8403, SD = 0.2573, N = 226
+2026-04-08 05:01:11,418 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-08 05:01:11,464 __main__ INFO Sampling posterior...
+2026-04-08 05:01:23,773 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:01:23,773 __main__ INFO Overall: PASS
+2026-04-08 05:01:23,773 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-08 05:01:23,773 __main__ INFO ESS bulk (min)      :  2452.35  (target: > 400)  [PASS]
+2026-04-08 05:01:23,773 __main__ INFO ESS tail (min)      :  3691.20  (target: > 400)  [PASS]
+2026-04-08 05:01:23,773 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 05:01:23,779 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-08 05:01:23,780 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 05:01:23,780 __main__ INFO 1 frame         +0.0274     [-0.0063, +0.0620]   94.4%
+2026-04-08 05:01:23,780 __main__ INFO 2 frames        +0.0227     [-0.0066, +0.0526]   93.5%
+2026-04-08 05:01:23,780 __main__ INFO 3 frames        +0.0239     [-0.0082, +0.0553]   93.4%
+2026-04-08 05:01:23,780 __main__ INFO 4 frames        +0.0424     [+0.0048, +0.0789]   98.8% *
+2026-04-08 05:01:23,781 __main__ INFO 5 frames        +0.0263     [-0.0084, +0.0613]   92.7%
+2026-04-08 05:01:23,781 __main__ INFO COMPARISON WITH OLS
+2026-04-08 05:01:23,781 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 05:01:23,781 __main__ INFO 1 frame                0.100          94.4%          Yes
+2026-04-08 05:01:23,781 __main__ INFO 2 frames               0.150          93.5%          Yes
+2026-04-08 05:01:23,781 __main__ INFO 3 frames               0.080          93.4%          Yes
+2026-04-08 05:01:23,781 __main__ INFO 4 frames               0.120          98.8%           NO
+2026-04-08 05:01:23,781 __main__ INFO 5 frames               0.090          92.7%          Yes
+2026-04-08 05:01:23,794 __main__ INFO Saved confidence results for temporal
+2026-04-08 05:01:25,102 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/bayesian_confidence_summary.png
+2026-04-08 05:01:26,559 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_confidence_scatter.png
+2026-04-08 05:01:26,560 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Temporal Delay (frames)
+2026-04-08 05:01:26,560 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 05:01:26,607 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 05:01:42,967 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:01:42,967 __main__ INFO Overall: PASS
+2026-04-08 05:01:42,967 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-08 05:01:42,967 __main__ INFO ESS bulk (min)      :  2007.18  (target: > 400)  [PASS]
+2026-04-08 05:01:42,967 __main__ INFO ESS tail (min)      :  3181.72  (target: > 400)  [PASS]
+2026-04-08 05:01:42,967 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 05:01:42,978 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 05:01:42,978 __main__ INFO beta_sigma_hq = -0.0864
+2026-04-08 05:01:42,979 __main__ INFO 95% CI: [-0.1359, -0.0374]
+2026-04-08 05:01:42,979 __main__ INFO P(beta > 0) = 0.0%
+2026-04-08 05:01:42,979 __main__ INFO Interpretation: Higher-HQ individuals have LESS variable responses
+2026-04-08 05:01:42,979 __main__ INFO Evidence: CREDIBLE negative effect (challenges frequentist r=+.28)
+2026-04-08 05:01:42,979 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 05:01:42,979 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 05:01:42,979 __main__ INFO 1 frame         0.192           0.162                0.84x       0.0%
+2026-04-08 05:01:42,979 __main__ INFO 2 frames        0.127           0.107                0.84x       0.0%
+2026-04-08 05:01:42,979 __main__ INFO 3 frames        0.165           0.139                0.84x       0.0%
+2026-04-08 05:01:42,980 __main__ INFO 4 frames        0.229           0.192                0.84x       0.0%
+2026-04-08 05:01:42,980 __main__ INFO 5 frames        0.199           0.167                0.84x       0.0%
+2026-04-08 05:01:42,986 __main__ INFO Saved HQ-variance results for temporal
+2026-04-08 05:01:43,317 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_variance_posterior.png
+2026-04-08 05:01:43,560 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 05:01:45,077 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/pc1_score/hq_variance_trace.png
+2026-04-08 05:01:45,078 __main__ INFO CONDITION: Overlap Ratio - CONFIDENCE (Normal likelihood)
+2026-04-08 05:01:45,079 __main__ INFO Preparing data...
+2026-04-08 05:01:45,129 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.995
+2026-04-08 05:01:45,134 __main__ INFO Trials: 897, Participants: 120, Levels: 4
+2026-04-08 05:01:45,134 __main__ INFO Observed variance structure (confidence):
+2026-04-08 05:01:45,135 __main__ INFO 0.75: Mean = 0.9002, SD = 0.1914, N = 223
+2026-04-08 05:01:45,136 __main__ INFO 0.90: Mean = 0.8863, SD = 0.2081, N = 218
+2026-04-08 05:01:45,137 __main__ INFO 1.10: Mean = 0.8725, SD = 0.2269, N = 227
+2026-04-08 05:01:45,138 __main__ INFO 1.25: Mean = 0.8964, SD = 0.1931, N = 229
+2026-04-08 05:01:45,138 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-08 05:01:45,178 __main__ INFO Sampling posterior...
+2026-04-08 05:01:56,215 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:01:56,215 __main__ INFO Overall: PASS
+2026-04-08 05:01:56,215 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-08 05:01:56,215 __main__ INFO ESS bulk (min)      :  3163.87  (target: > 400)  [PASS]
+2026-04-08 05:01:56,215 __main__ INFO ESS tail (min)      :  4073.79  (target: > 400)  [PASS]
+2026-04-08 05:01:56,215 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 05:01:56,220 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-08 05:01:56,220 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 05:01:56,221 __main__ INFO 0.75            +0.0134     [-0.0171, +0.0443]   80.6%
+2026-04-08 05:01:56,221 __main__ INFO 0.90            +0.0367     [+0.0056, +0.0685]   98.9% *
+2026-04-08 05:01:56,221 __main__ INFO 1.10            +0.0190     [-0.0133, +0.0510]   87.6%
+2026-04-08 05:01:56,221 __main__ INFO 1.25            +0.0261     [-0.0025, +0.0546]   96.4% *
+2026-04-08 05:01:56,221 __main__ INFO COMPARISON WITH OLS
+2026-04-08 05:01:56,221 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 05:01:56,221 __main__ INFO 0.75                   0.200          80.6%          Yes
+2026-04-08 05:01:56,222 __main__ INFO 0.90                  0.034*          98.9%          Yes
+2026-04-08 05:01:56,222 __main__ INFO 1.10                   0.150          87.6%          Yes
+2026-04-08 05:01:56,222 __main__ INFO 1.25                   0.100          96.4%           NO
+2026-04-08 05:01:56,234 __main__ INFO Saved confidence results for overlap
+2026-04-08 05:01:57,435 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/bayesian_confidence_summary.png
+2026-04-08 05:01:58,207 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_confidence_scatter.png
+2026-04-08 05:01:58,208 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Overlap Ratio
+2026-04-08 05:01:58,208 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 05:01:58,250 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 05:02:14,522 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:02:14,522 __main__ INFO Overall: PASS
+2026-04-08 05:02:14,522 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-08 05:02:14,522 __main__ INFO ESS bulk (min)      :  1918.50  (target: > 400)  [PASS]
+2026-04-08 05:02:14,522 __main__ INFO ESS tail (min)      :  4075.10  (target: > 400)  [PASS]
+2026-04-08 05:02:14,522 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 05:02:14,531 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 05:02:14,531 __main__ INFO beta_sigma_hq = -0.1178
+2026-04-08 05:02:14,531 __main__ INFO 95% CI: [-0.1702, -0.0658]
+2026-04-08 05:02:14,532 __main__ INFO P(beta > 0) = 0.0%
+2026-04-08 05:02:14,532 __main__ INFO Interpretation: Higher-HQ individuals have LESS variable responses
+2026-04-08 05:02:14,532 __main__ INFO Evidence: CREDIBLE negative effect (challenges frequentist r=+.28)
+2026-04-08 05:02:14,532 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 05:02:14,532 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 05:02:14,532 __main__ INFO 0.75            0.167           0.132                0.79x       0.0%
+2026-04-08 05:02:14,532 __main__ INFO 0.90            0.175           0.138                0.79x       0.0%
+2026-04-08 05:02:14,532 __main__ INFO 1.10            0.197           0.155                0.79x       0.0%
+2026-04-08 05:02:14,532 __main__ INFO 1.25            0.135           0.107                0.79x       0.0%
+2026-04-08 05:02:14,539 __main__ INFO Saved HQ-variance results for overlap
+2026-04-08 05:02:14,852 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_variance_posterior.png
+2026-04-08 05:02:15,072 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 05:02:16,583 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/pc1_score/hq_variance_trace.png
+2026-04-08 05:02:16,584 __main__ INFO CONDITION: Mass Ratio - CONFIDENCE (Normal likelihood)
+2026-04-08 05:02:16,585 __main__ INFO Preparing data...
+2026-04-08 05:02:16,636 __main__ INFO Correlation pc1_score vs HQ_composite: r=0.996
+2026-04-08 05:02:16,641 __main__ INFO Trials: 1240, Participants: 119, Levels: 3
+2026-04-08 05:02:16,641 __main__ INFO Observed variance structure (confidence):
+2026-04-08 05:02:16,642 __main__ INFO Light (0.6): Mean = 0.5042, SD = 0.4025, N = 336
+2026-04-08 05:02:16,643 __main__ INFO Balanced (1.0): Mean = 0.5813, SD = 0.3937, N = 457
+2026-04-08 05:02:16,644 __main__ INFO Heavy (1.4): Mean = 0.5625, SD = 0.3959, N = 447
+2026-04-08 05:02:16,644 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-08 05:02:16,678 __main__ INFO Sampling posterior...
+2026-04-08 05:02:27,716 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:02:27,716 __main__ INFO Overall: PASS
+2026-04-08 05:02:27,716 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-08 05:02:27,716 __main__ INFO ESS bulk (min)      :  1068.65  (target: > 400)  [PASS]
+2026-04-08 05:02:27,716 __main__ INFO ESS tail (min)      :  2293.14  (target: > 400)  [PASS]
+2026-04-08 05:02:27,716 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-08 05:02:27,720 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-08 05:02:27,721 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-08 05:02:27,721 __main__ INFO Light (0.6)     -0.0180     [-0.0770, +0.0403]   27.6%
+2026-04-08 05:02:27,721 __main__ INFO Balanced (1.0)  -0.0183     [-0.0770, +0.0409]   27.5%
+2026-04-08 05:02:27,721 __main__ INFO Heavy (1.4)     +0.0064     [-0.0517, +0.0646]   58.5%
+2026-04-08 05:02:27,721 __main__ INFO COMPARISON WITH OLS
+2026-04-08 05:02:27,721 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-08 05:02:27,721 __main__ INFO Light (0.6)            0.500          27.6%          Yes
+2026-04-08 05:02:27,722 __main__ INFO Balanced (1.0)         0.300          27.5%          Yes
+2026-04-08 05:02:27,722 __main__ INFO Heavy (1.4)            0.400          58.5%          Yes
+2026-04-08 05:02:27,734 __main__ INFO Saved confidence results for mass_size
+2026-04-08 05:02:28,831 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/bayesian_confidence_summary.png
+2026-04-08 05:02:29,384 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_confidence_scatter.png
+2026-04-08 05:02:29,384 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Mass Ratio
+2026-04-08 05:02:29,384 __main__ INFO Building HQ-dependent variance model...
+2026-04-08 05:02:29,421 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-08 05:02:43,797 __main__ INFO MCMC DIAGNOSTICS
+2026-04-08 05:02:43,797 __main__ INFO Overall: PASS
+2026-04-08 05:02:43,797 __main__ INFO R-hat (max)         :     1.01  (target: < 1.05)  [PASS]
+2026-04-08 05:02:43,797 __main__ INFO ESS bulk (min)      :   853.33  (target: > 400)  [PASS]
+2026-04-08 05:02:43,797 __main__ INFO ESS tail (min)      :  1396.20  (target: > 400)  [PASS]
+2026-04-08 05:02:43,797 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-08 05:02:43,804 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-08 05:02:43,805 __main__ INFO beta_sigma_hq = +0.0395
+2026-04-08 05:02:43,805 __main__ INFO 95% CI: [+0.0020, +0.0781]
+2026-04-08 05:02:43,805 __main__ INFO P(beta > 0) = 98.1%
+2026-04-08 05:02:43,805 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-08 05:02:43,805 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-08 05:02:43,805 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-08 05:02:43,805 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-08 05:02:43,805 __main__ INFO Light (0.6)     0.225           0.243                1.08x    98.1% *
+2026-04-08 05:02:43,805 __main__ INFO Balanced (1.0)  0.268           0.290                1.08x    98.1% *
+2026-04-08 05:02:43,806 __main__ INFO Heavy (1.4)     0.210           0.227                1.08x    98.1% *
+2026-04-08 05:02:43,812 __main__ INFO Saved HQ-variance results for mass_size
+2026-04-08 05:02:44,139 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_variance_posterior.png
+2026-04-08 05:02:44,365 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_variance_sigma_by_hq.png
+2026-04-08 05:02:45,777 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/pc1_score/hq_variance_trace.png
+2026-04-08 05:02:45,778 __main__ INFO FINAL SUMMARY: ALL CONDITIONS - CONFIDENCE (Normal)
+2026-04-08 05:02:45,780 __main__ INFO Condition            Level                OLS p    Bayes P(b>0)    Agree
+2026-04-08 05:02:45,781 __main__ INFO egress_magnitude     |4.5|               0.044*          97.7%*      Yes
+2026-04-08 05:02:45,781 __main__ INFO egress_magnitude     |7.5|               0.020*          99.0%*      Yes
+2026-04-08 05:02:45,781 __main__ INFO egress_magnitude     |15|                 0.168           89.1%      Yes
+2026-04-08 05:02:45,781 __main__ INFO temporal             1 frame              0.100           94.4%      Yes
+2026-04-08 05:02:45,781 __main__ INFO temporal             2 frames             0.150           93.5%      Yes
+2026-04-08 05:02:45,781 __main__ INFO temporal             3 frames             0.080           93.4%      Yes
+2026-04-08 05:02:45,782 __main__ INFO temporal             4 frames             0.120          98.8%*     DIFF
+2026-04-08 05:02:45,782 __main__ INFO temporal             5 frames             0.090           92.7%      Yes
+2026-04-08 05:02:45,782 __main__ INFO overlap              0.75                 0.200           80.6%      Yes
+2026-04-08 05:02:45,782 __main__ INFO overlap              0.90                0.034*          98.9%*      Yes
+2026-04-08 05:02:45,782 __main__ INFO overlap              1.10                 0.150           87.6%      Yes
+2026-04-08 05:02:45,782 __main__ INFO overlap              1.25                 0.100          96.4%*     DIFF
+2026-04-08 05:02:45,782 __main__ INFO mass_size            Light (0.6)          0.500           27.6%      Yes
+2026-04-08 05:02:45,783 __main__ INFO mass_size            Balanced (1.0)       0.300           27.5%      Yes
+2026-04-08 05:02:45,783 __main__ INFO mass_size            Heavy (1.4)          0.400           58.5%      Yes
+2026-04-08 05:02:45,785 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/pc1_score/bayesian_confidence_all_conditions_summary.csv
+2026-04-08 05:02:45,785 __main__ INFO HQ-DEPENDENT VARIANCE SUMMARY
+2026-04-08 05:02:45,785 __main__ INFO Condition              beta_sigma_hq                    95% CI      P(>0)   Credible
+2026-04-08 05:02:45,785 __main__ INFO egress_magnitude     -0.0992 [-0.140, -0.058]       0.0%        YES
+2026-04-08 05:02:45,786 __main__ INFO temporal             -0.0864 [-0.136, -0.037]       0.0%        YES
+2026-04-08 05:02:45,786 __main__ INFO overlap              -0.1178 [-0.170, -0.066]       0.0%        YES
+2026-04-08 05:02:45,786 __main__ INFO mass_size            +0.0395 [+0.002, +0.078]      98.1%        YES
+2026-04-08 05:02:45,786 __main__ INFO INTERPRETATION
+2026-04-08 05:02:45,786 __main__ INFO 1/4 conditions show CREDIBLE positive HQ-variance relationship
+2026-04-08 05:02:45,786 __main__ INFO -> High-HQ individuals have MORE variable responses (confirms frequentist r=+.28)
+2026-04-08 05:02:45,786 __main__ INFO Done!
+2026-04-08 05:02:45,791 __main__ INFO CROSS-CONDITION FOREST PLOT
+Forest plot data loaded:
+  HQ->Error: 23 rows
+  HQ->Confidence: 23 rows
+  Error x HQ->Confidence: 15 rows
+Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/bayesian_forest_plot_all_analyses.png
+
+============================================================
+Output Verification
+============================================================
+  MISSING: error for egress_magnitude
+  MISSING: confidence for egress_magnitude
+  MISSING: error for temporal
+  MISSING: confidence for temporal
+  MISSING: error for overlap
+  MISSING: confidence for overlap
+  MISSING: error for mass_size
+  MISSING: confidence for mass_size
+  Output dir: data/human_v5/analysis_outputs/bayesian_glmm/pc1_score
+  Files found: 34
+  Missing: 8
+
+============================================================
+JOB METRICS
+============================================================
+Variant: pc1_score
+Start: Wed Apr  8 04:56:59 AM AEST 2026
+End: Wed Apr  8 05:02:50 AM AEST 2026
+Exit code: 0
+
+JobID           Elapsed     MaxRSS  MaxVMSize  AllocCPUS      State 
+------------ ---------- ---------- ---------- ---------- ---------- 
+54604353       00:05:53                                4    RUNNING 
+54604353.ba+   00:05:53                                4    RUNNING 
+54604353.ex+   00:05:53                                4    RUNNING 
+============================================================
+STATUS: pc1_score FAILED (exit=0, missing=8)

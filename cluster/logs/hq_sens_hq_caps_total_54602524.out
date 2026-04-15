@@ -1,0 +1,66 @@
+============================================================
+HQ Sensitivity: caps_total
+============================================================
+Job ID: 54602524
+Node: m3e101
+CPUs: 4
+Variant: caps_total
+Start: Wed Apr  8 03:33:12 AM AEST 2026
+============================================================
+Environment OK
+
+Running S06_01 --outcome both --hq-variance --hq-variant caps_total
+Conditions: egress_magnitude, temporal, overlap, mass_size
+Started: Wed Apr  8 03:33:52 AM AEST 2026
+
+2026-04-08 03:33:55,097 __main__ INFO S06_01 BAYESIAN GLMM: HQ x Level -> ERROR (Normal likelihood)
+2026-04-08 03:33:55,097 __main__ INFO + HQ-DEPENDENT VARIANCE MODEL
+2026-04-08 03:33:55,097 __main__ INFO HQ VARIANT: caps_total (sensitivity analysis)
+2026-04-08 03:33:55,097 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-08 03:33:55,097 __main__ INFO Loading data...
+2026-04-08 03:33:56,236 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-08 03:33:56,236 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - ERROR (Normal likelihood)
+2026-04-08 03:33:56,236 __main__ INFO Preparing data...
+2026-04-08 03:33:56,453 __main__ INFO Correlation caps_total vs HQ_composite: r=0.914
+2026-04-08 03:33:56,456 __main__ INFO Trials: 1794, Participants: 120, Levels: 3
+2026-04-08 03:33:56,456 __main__ INFO Observed variance structure (error):
+2026-04-08 03:33:56,456 __main__ INFO |4.5|: Mean = 0.0060, SD = 0.0554, N = 683
+2026-04-08 03:33:56,457 __main__ INFO |7.5|: Mean = 0.0072, SD = 0.0716, N = 668
+2026-04-08 03:33:56,457 __main__ INFO |15|: Mean = 0.0023, SD = 0.0773, N = 443
+2026-04-08 03:33:56,457 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-08 03:33:56,524 __main__ INFO Sampling posterior...
+
+============================================================
+Output Verification
+============================================================
+  MISSING: error for egress_magnitude
+  MISSING: confidence for egress_magnitude
+  MISSING: variance for egress_magnitude
+  MISSING: error for temporal
+  MISSING: confidence for temporal
+  MISSING: variance for temporal
+  MISSING: error for overlap
+  MISSING: confidence for overlap
+  MISSING: variance for overlap
+  MISSING: error for mass_size
+  MISSING: confidence for mass_size
+  MISSING: variance for mass_size
+  Output dir: data/human_v5/analysis_outputs/bayesian_glmm/caps_total
+  Files found: 0
+  Missing: 12
+
+============================================================
+JOB METRICS
+============================================================
+Variant: caps_total
+Start: Wed Apr  8 03:33:12 AM AEST 2026
+End: Wed Apr  8 03:38:36 AM AEST 2026
+Exit code: 134
+
+JobID           Elapsed     MaxRSS  MaxVMSize  AllocCPUS      State 
+------------ ---------- ---------- ---------- ---------- ---------- 
+54602524       00:05:26                                4    RUNNING 
+54602524.ba+   00:05:26                                4    RUNNING 
+54602524.ex+   00:05:26                                4    RUNNING 
+============================================================
+STATUS: caps_total FAILED (exit=134, missing=12)

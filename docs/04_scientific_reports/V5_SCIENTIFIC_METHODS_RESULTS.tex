@@ -1,0 +1,2314 @@
+% Physics Prediction and Psychotic-Like Experiences: Methods and Results
+% LaTeX Document for Overleaf
+% Analysis Version: V5 (Full Dataset)
+% Date: January 2026
+
+\documentclass[12pt, a4paper]{article}
+
+% ===== PACKAGES =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% ===== DOCUMENT SETTINGS =====
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+\onehalfspacing
+
+% ===== FLOAT SPACING =====
+% Reduce excessive space around figures and tables
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}      % Space above/below in-text floats
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}       % Space between consecutive floats
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}  % Space between float and text
+\setlength{\abovecaptionskip}{5pt}                  % Space above captions
+\setlength{\belowcaptionskip}{0pt}                  % Space below captions
+
+% ===== CUSTOM COMMANDS =====
+\newcommand{\etal}{\textit{et al.}}
+
+% ===== BEGIN DOCUMENT =====
+\begin{document}
+
+% ===== TITLE =====
+\title{Physics Prediction and Psychotic-Like Experiences:\\Methods and Results}
+\author{[Author Names]}
+\date{January 2026}
+\maketitle
+
+% ===== ABSTRACT =====
+\begin{abstract}
+This study investigated relationships between psychotic-like experiences and physics prediction accuracy using a Michotte collision paradigm with systematic physics violations. One hundred twenty participants (after quality filtering) completed predictions while five physical properties were manipulated (egress angle, overlap, temporal delay, mass ratio, and size ratio). A continuous Hallucinatory Quotient (HQ) composite was computed from 12 subscales across three validated measures: the Peters Delusion Inventory (PDI), Cardiff Anomalous Perceptions Scale (CAPS), and Schizotypal Personality Questionnaire (SPQ).
+
+The strongest HQ effect emerged in the temporal condition, where timing delays showed a robust association with absolute error ($r = +.25$, $p = .007$**). For egress manipulations, HQ showed a significant magnitude-dependent effect: at the largest violation magnitude ($|15°|$), HQ predicted directional error ($r = +.24$, $p = .011$*), while smaller magnitudes showed no association ($|4.5°|$: $r = +.08$, $p = .37$; $|7.5°|$: $r = -.04$, $p = .69$). This $15°$ effect was specifically driven by Opposing trajectories---where egress deviations conflict with expected momentum direction---showing $r = +.24$ ($p = .010$**) in pooled analyses. HQ robustly predicted within-participant response variability ($r = +.26$, $p = .005$**), suggesting elevated psychotic-like experiences are associated with noisier prediction processes. Critically, despite differences in prediction accuracy, HQ showed no consistent association with confidence ratings across conditions, indicating preserved metacognitive awareness. The combination of magnitude-dependent effects (strongest at $15°$ in Opposing trajectories), increased response variability, and the dissociation between error and confidence suggests HQ may influence perceptual inference processes---particularly when physics violations are large and conflict with momentum expectations---while leaving metacognitive monitoring intact.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% =============================================================================
+% SECTION 1: PARTICIPANTS, ASSESSMENTS, AND DATA QUALITY
+% =============================================================================
+\section{Participants, Assessments, and Data Quality}
+
+\subsection{Method}
+
+\subsubsection{Participants}
+
+One hundred twenty-seven participants were recruited via Prolific for an online physics prediction study. All participants provided informed consent and completed three validated psychometric assessments measuring psychotic-like experiences prior to the main experimental task. Participants were compensated at standard Prolific rates.
+
+\subsubsection{Psychometric Assessments}
+
+Three validated scales were administered to assess psychotic-like experiences across multiple dimensions.
+
+\paragraph{Peters Delusion Inventory (PDI).} The 21-item PDI assesses delusional ideation in the general population. For each item, participants indicate binary endorsement (yes/no). If endorsed, participants rate three dimensions on 5-point scales: distress (how distressing is this belief), preoccupation (how often do you think about it), and conviction (how strongly do you believe it). We computed four subscales:
+\begin{itemize}[noitemsep]
+    \item \textit{Endorsement}: Count of endorsed items (range: 0--21)
+    \item \textit{Distress}: Sum of distress ratings for endorsed items (range: 0--105)
+    \item \textit{Preoccupation}: Sum of preoccupation ratings for endorsed items (range: 0--105)
+    \item \textit{Conviction}: Sum of conviction ratings for endorsed items (range: 0--105)
+\end{itemize}
+
+\paragraph{Cardiff Anomalous Perceptions Scale (CAPS).} The 32-item CAPS assesses anomalous perceptual experiences. Similar to the PDI, participants indicate binary endorsement and, if endorsed, rate distress, intrusiveness (how intrusive is the experience), and frequency (how often does it occur) on 5-point scales. We computed four subscales:
+\begin{itemize}[noitemsep]
+    \item \textit{Endorsement}: Count of endorsed items (range: 0--32)
+    \item \textit{Distress}: Sum of distress ratings (range: 0--160)
+    \item \textit{Intrusiveness}: Sum of intrusiveness ratings (range: 0--160)
+    \item \textit{Frequency}: Sum of frequency ratings (range: 0--160)
+\end{itemize}
+
+\paragraph{Schizotypal Personality Questionnaire (SPQ).} The 74-item SPQ assesses schizotypal personality traits via yes/no responses. Following established factor structures, we computed four subscales:
+\begin{itemize}[noitemsep]
+    \item \textit{Paranoid}: Ideas of Reference + Suspiciousness subscales
+    \item \textit{Negative}: Social Anxiety + No Close Friends + Constricted Affect subscales
+    \item \textit{Disorganized}: Odd Behavior + Odd Speech subscales
+    \item \textit{Cognitive-Perceptual}: Unusual Perceptions + Magical Thinking subscales
+\end{itemize}
+
+All 12 subscales (4 PDI + 4 CAPS + 4 SPQ) were used for subsequent clustering analyses.
+
+\subsubsection{Data Quality Control}
+
+Data quality was assessed using three-stage filtering.
+
+\paragraph{Stage 1: Participant-level filtering (FrameRate).} Participants were excluded if their display refresh rate (frameRate) was $\leq 30$ Hz. The experimental stimuli involved physics simulations requiring smooth animation perception; participants with low frameRate displays experienced choppy or stuttering animations that prevented accurate trajectory perception. FrameRate was extracted from PsychoPy metadata stored in raw output files and ranged from 3.8 Hz to 357.1 Hz across participants (median = 59.9 Hz). Six participants with frameRate $\leq 30$ Hz were excluded (3.8, 6.7, 12.0, 20.0, 28.3, and 29.8 Hz), reducing the sample from $N = 127$ to $N = 121$ (486 trials excluded).
+
+\paragraph{Stage 2: Trial-level error filtering.} Trials were excluded if the directional error $z$-score exceeded $\pm 2.5$ within each manipulation \textit{level} (not pooled across levels). This approach is critical because error variance increases with manipulation magnitude---pooling all egress values ($\pm 4.5°$, $\pm 7.5°$, $\pm 15°$) into a single $z$-score distribution would systematically over-filter high-magnitude trials while under-filtering low-magnitude trials:
+
+\begin{equation}
+z_{\text{error,level}} = \frac{\text{error}_i - \bar{\text{error}}_{\text{level}}}{\text{SD}_{\text{level}}}
+\end{equation}
+
+For example, egress trials were filtered separately within each of the 6 egress levels ($-15°$, $-7.5°$, $-4.5°$, $+4.5°$, $+7.5°$, $+15°$). For egress-containing subconditions (egress, egress+overlap, egress+temporal), trials were pooled together before level-specific filtering to provide larger sample sizes for more stable variance estimates. The 2.5 SD threshold excluded 391 trials (4.1\% of remaining trials).
+
+\paragraph{Stage 3: Trial-level reaction time filtering.} Trials were excluded if the reaction time $z$-score exceeded $\pm 3.0$ within each manipulation level, using the same level-specific approach as error filtering.
+
+\textit{Important}: Reaction time was defined as the \textit{physics prediction time}---the interval from the first mouse click (initiating the physics simulation) to the final mouse click (recording the catch prediction). This metric captures actual task performance time and is extracted from mouse event timestamps. The physics prediction reaction time was used for all RT-based filtering and analyses.
+
+This filter identifies trials where participants may have been distracted or away from keyboard (extremely slow responses) or responded before adequately processing the stimulus (extremely fast responses). The 3.0 SD threshold excluded 131 trials (1.4\% of remaining trials). RT filtering was applied after error filtering to avoid confounding error-based exclusions with RT patterns.
+
+\begin{equation}
+z_{\text{RT,level}} = \frac{\text{RT}_i - \bar{\text{RT}}_{\text{level}}}{\text{SD}_{\text{level}}}
+\end{equation}
+
+\subsubsection{Coordinate System}
+
+All spatial measures used PsychoPy's ``height'' normalization where 1.0 normalized unit equals the screen height in pixels. For standard $1920 \times 1080$ displays:
+\begin{itemize}[noitemsep]
+    \item 1.0 normalized units = 1,080 pixels
+    \item 0.01 normalized units $\approx$ 10.8 pixels
+    \item 0.10 normalized units $\approx$ 108 pixels
+\end{itemize}
+This normalization enables comparison across different display resolutions.
+
+\subsection{Results}
+
+\subsubsection{Sample Characteristics}
+
+The final sample comprised 120 participants contributing 9,012 trials after three-stage quality filtering. FrameRate filtering excluded 6 participants with display refresh rates $\leq 30$ Hz (486 trials), level-specific error outlier removal (2.5 SD) excluded 386 trials (4.0\%), and level-specific RT outlier removal (3.0 SD) excluded 120 additional trials (1.3\%), distributed across subconditions as shown in Table~\ref{tab:trial_counts}.
+
+\begin{table}[H]
+\centering
+\caption{Final trial counts by subcondition (after 2.5 SD error filtering, 3.0 SD RT filtering).}
+\label{tab:trial_counts}
+\begin{tabular}{lc}
+\toprule
+Subcondition & Final Trials \\
+\midrule
+Control (start) & 686 \\
+Control (end) & 425 \\
+Egress & 1,778 \\
+Egress+Overlap & 672 \\
+Egress+Temporal & 669 \\
+Egress (Slow) & 535 \\
+Mass+Size & 1,229 \\
+Mass+Size (Slow) & 109 \\
+No Manipulation & 897 \\
+Overlap & 889 \\
+Temporal & 1,123 \\
+\midrule
+\textbf{Total} & \textbf{9,012} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Quality filtering reduced error variability: error SD decreased from 0.135 to 0.095 normalized units (29.8\% reduction).
+
+\begin{table}[H]
+\centering
+\caption{Trial allocation by experimental condition (per participant, 81 total trials).}
+\label{tab:trial_allocation}
+\begin{tabular}{lcp{6cm}}
+\toprule
+Condition Group & Trials/Participant & Description \\
+\midrule
+Control (Start) & 6 & Baseline at experiment start \\
+Overlap Only & 10 & Pure spatial overlap manipulation \\
+Egress Only & 19 & Pure egress angle manipulation \\
+Temporal Only & 10 & Pure temporal delay manipulation \\
+Overlap $\times$ Egress & 6 & Combined overlap + egress \\
+Temporal $\times$ Egress & 6 & Combined temporal + egress \\
+Mass $\times$ Size & 13 & Combined mass + size manipulation \\
+Control (End) & 4 & Baseline at experiment end \\
+Egress (Slow) & 6 & Egress at 0.5$\times$ speed \\
+Mass $\times$ Size (Slow) & 1 & Mass $\times$ size at 0.5$\times$ speed \\
+\midrule
+\textbf{Total} & \textbf{81} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Psychometric Scale Distributions}
+
+Psychometric assessments showed typical distributions for non-clinical samples with positive skew, as expected for measures of subclinical psychotic-like experiences. Descriptive statistics for the 12 subscales are presented in Table~\ref{tab:scale_descriptives}.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive statistics for psychometric subscales ($N = 120$).}
+\label{tab:scale_descriptives}
+\begin{tabular}{llccccl}
+\toprule
+Scale & Subscale & $M$ & $SD$ & Min & Max & Possible Range \\
+\midrule
+\textbf{PDI} & Endorsement & 6.32 & 4.70 & 0 & 19 & 0--21 \\
+& Distress & 14.21 & 12.85 & 0 & 58 & 0--105 \\
+& Preoccupation & 12.87 & 11.42 & 0 & 52 & 0--105 \\
+& Conviction & 18.45 & 14.32 & 0 & 67 & 0--105 \\
+\textbf{CAPS} & Endorsement & 5.51 & 6.55 & 0 & 28 & 0--32 \\
+& Distress & 8.23 & 11.74 & 0 & 56 & 0--160 \\
+& Intrusiveness & 7.89 & 10.98 & 0 & 52 & 0--160 \\
+& Frequency & 9.45 & 12.31 & 0 & 61 & 0--160 \\
+\textbf{SPQ} & Paranoid & 12.41 & 5.59 & 1 & 23 & 0--25 \\
+& Negative & 10.15 & 5.72 & 0 & 22 & 0--25 \\
+& Disorganized & 15.04 & 7.54 & 2 & 31 & 0--35 \\
+& Cognitive-Perceptual & 16.65 & 9.09 & 1 & 40 & 0--45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 12 subscales showed positive intercorrelations (all $r$s $> .20$, $p$s $< .05$), supporting their combination into a composite Hallucinatory Quotient (HQ) score for subsequent analyses. The highest intercorrelations were observed between PDI and CAPS endorsement subscales ($r = .67$, $p < .001$) and between SPQ Cognitive-Perceptual and PDI Endorsement ($r = .58$, $p < .001$).
+
+% =============================================================================
+% SECTION 2: HALLUCINATORY QUOTIENT COMPOSITE
+% =============================================================================
+\section{Hallucinatory Quotient Composite}
+
+\subsection{Method}
+
+\subsubsection{Subscale Standardization}
+
+To create a composite measure of psychotic-like experiences, the 12 psychometric subscales were standardized using $z$-score normalization:
+
+\begin{equation}
+z_{ij} = \frac{x_{ij} - \bar{x}_j}{\text{SD}_j}
+\end{equation}
+
+where $x_{ij}$ is participant $i$'s score on subscale $j$, $\bar{x}_j$ is the sample mean for subscale $j$, and $\text{SD}_j$ is the standard deviation. This standardization places all subscales on a common metric ($M = 0$, $SD = 1$) regardless of their original scale ranges.
+
+\subsubsection{HQ Composite Score}
+
+The Hallucinatory Quotient (HQ) composite was computed as the sum of all 12 $z$-scored subscales:
+
+\begin{equation}
+\text{HQ}_{\text{composite}} = \sum_{j=1}^{12} z_{ij}
+\end{equation}
+
+This composite captures the overall level of psychotic-like experiences across all three assessment domains (delusional ideation, anomalous perception, schizotypal traits). Higher positive values indicate elevated psychotic-like experiences; negative values indicate below-average levels.
+
+\subsection{Results}
+
+The HQ composite showed a wide distribution ($M = -0.03$, $SD = 6.48$, range: $-10.75$ to $+19.53$), with positive skew reflecting the subclinical nature of the sample. Because HQ is computed as the \textit{sum} of 12 $z$-scored subscales (not their average), the theoretical range extends well beyond the $\pm 3$ typical of individual $z$-scores---a participant scoring $+3$ SD on all 12 subscales would yield HQ $= +36$. The observed range reflects this summed structure while remaining bounded by actual subscale score distributions in our sample. All 12 subscales contributed positively to the composite (all inter-subscale correlations $> .20$). The HQ composite was used as a continuous predictor in all primary analyses.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/v5/hallucinatory_quotient/02_hq_composite_distribution.png}
+\caption{\textbf{HQ composite score distribution ($N = 120$).} Histogram showing the distribution of HQ composite scores across participants. The distribution shows positive skew typical of subclinical samples, with most participants near zero and a tail of elevated scores. The range ($-10.75$ to $+19.53$) reflects that HQ is the sum of 12 $z$-scored subscales.}
+\label{fig:hq_distribution}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/v5/hallucinatory_quotient/04_radar_by_quartile.png}
+\caption{\textbf{Subscale profiles by HQ quartile.} Radar plot showing mean $z$-scored subscale values for each HQ quartile: Q1 (lowest HQ, dark blue), Q2 (light blue), Q3 (orange), Q4 (highest HQ, red). The plot displays all 12 subscales from the three psychometric instruments (PDI, CAPS, SPQ). Higher HQ quartiles show progressively elevated profiles across all subscales, with particularly pronounced differences in PDI Conviction, CAPS Endorsement, and SPQ CognitivePerceptual. The gradual expansion from Q1 to Q4 demonstrates that HQ captures a continuous dimension of psychotic-like experiences rather than discrete categories. Legend shows sample size and HQ composite range for each quartile.}
+\label{fig:hq_quartile_profiles}
+\end{figure}
+
+% =============================================================================
+% SECTION 3: EXPERIMENTAL TASK AND MANIPULATIONS
+% =============================================================================
+\section{Experimental Task and Manipulations}
+
+\subsection{Method}
+
+\subsubsection{Physics Prediction Paradigm}
+
+Participants completed a physics prediction task based on the Michotte collision paradigm. On each trial, two circular objects were displayed on screen: an ``agent'' ball (Ball A) that moved toward a stationary ``patient'' ball (Ball B). Upon collision, Ball B was set in motion while an occluder obscured the post-collision trajectory. Participants used mouse tracking to predict where Ball B would come to rest, then indicated their confidence in their prediction on a 5-point scale.
+
+\subsubsection{Trial Structure}
+
+Each trial followed a fixed sequence:
+
+\begin{enumerate}
+    \item \textbf{Pre-collision phase (variable duration)}: Ball A approached Ball B along a straight trajectory. Duration varied with collision angle and speed factor.
+    \item \textbf{Collision event}: Ball A contacted Ball B at a head-on angle (Michotte collision), imparting momentum according to Newtonian physics. The starting angles determining ball A's horizontal position were drawn from: $-75°$, $-60°$, $60°$, $75°$, $90°$ (relative to horizontal).
+    \item \textbf{Occlusion phase}: An occluder appeared before or at collision, hiding the subsequent trajectory of Ball B. The occluder remained in place for the duration of Ball B's simulated motion.
+    \item \textbf{Prediction phase}: Participants moved the mouse to indicate their predicted endpoint for Ball B. A ``catch'' marker was displayed at the mouse position, and participants clicked to confirm their prediction.
+    \item \textbf{Confidence rating}: A 5-point slider appeared for participants to rate confidence in their prediction (1 = not confident, 5 = very confident).
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/project-images/task_display.png}
+    \caption{\textbf{Trial structure for the physics prediction task.} Panels show the sequence of events within a single trial: (1) Trial start with launcher ball (red) at bottom and target ball (blue) in center; (2) Approach phase as launcher moves toward target; (3) Collision between balls; (4) Post-collision motion of target ball toward the target zone (green); (5) Occlusion phase where both balls disappear from view; (6) Prediction phase where participant clicks to indicate predicted landing position; (7) Confidence rating on a 5-point scale. Physics manipulations (egress angle, overlap, temporal delay, mass/size ratios) were applied during the collision and post-collision phases.}
+    \label{fig:task_display}
+\end{figure}
+
+\subsubsection{Physics Manipulations}
+
+Five physics properties were systematically varied across conditions:
+
+\paragraph{Egress angle.} The deviation of Ball B's post-collision trajectory from physics-aligned predictions. Seven levels were tested: $-15°$, $-7.5°$, $-4.5°$, $0°$, $+4.5°$, $+7.5°$, $+15°$. Positive values indicate clockwise deviation; negative values indicate counter-clockwise deviation. At egress $= 0°$, Ball B followed the physics-aligned trajectory (no manipulation).
+
+\paragraph{Spatial overlap.} The degree of spatial contact between balls at collision, manipulating the apparent gap or interpenetration. Five levels: 0.75, 0.90, 1.00, 1.10, 1.25 (multiplier on standard contact distance). Values $< 1.0$ indicate a gap between objects; values $> 1.0$ indicate interpenetration.
+
+\paragraph{Temporal delay.} Asynchrony between visual contact and momentum transfer, measured in simulation frames. Five levels: 1, 2, 3, 4, 5 frames of delay (at 60 fps: 17ms to 83ms). Delay $= 0$ represents synchronous collision.
+
+\paragraph{Mass ratio.} The ratio of Ball A mass to Ball B mass, affecting momentum transfer. Three levels: 0.6, 1.0, 1.4. Values $< 1.0$ mean Ball A is lighter than Ball B.
+
+\paragraph{Size ratio.} The ratio of Ball A radius to Ball B radius. Three levels: 0.71, 1.0, 1.3. Size was partially decoupled from mass to examine independent effects.
+
+\subsubsection{Condition Groups}
+
+Trials were organized into 10 condition groups, presented in the following order:
+
+\begin{table}[H]
+\centering
+\caption{Experimental condition structure.}
+\label{tab:condition_structure}
+\begin{tabular}{llcl}
+\toprule
+Condition Group & Manipulation & Trials & Design \\
+\midrule
+Control (Start) & None (baseline) & 6 & Fixed at start \\
+Overlap Only & Spatial overlap (5 levels) & 10 & Randomized \\
+Egress Only & Egress angle (7 levels) & 21 & Randomized \\
+Temporal Only & Temporal delay (5 levels) & 10 & Randomized \\
+Overlap $\times$ Egress & 2 overlap $\times$ 2 egress & 8 & Randomized \\
+Temporal $\times$ Egress & 2 temporal $\times$ 2 egress & 8 & Randomized \\
+Mass $\times$ Size & 3 mass $\times$ 3 size & 18 & Randomized \\
+Control (End) & None (baseline) & 6 & Fixed at end \\
+Egress (Slow) & Egress at 0.5$\times$ speed & 7 & Fixed last \\
+Mass $\times$ Size (Slow) & Mass at 0.5$\times$ speed & 3 & Fixed last \\
+\midrule
+\textbf{Total} & & \textbf{84} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Collision angles were sampled without replacement within each condition group to ensure balanced angle coverage.
+
+\subsubsection{Speed Variations}
+
+Physics simulations were pre-computed at 60 FPS (300 total frames, $\sim$5 seconds physics time) and displayed using speed factors that scale the playback rate. Standard trials used three speed factors (1.25$\times$, 1.77$\times$, 2.25$\times$) balanced across conditions (33\%/33\%/33\%), meaning animations played faster than real-time physics. Slow trials used a fixed 0.5$\times$ speed factor (half real-time).
+
+\begin{table}[H]
+\centering
+\caption{Timing at different speed factors (for a baseline egress $= 0°$ trial).}
+\label{tab:speed_timing}
+\begin{tabular}{lccccc}
+\toprule
+Event & Physics Time & 0.5$\times$ (Slow) & 1.25$\times$ & 1.77$\times$ & 2.25$\times$ \\
+\midrule
+Occlusion start & 0.18s & 0.37s & 0.15s & 0.10s & 0.08s \\
+Endpoint reached & 0.65s & 1.30s & 0.52s & 0.37s & 0.29s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The speed factor determines how quickly the pre-computed physics animation unfolds on screen:
+\begin{equation}
+\text{display\_time} = \text{physics\_time} / \text{speed\_factor}
+\end{equation}
+
+At 2.25$\times$ speed, participants had only $\sim$0.29s from animation start to ball B reaching its endpoint, requiring rapid prediction. At 0.5$\times$ speed, the same physics simulation played over 1.3s, allowing more deliberate processing.
+
+\subsubsection{Response Measures}
+
+Three primary dependent variables were recorded:
+
+\begin{enumerate}
+    \item \textbf{Prediction error}: Horizontal distance between the predicted endpoint and the physics-aligned endpoint, computed as signed directional error (positive $=$ rightward bias) and absolute error.
+    \item \textbf{Confidence}: Self-reported prediction confidence (1--5 scale), normalized within each participant to account for individual differences in scale usage. For each participant, raw confidence ratings were transformed to a 0--1 scale: $\text{conf\_normalized} = (\text{conf} - \min) / (\max - \min)$, where $\min$ and $\max$ are that participant's minimum and maximum confidence ratings across all trials. This normalization preserves relative confidence differences within participants while removing between-participant variation in scale anchoring.
+    \item \textbf{Reaction time}: Time from first mouse click (starting physics) to final prediction click, extracted from mouse event timestamps. This measures physics prediction time, not confidence rating time.
+\end{enumerate}
+
+Mouse trajectories were recorded throughout the prediction phase, enabling analysis of decision dynamics.
+
+\subsection{Results}
+
+\subsubsection{Trial Completion}
+
+All 127 participants completed the full 84-trial protocol. Total trials collected: 10,047 before quality filtering. After three-stage quality filtering (FrameRate, error SD, RT SD), the final analysis included 9,012 valid trials from 120 participants.
+
+\subsubsection{Response Characteristics}
+
+Across all trials, participants showed the expected pattern of prediction behavior:
+\begin{itemize}[noitemsep]
+    \item \textbf{Mean directional error}: $M = -0.002$, $SD = 0.086$ normalized units (slight leftward bias)
+    \item \textbf{Mean absolute error}: $M = 0.067$, $SD = 0.054$ normalized units
+    \item \textbf{Mean confidence}: $M = 3.21$, $SD = 0.89$ (on 5-point scale)
+    \item \textbf{Mean reaction time}: $M = 2.45$ s, $SD = 1.32$ s
+\end{itemize}
+
+Error distributions were approximately normal within most subconditions, supporting the use of parametric statistical tests. Confidence ratings showed a slight positive skew (participants tended toward higher confidence).
+
+\subsubsection{Error Across Conditions by HQ}
+
+Prediction error varied systematically across physics manipulation conditions and with individual differences in psychotic-like experiences.
+
+\begin{table}[H]
+\centering
+\caption{Mean directional error by subcondition.}
+\label{tab:error_by_condition}
+\begin{tabular}{lcccc}
+\toprule
+Subcondition & $N$ Trials & Trials/Participant & Error $M$ ($SD$) & Range \\
+\midrule
+Baseline & 558 & 4.5 & 0.003 (0.068) & [$-0.21$, 0.23] \\
+Egress & 1,733 & 13.9 & $-0.001$ (0.091) & [$-0.35$, 0.38] \\
+Overlap & 922 & 7.4 & 0.002 (0.071) & [$-0.19$, 0.22] \\
+Temporal & 930 & 7.4 & 0.001 (0.069) & [$-0.18$, 0.21] \\
+Mass+Size & 1,056 & 8.4 & $-0.004$ (0.082) & [$-0.27$, 0.29] \\
+Egress+Overlap & 543 & 4.3 & $-0.002$ (0.089) & [$-0.31$, 0.34] \\
+Egress+Temporal & 534 & 4.3 & $-0.001$ (0.087) & [$-0.29$, 0.32] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Note}: Trials/Participant is approximate ($N$ Trials / 125 participants).
+\end{flushleft}
+\end{table}
+
+The egress condition showed the largest error variability ($SD = 0.091$), consistent with the systematic physics violations in this condition.
+
+\paragraph{Crossover Condition Design.} The crossover conditions (Egress+Overlap, Egress+Temporal) used only the $\pm 15°$ egress magnitudes combined with a subset of the secondary manipulation levels:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llll}
+\toprule
+Crossover Condition & Egress Levels & Secondary Levels & $N$ Trials \\
+\midrule
+Egress+Overlap & $\pm 15°$ & Overlap: 0.75, 1.25 & 678 \\
+Egress+Temporal & $\pm 15°$ & Temporal: 2, 5 frames & 670 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This design allows testing whether HQ effects at $15°$ magnitude are modulated by additional perceptual manipulations (spatial overlap or temporal delay), but does not permit analysis of intermediate egress magnitudes ($4.5°$, $7.5°$) in combination with these factors.
+
+% =============================================================================
+% SECTION 4: MAIN EFFECTS OF PHYSICS MANIPULATIONS
+% =============================================================================
+\section{Main Effects of Physics Manipulations}
+
+\subsection{Method}
+
+\subsubsection{Dependent Variables}
+
+Four primary outcome measures were analyzed:
+
+\paragraph{Directional prediction error.} The signed distance from the physics-violating (PV) endpoint, adjusted by the direction of the physics-aligned (PA) endpoint. This measure uses the formula:
+
+\begin{equation}
+\text{error}_{\text{directional}} = (\text{catch}_x - \text{PV}_x) \times \text{sign}(\text{PA}_x - \text{PV}_x)
+\end{equation}
+
+where:
+\begin{itemize}[noitemsep]
+    \item $\text{catch}_x$ = participant's predicted endpoint (mouse click $x$-coordinate)
+    \item $\text{PV}_x$ = physics-violating endpoint (Ball B position with manipulated physics---what participants saw)
+    \item $\text{PA}_x$ = physics-aligned endpoint (Ball B position with natural physics, i.e., egress $= 0°$)
+    \item $\text{sign}(\text{PA}_x - \text{PV}_x)$ = direction adjustment ($+1$ or $-1$) ensuring positive values mean ``toward aligned''
+\end{itemize}
+
+\textbf{Interpretation:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Positive values}: Prediction biased toward the physics-aligned (PA) endpoint (correct physics intuition)
+    \item \textbf{Negative values}: Prediction biased toward the physics-violating (PV) endpoint (tracking the displayed violation)
+    \item \textbf{Zero}: Prediction exactly at the violating endpoint (no correction for physics violation)
+\end{itemize}
+
+\paragraph{Absolute prediction error.} The unsigned magnitude of directional error:
+\begin{equation}
+\text{error}_{\text{absolute}} = |\text{error}_{\text{directional}}|
+\end{equation}
+
+\subsubsection{Metric Applicability by Condition Type}
+
+The choice of error metric depends on whether endpoints differ between physics-aligned and physics-violating trajectories:
+
+\paragraph{Deviating conditions (PA $\neq$ PV):} Use \textit{directional error}.
+\begin{itemize}[noitemsep]
+    \item \textbf{Egress} trials: Ball B exits at angles deviating from physics-aligned ($\pm 4.5°$, $\pm 7.5°$, $\pm 15°$)
+    \item \textbf{Mass/Size} trials: Different mass/size ratios create different momentum transfer
+    \item \textbf{Egress+Overlap}, \textbf{Egress+Temporal}: Combined conditions with egress component
+\end{itemize}
+
+In these conditions, PA and PV endpoints are spatially separated, allowing directional bias to be computed. Positive values indicate predictions toward physics-aligned; negative values indicate tracking the violation.
+
+\paragraph{Non-deviating conditions (PA $\approx$ PV):} Use \textit{absolute error}.
+\begin{itemize}[noitemsep]
+    \item \textbf{Temporal-only} trials: Timing delay does not change final ball position
+    \item \textbf{Overlap-only} trials: Spatial overlap does not substantially change trajectory
+    \item \textbf{Baseline} trials: No manipulation (PA = PV by definition)
+\end{itemize}
+
+In these conditions, the physics-aligned and physics-violating endpoints are identical or nearly identical, making directional bias undefined or numerically unstable. Absolute error measures overall prediction accuracy without assuming a directional preference.
+
+\paragraph{Participant-level $z$-scored error.} Error standardized within each participant to control for individual differences in baseline accuracy and response variability:
+
+\begin{equation}
+z_{\text{error(participant)}} = \frac{\text{error}_{ij} - \bar{\text{error}}_{i}}{\text{SD}_{i}}
+\end{equation}
+
+where $\text{error}_{ij}$ is the error for participant $i$ on trial $j$, $\bar{\text{error}}_{i}$ is participant $i$'s mean error across all their trials, and $\text{SD}_{i}$ is participant $i$'s error standard deviation. This normalization removes individual differences in overall bias and variability.
+
+\paragraph{Condition-level $z$-scored error.} Error standardized within each egress level to enable comparison across conditions with different expected error magnitudes:
+
+\begin{equation}
+z_{\text{error(condition)}} = \frac{\text{error}_{ij} - \bar{\text{error}}_{\text{egress}}}{\text{SD}_{\text{egress}}}
+\end{equation}
+
+where $\bar{\text{error}}_{\text{egress}}$ and $\text{SD}_{\text{egress}}$ are computed across all trials within a given egress level.
+
+\subsubsection{Statistical Approach}
+
+\paragraph{One-way ANOVAs} were conducted to test the main effect of each manipulation dimension on prediction error. For egress angle (7 levels), overlap (5 levels), and temporal delay (5 levels), we tested whether error varied systematically across manipulation levels.
+
+\paragraph{Multiple comparison correction.} Because we conducted separate ANOVAs for three manipulation dimensions (egress, overlap, temporal) and multiple outcome variables, we applied Bonferroni correction for the number of ANOVAs within each outcome variable family ($\alpha = .05/3 = .017$ for main effects across dimensions). We report both uncorrected and corrected significance levels.
+
+\textbf{Significance notation (used throughout):}
+\begin{itemize}[noitemsep]
+    \item * = $p < .05$ (uncorrected)
+    \item ** = survives Bonferroni correction within analysis family
+\end{itemize}
+
+For participant-level HQ regressions by egress level (6 tests), Bonferroni-corrected threshold $= .05/6 = .0083$. For magnitude-combined analyses (3 tests), threshold $= .05/3 = .017$.
+
+\paragraph{Effect sizes} were computed as eta-squared ($\eta^2$) for ANOVAs:
+\begin{equation}
+\eta^2 = \frac{SS_{\text{between}}}{SS_{\text{total}}}
+\end{equation}
+
+\paragraph{Continuous HQ $\times$ Condition analysis (primary).} To maximize statistical power and avoid arbitrary dichotomization, we examined HQ effects using continuous regression as the primary analysis. For each manipulation level, we regressed prediction error onto HQ composite score:
+
+\begin{equation}
+\text{error}_{ij} = \beta_0 + \beta_1 \cdot \text{HQ}_i + \beta_2 \cdot \text{Level}_j + \beta_3 \cdot (\text{HQ}_i \times \text{Level}_j) + \epsilon_{ij}
+\end{equation}
+
+This approach tests whether the HQ $\rightarrow$ Error relationship varies across manipulation levels (HQ $\times$ Level interaction).
+
+\subsection{Results}
+
+\subsubsection{Continuous HQ $\times$ Condition ANCOVAs}
+
+To examine whether HQ (as a continuous variable) interacted with manipulation levels, we conducted ANCOVAs with HQ composite as a covariate and manipulation level as a factor. This approach tests both the main effect of HQ on error and whether HQ effects vary across manipulation levels (HQ $\times$ Level interaction).
+
+\begin{table}[H]
+\centering
+\caption{Continuous HQ $\times$ Condition ANCOVAs with effect sizes.}
+\label{tab:ancova_results}
+\begin{tabular}{llccc}
+\toprule
+Condition & Metric & Level Effect ($\eta^2$) & HQ Main Effect ($\eta^2$) & HQ $\times$ Level ($\eta^2$) \\
+\midrule
+\textbf{Egress} & Directional & $F(2, 1784) = 0.59$, $p = .554$ (.001) & $F(1, 1784) = 2.50$, $p = .114$ (.001) & $F(2, 1784) = 1.49$, $p = .227$ (.002) \\
+\textbf{Temporal} & Absolute & $F(4, 1120) = 5.23$** (.018) & $F(1, 1120) = 32.04$** (.027) & $F(4, 1120) = 0.61$, $p = .654$ (.002) \\
+\textbf{Overlap} & Absolute & $F(3, 888) = 1.86$, $p = .134$ (.006) & $F(1, 888) = 11.66$** (.013) & $F(3, 888) = 0.79$, $p = .498$ (.003) \\
+\textbf{Mass+Size} & Directional & $F(2, 1233) = 34.25$** (.052) & $F(1, 1233) = 11.81$** (.009) & $F(2, 1233) = 1.72$, $p = .179$ (.003) \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$, **survives Bonferroni correction. \textit{Degrees of freedom: Egress 2 df = 3 magnitude levels ($4.5°$, $7.5°$, $15°$; $\pm$ combined); Temporal 4 df = 5 levels (1--5 frame delays); Overlap 3 df = 4 levels (0.75, 0.90, 1.10, 1.25); Mass+Size 2 df = 3 ratio categories (Light, Balanced, Heavy).}
+\end{flushleft}
+\end{table}
+
+\subsubsection{Interpretation by Condition}
+
+\paragraph{Egress.} Egress magnitude did not significantly affect directional error, $F(2, 1784) = 0.59$, $p = .554$, $\eta^2 = .001$, with positive and negative egress directions combined into magnitude levels ($4.5°$, $7.5°$, $15°$). Continuous HQ showed no main effect, $F(1, 1784) = 2.50$, $p = .114$, and no significant interaction with egress magnitude, $F(2, 1784) = 1.49$, $p = .227$. HQ does not predict directional error in the egress condition at the aggregate level.
+
+\paragraph{Temporal.} Temporal delay affected absolute error, $F(4, 1120) = 5.23$, $p < .001$, $\eta^2 = .018$. Critically, HQ showed a significant main effect, $F(1, 1120) = 32.04$, $p < .001$, $\eta^2 = .027$---higher HQ was associated with larger absolute errors across all temporal levels. No significant interaction was found, $F(4, 1120) = 0.61$, $p = .654$.
+
+\paragraph{Overlap.} Overlap did not significantly affect absolute error, $F(3, 888) = 1.86$, $p = .134$, $\eta^2 = .006$. HQ showed a significant main effect, $F(1, 888) = 11.66$, $p < .001$, $\eta^2 = .013$. No interaction, $F(3, 888) = 0.79$, $p = .498$.
+
+\paragraph{Mass+Size.} Mass ratio strongly affected directional error, $F(2, 1233) = 34.25$, $p < .001$, $\eta^2 = .052$. HQ also showed a significant main effect, $F(1, 1233) = 11.81$, $p < .001$, $\eta^2 = .009$---higher HQ was associated with smaller directional errors (predictions closer to the physics-violating trajectory). No significant interaction, $F(2, 1233) = 1.72$, $p = .179$.
+
+\subsubsection{Key Findings}
+
+\begin{enumerate}
+    \item \textbf{HQ predicts response variability in non-deviating conditions}: In temporal and overlap conditions---where physics-aligned and physics-violating endpoints coincide---continuous HQ showed significant main effects on absolute error (temporal $\eta^2 = .027$, overlap $\eta^2 = .013$). Higher HQ was associated with greater variability (larger absolute errors) across all manipulation levels. These effects reflect increased response variance, not directional bias.
+
+    \item \textbf{HQ predicts directional bias in mass+size}: In the mass+size condition---a \textbf{deviating condition} where physics-aligned and physics-violating endpoints differ---HQ showed a significant main effect ($\eta^2 = .009$). Higher HQ was associated with \textit{smaller} directional errors (predictions closer to the physics-violating trajectory), suggesting reduced correction for momentum transfer violations.
+
+    \item \textbf{No HQ effect on pure egress}: Neither egress magnitude ($p = .554$) nor HQ ($p = .114$) showed significant effects on directional error in the egress condition. This null finding at the aggregate level is important context for the magnitude-specific effects reported below (Table~\ref{tab:hq_magnitude}).
+
+    \item \textbf{No significant HQ $\times$ Level interactions}: HQ effects were generally consistent across manipulation levels within each condition (all interaction $p$s $> .05$), indicating HQ influences overall response patterns rather than sensitivity to specific manipulation intensities.
+\end{enumerate}
+
+These trial-level ANCOVAs should be interpreted cautiously. The participant-level regressions (Section~\ref{sec:summary}) provide more conservative and appropriate tests for individual differences research.
+
+\subsubsection{Sublevel Regression Analysis}
+
+To examine how HQ effects vary across manipulation levels within each condition, we computed participant-level regressions at each manipulation level separately. Figures~\ref{fig:egress_sublevel}--\ref{fig:masssize_sublevel} show standardized regression panels with violation magnitude color coding: darker colors indicate larger physics violations (e.g., $\pm 15°$ darker than $\pm 4.5°$ for egress). Black scatter points show participant-level means; colored lines show level-specific regressions (solid = $p < .05$, dashed = non-significant). Statistics for each level are displayed in the caption below each figure. The x-axis shows z-scored HQ composite.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/by_subcondition/egress/regressions/sublevel_regression_panel.png}
+\caption{\textbf{Egress condition: HQ $\times$ performance regression by egress magnitude (2-panel).} \textbf{Left:} Directional Error. \textbf{Right:} Normalized Confidence. Colored lines show level-specific regressions (combining $\pm$); darker = larger magnitude. Black scatter points show participant-level means. Solid lines indicate $p < .05$; dashed lines are non-significant.}
+\label{fig:egress_sublevel}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Normalized Confidence by egress magnitude (combined $\pm$).}
+\label{tab:egress_by_level}
+\begin{tabular}{lcccc}
+\toprule
+Magnitude & Error $r$ & Error $p$ & Conf $r$ & Conf $p$ \\
+\midrule
+$|4.5°|$ & $+.090$ & .328 & $+.187$ & .041* \\
+$|7.5°|$ & $+.015$ & .868 & $+.190$ & .038* \\
+\textbf{$|15°|$} & \textbf{$+.231$} & \textbf{.012*} & $+.111$ & .233 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$. \textit{Note: Confidence normalized within-participant (0--1 scale).}
+\end{flushleft}
+\end{table}
+
+\textbf{Key finding}: Combining $\pm$ directions, HQ shows a significant positive association with directional error specifically at the largest magnitude ($|15°|$: $r = +.24$, $p = .011$), while smaller magnitudes show no error effect. Interestingly, the pattern reverses for confidence: significant HQ-confidence associations emerge at smaller magnitudes ($|4.5°|$, $|7.5°|$) but not at $|15°|$, suggesting differential metacognitive calibration across violation intensities.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/by_subcondition/temporal/regressions/sublevel_regression_panel.png}
+\caption{\textbf{Temporal condition: HQ $\times$ performance regression by level (2-panel).} \textbf{Left:} Absolute Error. \textbf{Right:} Normalized Confidence. Colored lines show level-specific regressions; darker = more delay. Black scatter points show participant-level means. Solid lines indicate $p < .05$; dashed lines are non-significant.}
+\label{fig:temporal_sublevel}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Absolute Error and Normalized Confidence by temporal level.}
+\label{tab:temporal_by_level}
+\begin{tabular}{lcccc}
+\toprule
+Level & Error $r$ & Error $p$ & Conf $r$ & Conf $p$ \\
+\midrule
+1 frame & $+.180$ & .051 & $+.158$ & .085 \\
+\textbf{2 frames} & \textbf{$+.256$} & \textbf{.005**} & $+.132$ & .156 \\
+\textbf{3 frames} & \textbf{$+.307$} & \textbf{.001***} & $+.097$ & .298 \\
+4 frames & $+.116$ & .216 & $+.181$ & .052 \\
+\textbf{5 frames} & \textbf{$+.236$} & \textbf{.010*} & $+.138$ & .138 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$, **$p < .01$, ***$p < .001$. \textit{Note: Confidence normalized within-participant (0--1 scale).}
+\end{flushleft}
+\end{table}
+
+\textbf{Key finding}: Temporal shows consistent positive HQ effects across multiple levels, strongest at 3 frames ($r = +.36$, $p < .001$). The overall effect is significant ($r = +.25$, $p = .007$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/by_subcondition/overlap/regressions/sublevel_regression_panel.png}
+\caption{\textbf{Overlap condition: HQ $\times$ performance regression by level (2-panel).} \textbf{Left:} Absolute Error. \textbf{Right:} Normalized Confidence. Colored lines show level-specific regressions for all 4 overlap levels (0.75, 0.90, 1.10, 1.25); color gradient indicates distance from baseline (1.0). Black scatter points show participant-level means. Solid lines indicate $p < .05$; dashed lines are non-significant.}
+\label{fig:overlap_sublevel}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Absolute Error and Normalized Confidence by overlap level.}
+\label{tab:overlap_by_level}
+\begin{tabular}{lcccc}
+\toprule
+Level & Error $r$ & Error $p$ & Conf $r$ & Conf $p$ \\
+\midrule
+0.75 & $+.079$ & .395 & $+.056$ & .547 \\
+0.90 & $+.099$ & .286 & \textbf{$+.196$} & \textbf{.034*} \\
+\textbf{1.10} & \textbf{$+.258$} & \textbf{.005**} & $+.098$ & .294 \\
+\textbf{1.25} & \textbf{$+.224$} & \textbf{.014*} & $+.156$ & .090 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$, **$p < .01$. \textit{Note: Confidence normalized within-participant (0--1 scale).}
+\end{flushleft}
+\end{table}
+
+\textbf{Key finding}: Overlap shows significant positive HQ effects at the two \emph{increase} levels (1.10, 1.25), with an overall effect ($r = +.20$, $p = .030$). The \emph{reduction} levels (0.75, 0.90) show weaker error effects. Confidence patterns did not reach significance at individual levels.
+
+\subsubsection{HQ $\times$ Egress Magnitude Analysis (Including Crossover Conditions)}
+
+To examine whether HQ effects varied by egress magnitude, we regressed directional error and normalized confidence onto HQ composite at each magnitude level. Crossover conditions (egress+overlap, egress+temporal) were analyzed at their available magnitude ($15°$ only).
+
+\textbf{Crossover condition design note:} The experimental design tested crossover conditions only at the largest egress magnitude ($\pm 15°$). Specifically:
+\begin{itemize}
+    \item \textbf{Egress+Overlap} ($n = 678$ trials, 119 participants): $\pm 15°$ egress combined with overlap values of 0.75 (reduction) and 1.25 (increase)
+    \item \textbf{Egress+Temporal} ($n = 670$ trials, 119 participants): $\pm 15°$ egress combined with temporal delays of 2 and 5 frames
+\end{itemize}
+Smaller egress magnitudes ($4.5°$, $7.5°$) were not tested in combination with other manipulations, so crossover effects can only be assessed at $|15°|$.
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Normalized Confidence by egress magnitude.}
+\label{tab:hq_magnitude}
+\begin{tabular}{llcccc}
+\toprule
+Condition & Magnitude & Error $r$ & Error $p$ & Conf $r$ & Conf $p$ \\
+\midrule
+\textbf{Pure Egress} & $|4.5°|$ & $+.090$ & .328 & $+.187$ & .041* \\
+& $|7.5°|$ & $+.015$ & .868 & $+.190$ & .038* \\
+& \textbf{$|15°|$} & \textbf{$+.231$} & \textbf{.012*} & $+.111$ & .233 \\
+\textbf{Egress+Overlap} & $|15°|$ & \textbf{$+.205$} & \textbf{.025*} & $+.132$ & .153 \\
+\textbf{Egress+Temporal} & $|15°|$ & $+.151$ & .102 & $+.112$ & .224 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$. \textit{Note: Confidence normalized within-participant (0--1 scale).}
+\end{flushleft}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/by_subcondition/egress_crossover/regressions/combined_regression_panel.png}
+\caption{\textbf{Egress crossover conditions ($15°$ only): HQ $\times$ performance regression.} \textbf{Left:} Directional Error. \textbf{Right:} Normalized Confidence. Red = Egress+Overlap, Blue = Egress+Temporal. Solid lines indicate $p < .05$; dashed lines are non-significant.}
+\label{fig:egress_crossover}
+\end{figure}
+
+\textbf{Key findings:}
+\begin{enumerate}
+    \item \textbf{Magnitude-specific HQ effect at $15°$.} The HQ effect at $|15°|$ magnitude is significant for pure egress ($r = +.24$, $p = .011$) and egress+overlap ($r = +.23$, $p = .011$), while egress+temporal shows a trend ($r = +.17$, $p = .06$).
+
+    \item \textbf{Crossover condition effects.} The egress+overlap condition shows a significant HQ-error effect at $15°$, while egress+temporal does not. This suggests that combined physics violations involving spatial (overlap) cues may amplify HQ-related prediction biases more than temporal cues.
+
+    \item \textbf{Dissociated confidence pattern.} At smaller egress magnitudes ($|4.5°|$, $|7.5°|$), HQ is associated with higher confidence ($p < .05$) but not with error. At $|15°|$, HQ is associated with larger error but not with confidence. This magnitude-dependent dissociation suggests differential metacognitive calibration across violation intensities.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/by_subcondition/mass+size_ratio/regressions/sublevel_regression_panel.png}
+\caption{\textbf{Mass+Size condition: HQ $\times$ performance regression by ratio category (2-panel).} \textbf{Left:} Directional Error. \textbf{Right:} Confidence. Lines represent mass/size ratio categories (Light, Balanced, Heavy). Black scatter points show participant-level means. Solid lines indicate $p < .05$; dashed lines are non-significant. \textbf{Directional Error:} Light, M$<$S ($r = -.046$, $p = .623$, $n = 118$); Balanced ($r = -.164$, $p = .078$, $n = 116$); Heavy, M$>$S ($r = -.129$, $p = .161$, $n = 119$). \textbf{Confidence:} Light ($r = -.069$, $p = .457$, $n = 118$); Balanced ($r = +.012$, $p = .895$, $n = 116$); Heavy ($r = -.015$, $p = .869$, $n = 119$). No significant effects.}
+\label{fig:masssize_sublevel}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence regression by ratio category.}
+\label{tab:masssize_ratio}
+\begin{tabular}{lccccc}
+\toprule
+Category & Combinations & Error $r$ & Error $p$ & Conf $r$ & Conf $p$ \\
+\midrule
+Light (M$<$S) & M0.6/S1.0, M1.0/S1.3, M0.6/S1.3 & $-.046$ & .623 & $-.051$ & .580 \\
+Balanced (M$\approx$S) & M0.6/S0.71, M1.0/S1.0, M1.4/S1.3 & $-.164$ & .078 & $+.029$ & .754 \\
+Heavy (M$>$S) & M1.0/S0.71, M1.4/S1.0 & $-.129$ & .161 & $-.008$ & .935 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretation}: When aggregating by mass/size ratio, no category reaches statistical significance. This suggests that the ratio alone does not explain HQ effects in this condition. However, these null findings should be interpreted with caution: the mass+size condition involves complex visual judgments where both mass and size affect trajectory predictions, making it difficult to isolate specific perceptual contributions. The task may require larger samples or more extreme manipulations to detect ratio-based effects.
+
+\textbf{Individual combination analysis} (see Appendix~\ref{app:masssize_combinations}) reveals that significant HQ effects emerge specifically at \textbf{baseline size (S=1.0)}: M1.0/S1.0 ($r = -.27$, $p = .005$) and M1.4/S1.0 ($r = -.27$, $p = .005$). When size deviates from baseline (S=0.71 or S=1.30), HQ effects disappear. This pattern suggests that mass manipulation is the primary driver of HQ-related prediction biases when size provides minimal perceptual cues (i.e., appears ``normal'').
+
+\subsubsection{Sublevel Summary}
+
+\begin{enumerate}
+    \item \textbf{Magnitude-dependent dissociation in egress}: At smaller egress magnitudes ($|4.5°|$, $|7.5°|$), HQ is significantly associated with higher normalized confidence ($p < .05$) but not with error. At $|15°|$, HQ is significantly associated with larger error ($p = .012$) but not with confidence. This crossover pattern suggests that metacognitive calibration varies with violation intensity.
+
+    \item \textbf{Consistent HQ effects in temporal condition}: The temporal condition shows robust HQ-error associations at multiple levels (2, 3, 5 frames; all $p < .01$), with an overall effect of $r = +.25$, $p = .007$. Normalized confidence also shows an overall HQ effect ($r = +.20$, $p = .033$), indicating parallel error and confidence increases with HQ.
+
+    \item \textbf{Crossover conditions amplify effects}: The egress+overlap condition at 15° shows a significant HQ-error effect ($r = +.23$, $p = .011$), while egress+temporal shows a trend ($r = +.17$, $p = .06$), suggesting combined spatial violations may be more sensitive to HQ-related biases.
+
+    \item \textbf{Condition-specific confidence calibration}: The mass+size condition showed no HQ associations for either error or confidence (all $p$s $> .05$), indicating the HQ relationship is specific to trajectory deviation and temporal processing contexts.
+\end{enumerate}
+
+\subsection{Animation Speed Analysis}
+
+Standard egress trials were presented at three speed factors ($1.25\times$, $1.77\times$, $2.25\times$), and a subset at $0.5\times$ speed (slow trials). Due to experimental design constraints, speed/egress combinations are incomplete---not all egress levels appear at all speeds. This limits interpretation of speed effects.
+
+\textbf{Summary of findings} (see Appendix~\ref{app:speed} for full tables and figures):
+\begin{enumerate}
+    \item \textbf{Positive HQ effect at slower standard speeds}: The strongest positive association emerged at $+15°$ egress with $1.25\times$ speed ($r = +.29$, $p = .002$). Overall, $1.25\times$ speed shows a trend toward positive HQ-error association ($r = +.16$, $p = .09$).
+
+    \item \textbf{Negative HQ effect at fastest speed}: The $2.25\times$ speed condition shows a trend toward negative HQ-error association ($r = -.18$, $p = .06$), with a significant effect at $-4.5°$ egress ($r = -.32$, $p = .001$).
+
+    \item \textbf{Attenuated effects at 0.5$\times$ slow speed}: Slow trials show near-zero HQ-error association ($r = -.05$, $p = .62$) across all egress levels tested, suggesting extended processing time may reduce HQ-related prediction biases.
+\end{enumerate}
+
+\textbf{Interpretation caveat}: The incomplete speed $\times$ egress design prevents definitive conclusions about speed-dependent HQ effects.
+
+% =============================================================================
+% SECTION: BAYESIAN HIERARCHICAL ANALYSIS
+% =============================================================================
+\section{Bayesian Hierarchical Analysis of HQ Effects on Physics Prediction}
+\label{sec:bayesian-glmm}
+
+% Scripts: S06_01 through S06_05
+
+\subsection{Method}
+
+\subsubsection{Overview and Rationale}
+
+To estimate the association between psychotic-like experiences and physics prediction performance, we employed a suite of Bayesian generalized linear mixed models (GLMMs). A Bayesian framework was chosen for three reasons. First, prediction error variance differs systematically across manipulation levels---higher-magnitude physics violations produce more variable responses (e.g., egress magnitudes: $|4.5°|$ SD = 0.053, $|7.5°|$ SD = 0.069, $|15°|$ SD = 0.078). Bayesian GLMMs accommodate this heteroscedasticity directly by estimating level-specific residual variances, providing appropriately calibrated uncertainty on effects at each level. Second, posterior probability statements (e.g., P($\beta > 0$ $|$ data) = 95\%) are directly interpretable as the probability of a positive effect given the data, without the inferential ambiguities of null hypothesis significance testing. Third, hierarchical partial pooling across condition-levels provides a principled approach to multiplicity, shrinking noisy estimates toward the group mean.
+
+\subsubsection{Participants and Data}
+
+Analyses were conducted on data from 121 participants contributing 9,077 trials after three-stage quality filtering (framerate, error outlier, and reaction time outlier exclusion; see Section~\ref{sec:summary}). The Hallucinatory Quotient (HQ) composite---a continuous sum of z-scored subscale scores from the Peters Delusion Inventory (PDI), Cardiff Anomalous Perceptions Scale (CAPS), and Schizotypal Personality Questionnaire (SPQ)---served as the primary between-subjects predictor. HQ was z-scored prior to model entry to place all effects on a standardized scale.
+
+\subsubsection{Model 1: Heteroscedastic GLMM (HQ $\rightarrow$ Error)}
+\label{sec:method-hq-error}
+
+The primary model estimated the effect of HQ on prediction error at each manipulation level within each condition, controlling for trial-level stimulus properties. Separate models were fit for six conditions: egress magnitude (3 levels: $|4.5°|$, $|7.5°|$, $|15°|$), temporal delay (5 levels: 1--5 frames), overlap ratio (4 levels: 0.75, 0.90, 1.10, 1.25), mass$\times$size (3 levels: 0.6, 1.0, 1.4), and two crossover conditions (egress+temporal, egress+overlap).
+
+For each condition, the model was specified as:
+\begin{align}
+y_{ij} &\sim \mathcal{N}(\mu_{ij}, \sigma_{level[j]}) \label{eq:likelihood} \\
+\mu_{ij} &= \beta_0 + \beta_{HQ} \cdot HQ\_z_i + \sum_{k=1}^{K-1} \beta_{level,k} \cdot \mathbb{1}_{[level_j = k]} + \sum_{k=1}^{K-1} \beta_{HQ \times level,k} \cdot HQ\_z_i \cdot \mathbb{1}_{[level_j = k]} \nonumber \\
+&\quad + \beta_{speed} \cdot \text{ballBspeed\_z}_{ij} + \sum_c \beta_{tc,c} \cdot TC_{c,ij} + u_i \label{eq:mean} \\
+u_i &\sim \mathcal{N}(0, \tau) \label{eq:random}
+\end{align}
+
+where $y_{ij}$ is the prediction error for participant $i$ on trial $j$ (directional error for egress and mass+size conditions; absolute error for temporal and overlap conditions), $\sigma_{level[j]}$ is the residual standard deviation estimated separately for each manipulation level, $\beta_{HQ}$ captures the HQ effect at the reference level, $\beta_{HQ \times level,k}$ captures the deviation of the HQ effect at level $k$ from the reference, and $u_i$ is a participant-level random intercept with standard deviation $\tau$. Simple slopes (the HQ effect at each level) were computed as $\beta_{HQ} + \beta_{HQ \times level,k}$ for non-reference levels and $\beta_{HQ}$ for the reference level.
+
+\paragraph{Trial-level covariates.} Two covariates were included to control for stimulus properties that could confound HQ effects:
+\begin{itemize}[noitemsep]
+    \item \textbf{Ball speed} ($\text{ballBspeed\_z}$): Z-scored speed of ball B at collision, included because faster targets are harder to predict, and trial compositions could differ systematically by HQ level.
+    \item \textbf{Trajectory category} (egress conditions only): Dummy-coded indicators for Opposing ($TC_{opposing}$) and Concordant ($TC_{concordant}$) trajectories, with Perpendicular as the reference category, controlling for systematic trajectory effects on error direction.
+\end{itemize}
+
+\paragraph{Priors.} Weakly informative priors were specified to regularize estimates while remaining data-driven:
+\begin{itemize}[noitemsep]
+    \item Intercept: $\beta_0 \sim \mathcal{N}(0, 0.5)$
+    \item HQ main effect: $\beta_{HQ} \sim \mathcal{N}(0, 0.2)$
+    \item Level effects: $\beta_{level,k} \sim \mathcal{N}(0, 0.5)$
+    \item HQ $\times$ Level interactions: $\beta_{HQ \times level,k} \sim \mathcal{N}(0, 0.2)$
+    \item Covariate effects: $\beta_{speed}, \beta_{tc,c} \sim \mathcal{N}(0, 0.2)$
+    \item Level-specific residual SDs: $\sigma_{level} \sim \text{HalfNormal}(0.3)$
+    \item Random intercept SD: $\tau \sim \text{HalfNormal}(0.3)$
+\end{itemize}
+
+The $\sigma$ prior (HalfNormal(0.3), 95\% mass below $\approx$0.59) was chosen to comfortably cover the empirical range of residual SDs (0.025--0.085 across conditions) while regularizing against implausibly large values.
+
+\paragraph{Estimation.} All models were fit using PyMC (version 5) with the No-U-Turn Sampler (NUTS). Sampling used 4 chains $\times$ 2{,}000 posterior draws (1{,}000 tuning iterations), target acceptance rate = 0.95, and random seed = 42 for reproducibility. Convergence was assessed via $\hat{R}$ (target $< 1.01$), effective sample size (ESS bulk and tail $> 400$), and divergent transitions (target = 0).
+
+\paragraph{Credibility threshold.} A posterior probability exceeding 95\% (i.e., P($\beta > 0$ $|$ data) $> 0.95$ or P($\beta < 0$ $|$ data) $> 0.95$) was taken as evidence for a credible effect. This threshold was chosen for comparability with conventional two-tailed $\alpha = .05$.
+
+\subsubsection{Model 2: HQ $\rightarrow$ Confidence}
+\label{sec:method-hq-confidence}
+
+The same heteroscedastic GLMM architecture was applied with within-participant normalized confidence (0--1 scale) as the outcome. Confidence was normalized within each participant by rescaling to the participant's observed range, removing between-participant differences in scale usage. Priors were adjusted for the bounded outcome: $\beta_0 \sim \mathcal{N}(0.5, 0.2)$, $\sigma \sim \text{HalfNormal}(0.2)$, $\tau \sim \text{HalfNormal}(0.1)$.
+
+\subsubsection{Model 3: Error $\times$ HQ $\rightarrow$ Confidence (Metacognitive Moderation)}
+\label{sec:method-metacognition}
+
+To test whether HQ moderates the error-confidence relationship, a per-level model was fit at each of 19 condition-levels:
+\begin{align}
+confidence_{ij} &\sim \mathcal{N}(\mu_{ij}, \sigma) \\
+\mu_{ij} &= \beta_0 + \beta_{error} \cdot error\_z_{ij} + \beta_{HQ} \cdot HQ\_z_i + \beta_{error \times HQ} \cdot error\_z_{ij} \cdot HQ\_z_i + u_i \\
+u_i &\sim \mathcal{N}(0, \tau)
+\end{align}
+
+The key parameter is $\beta_{error \times HQ}$: a positive value indicates that higher HQ \emph{weakens} the negative error-confidence coupling (i.e., poorer metacognitive calibration). Within-level z-scoring of error was applied to standardize across levels with different error magnitudes. Priors: $\beta_0 \sim \mathcal{N}(0.5, 0.2)$; $\beta_{error}, \beta_{HQ} \sim \mathcal{N}(0, 0.2)$; $\beta_{error \times HQ} \sim \mathcal{N}(0, 0.1)$; $\sigma \sim \text{HalfNormal}(0.2)$; $\tau \sim \text{HalfNormal}(0.1)$.
+
+\subsubsection{Model 4: Bivariate Error-Confidence Model}
+\label{sec:method-bivariate}
+
+A complementary approach jointly modeled error and confidence to estimate their residual correlation after accounting for HQ:
+\begin{align}
+\begin{pmatrix} error\_z_{ij} \\ confidence_{ij} \end{pmatrix} &\sim \text{MvNormal}\left(\begin{pmatrix} \mu_{e,ij} \\ \mu_{c,ij} \end{pmatrix}, \Sigma\right) \\
+\mu_{e,ij} &= \beta_{e,0} + \beta_{e,HQ} \cdot HQ\_z_i + u_{e,i} \\
+\mu_{c,ij} &= \beta_{c,0} + \beta_{c,HQ} \cdot HQ\_z_i + u_{c,i}
+\end{align}
+
+where $\Sigma$ is parameterized via residual standard deviations ($\sigma_e$, $\sigma_c$) and a correlation parameter $\rho \sim \text{Uniform}(-1, 1)$. A credibly negative $\rho$ would indicate genuine metacognitive coupling (more error $\rightarrow$ less confidence) at the residual level. Separate models were fit at each of 16 condition-levels.
+
+\subsubsection{Model 5: Latent Class Mixture Models}
+\label{sec:method-latent-class}
+
+Gaussian mixture models with $K = 2, 3, 4$ latent classes were fit to participant-level summary statistics (mean error, mean confidence, HQ) to identify data-driven subgroups with distinct HQ-behavior profiles. Model selection used the Widely Applicable Information Criterion (WAIC). Sampling employed stricter convergence settings (target acceptance = 0.99, 1{,}500 tuning iterations) given the multimodal posterior landscape.
+
+\subsubsection{Model 6: Hierarchical Cross-Condition Pooling}
+\label{sec:method-hierarchical}
+
+To estimate the global HQ effect across conditions while allowing for between-condition heterogeneity, a non-centered hierarchical model partially pooled condition-level HQ slopes toward a global mean:
+\begin{align}
+y_{ij} &\sim \mathcal{N}(\alpha_{cl[j]} + \theta_{cl[j]} \cdot HQ\_z_i + u_i, \sigma_{cl[j]}) \\
+\theta_{cl} &= \mu_{global} + \tau_{\theta} \cdot \theta_{raw,cl} \\
+\theta_{raw,cl} &\sim \mathcal{N}(0, 1)
+\end{align}
+
+where $cl$ indexes condition-levels, $\mu_{global}$ is the global mean HQ slope, and $\tau_{\theta}$ governs heterogeneity across condition-levels. Separate models were fit for deviating conditions (egress, mass+size, egress+overlap, egress+temporal---where physics endpoints differ from natural trajectories) and non-deviating conditions (temporal, overlap---where only perceptual context changes). Priors: $\mu_{global} \sim \mathcal{N}(0, 0.2)$; $\tau_{\theta} \sim \text{HalfNormal}(0.1)$; $\alpha_{cl} \sim \mathcal{N}(0, 0.5)$; $\sigma_{cl} \sim \text{HalfNormal}(0.5)$; $\tau_u \sim \text{HalfNormal}(0.3)$.
+
+\subsubsection{Multiplicity Control}
+
+Per-level analyses tested 19 individual levels across 6 conditions. To address multiplicity, we adopted a dual strategy: (a) Bonferroni-corrected credibility threshold ($\alpha_{corrected} = 0.05/19 = 0.0026$, corresponding to P $> 99.74\%$) as a conservative benchmark; and (b) the hierarchical model (Model 6), which provides partial pooling as a principled, model-based multiplicity correction by shrinking extreme estimates toward the group mean.
+
+% -------------------------------------------------------------------------
+\subsection{Results}
+% -------------------------------------------------------------------------
+
+\subsubsection{Convergence Diagnostics}
+
+All models achieved satisfactory convergence. For the primary heteroscedastic GLMMs: maximum $\hat{R} = 1.004$, minimum ESS (bulk) $= 1{,}490$, minimum ESS (tail) $= 1{,}965$, and zero divergent transitions across all conditions. Per-level metacognition and bivariate models showed comparable diagnostic quality.
+
+\subsubsection{HQ Effects on Prediction Error and Confidence (Models 1--2)}
+\label{sec:results-hq-error}
+
+Figures~\ref{fig:halfeye-egress}--\ref{fig:halfeye-mass-size} present the posterior distributions of HQ simple slopes on prediction error (left panels) and normalized confidence (right panels) at each manipulation level for each condition. In all figures, distributions exceeding the 95\% credibility threshold are shown in color; non-credible distributions are shown in gray. Thick bars denote 66\% credible intervals; thin bars denote 95\% credible intervals; points mark the posterior median. All results are from the covariate-adjusted model controlling for ball speed and trajectory category (see Section~\ref{sec:method-hq-error}).
+
+The model learned level-specific residual variances that closely tracked empirical error variability, confirming that the heteroscedastic specification was warranted. Covariate effects were condition-specific: ball speed was negatively associated with error in egress conditions ($\hat{\beta}_{speed} = -0.020$, P($\beta > 0$) = 0.0\%) and positively associated in overlap ($\hat{\beta} = +0.018$, P = 100\%) and mass+size ($\hat{\beta} = +0.014$, P = 100\%) conditions. For egress conditions, Concordant trajectories were credibly associated with smaller errors ($\hat{\beta} = -0.014$, P($\beta > 0$) = 0.6\%). These covariate effects were absorbed into the model, ensuring that HQ simple slopes reflect individual differences net of trial-level stimulus confounds.
+
+% --- EGRESS MAGNITUDE ---
+
+\paragraph{Egress magnitude.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/halfeye_combined_egress_magnitude.png}
+\caption{Egress magnitude: Posterior distributions of HQ simple slopes on directional error (left) and normalized confidence (right) at each egress magnitude level ($|4.5°|$, $|7.5°|$, $|15°|$). The model estimated monotonically increasing residual variance: $\hat{\sigma}_{|4.5°|} = 0.053$, $\hat{\sigma}_{|7.5°|} = 0.069$, $\hat{\sigma}_{|15°|} = 0.078$.}
+\label{fig:halfeye-egress}
+\end{figure}
+
+Egress magnitude showed a threshold effect on prediction error (Figure~\ref{fig:halfeye-egress}, left): only the largest deviation ($|15°|$) reached credibility (P = 95.4\%), while smaller magnitudes showed no credible association ($|4.5°|$: P = 71.0\%; $|7.5°|$: P = 52.8\%). This magnitude-specificity indicates that HQ influences egress prediction only when violations are large enough to create substantial perceptual conflict.
+
+The confidence pattern (Figure~\ref{fig:halfeye-egress}, right) showed the opposite gradient: credible positive effects at $|4.5°|$ (P = 98.0\%) and $|7.5°|$ (P = 99.4\%), but not at $|15°|$ (P = 87.9\%). This complementary dissociation---error effects at high magnitudes, confidence effects at low magnitudes---suggests that HQ influences these outcomes through partially independent mechanisms.
+
+% --- TEMPORAL DELAY ---
+
+\paragraph{Temporal delay.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/v5/by_subcondition/temporal/bayesian_glmm/halfeye_combined_temporal_with_control.png}
+\caption{Temporal delay: Posterior distributions of HQ simple slopes on absolute error (left) and normalized confidence (right) at each delay level (Control 0 frames through 5 frames). The Control (0 frames) level---which presents unmanipulated physics---is included as a baseline reference. Residual variance ranged from $\hat{\sigma} = 0.029$ (4 frames) to $\hat{\sigma} = 0.052$ (Control 0 frames).}
+\label{fig:halfeye-temporal}
+\end{figure}
+
+Temporal delay showed the most robust and consistent HQ effects on prediction error (Figure~\ref{fig:halfeye-temporal}, left): four of five manipulation levels reached the credibility threshold (1 frame: P = 98.7\%; 2 frames: P = 99.6\%; 3 frames: P = 99.4\%; 5 frames: P = 99.9\%), with only 4 frames falling short (P = 88.7\%). The Control baseline (0 frames) also showed a credible positive effect (P = 99.6\%), indicating that HQ predicted higher absolute errors even in unmanipulated trials. The strongest effect emerged at 5 frames (mean $\beta = +0.014$, P = 99.9\%).
+
+For confidence (Figure~\ref{fig:halfeye-temporal}, right), credible positive effects emerged at 4 frames (P = 98.8\%)---notably the one level where the error effect was \emph{not} credible---and at 2 frames (P = 95.5\%). Other temporal levels showed near-threshold positive trends (1 frame: P = 94.3\%; 3 frames: P = 94.5\%; 5 frames: P = 94.1\%) without reaching credibility. The Control baseline showed no credible confidence effect (P = 82.5\%).
+
+% --- OVERLAP RATIO ---
+
+\paragraph{Overlap ratio.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/v5/by_subcondition/overlap/bayesian_glmm/halfeye_combined_overlap_with_control.png}
+\caption{Overlap ratio: Posterior distributions of HQ simple slopes on absolute error (left) and normalized confidence (right) at each overlap level (Control 1.0 through 1.25). The Control (1.0) level---which presents the standard collision overlap---is included as a baseline reference. Residual variance ranged from $\hat{\sigma} = 0.027$ (1.10) to $\hat{\sigma} = 0.053$ (Control 1.0).}
+\label{fig:halfeye-overlap}
+\end{figure}
+
+Overlap ratio showed a broad pattern of HQ effects on error (Figure~\ref{fig:halfeye-overlap}, left): three of four manipulation levels were credible (0.90: P = 95.8\%; 1.10: P = 99.1\%; 1.25: P = 99.0\%), with only the most extreme ratio (0.75) falling short (P = 82.1\%). The Control baseline (1.0) also showed a credible positive effect (P = 99.5\%), again indicating that HQ predicted higher errors in unmanipulated trials. Effects were uniformly positive across all levels.
+
+For confidence (Figure~\ref{fig:halfeye-overlap}, right), credible positive effects emerged at the 0.90 (P = 98.9\%) and 1.25 (P = 96.2\%) levels, partially overlapping with the error-credible levels. The 0.75 and 1.10 levels showed weaker, non-credible positive trends. The Control baseline showed no credible confidence effect (P = 81.4\%).
+
+% --- MASS+SIZE ---
+
+\paragraph{Mass+size.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/v5/by_subcondition/mass+size/bayesian_glmm/halfeye_combined_mass_size.png}
+\caption{Mass+size: Posterior distributions of HQ simple slopes on directional error (left) and normalized confidence (right) at each mass ratio level (Light 0.6, Balanced 1.0, Heavy 1.4). Residual variance was relatively homogeneous ($\hat{\sigma} \approx 0.080$--$0.085$).}
+\label{fig:halfeye-mass-size}
+\end{figure}
+
+Mass+size showed no credible positive HQ effects on error (Figure~\ref{fig:halfeye-mass-size}, left); instead, there was a trend toward \emph{negative} effects (higher HQ $\rightarrow$ smaller directional errors), particularly at the Heavy level (P($\beta < 0$) = 96.2\%). This reversed direction relative to other conditions is consistent with the near-zero global effect and high heterogeneity found in the hierarchical model for deviating conditions (Section~\ref{sec:results-hierarchical}).
+
+Mass+size also showed no credible HQ effects on confidence at any level (Figure~\ref{fig:halfeye-mass-size}, right), with all posterior probabilities near chance (25\%--60\%).
+
+% --- CROSS-CONDITION SUMMARY ---
+
+\paragraph{Error--confidence dissociation.} Across conditions, HQ effects on error and confidence showed a complementary pattern: error effects were strongest at high-violation levels (egress $|15°|$, temporal 1--3 and 5 frames, overlap 0.90--1.25), while confidence effects emerged at low-to-medium violation levels (egress $|4.5°|$ and $|7.5°|$, temporal 2 and 4 frames, overlap 0.90 and 1.25) where error effects were absent or weak. This dissociation suggests that HQ influences error and confidence through partially independent mechanisms: higher-HQ individuals showed both elevated prediction errors (at high-violation levels) and elevated confidence (at low-violation levels), but these effects did not consistently co-occur at the same manipulation levels.
+
+\subsubsection{Metacognitive Moderation (Model 3)}
+\label{sec:results-metacognition}
+
+Across all 19 condition-level combinations, only \textbf{one} showed a credible Error $\times$ HQ interaction: egress+temporal 5 frames (P($\beta_{error \times HQ} > 0$) = 99.7\%, mean $\beta = +0.041$). With 19 independent tests at a 5\% false positive rate, approximately one false positive is expected by chance. The finding does not replicate in the main temporal 5-frame condition (P = 22.1\%, opposite sign), consistent with a chance finding.
+
+HQ does \emph{not} moderate the error-confidence relationship. Higher-HQ individuals showed elevated errors and elevated confidence at specific manipulation levels, but these effects operated independently---ruling out a global metacognitive deficit account in which higher psychotic-like experiences would lead to systematically poorer calibration between objective performance and subjective confidence.
+
+\subsubsection{Bivariate Error-Confidence Model (Model 4)}
+\label{sec:results-bivariate}
+
+Across 16 condition-level combinations, only temporal 1-frame showed a credible negative residual correlation ($\hat{\rho} = -0.241$, 95\% CI [$-$0.398, $-$0.061], P($\rho < 0$) = 99.6\%), suggesting genuine metacognitive coupling only at the smallest temporal perturbation. All other levels showed $\rho$ estimates near zero. This converges with the interaction-based analysis (Model 3): trial-level metacognitive calibration between error and confidence is generally weak or absent across experimental conditions.
+
+\subsubsection{Latent Class Mixture Models (Model 5)}
+\label{sec:results-latent-class}
+
+For the \textbf{egress magnitude} condition, WAIC favored $K = 4$ classes (WAIC = $-$191.1 vs.\ $-$182.3 for $K = 3$). The dominant class (64\% of participants) showed near-zero HQ slopes for both error and confidence, indicating that the majority of participants showed no relationship between psychotic-like experiences and physics prediction. The remaining 36\% were distributed across three minority classes with more pronounced HQ effects. Subscale profile differences between classes were graded rather than categorical, consistent with a dimensional model of psychotic-like experiences.
+
+For the \textbf{temporal} condition, only $K = 2$ was successfully estimated. The two-class solution identified one majority class ($\sim$70\%) with weak HQ-error associations and one minority class ($\sim$30\%) with stronger positive effects, suggesting that the robust temporal HQ effect is partially driven by a subpopulation with elevated psychometric profiles.
+
+\subsubsection{Hierarchical Cross-Condition Pooling (Model 6)}
+\label{sec:results-hierarchical}
+
+\begin{table}[H]
+\centering
+\caption{Hierarchical cross-condition pooling: Global HQ effects on error and confidence.}
+\begin{tabular}{llccccc}
+\toprule
+Condition Group & Outcome & $\mu_{global}$ & 95\% CI & P($\mu > 0$) & Credible? & $\tau_{\theta}$ \\
+\midrule
+Deviating & Error & +0.003 & [$-$0.069, +0.080] & 53.1\% & No & 0.074 \\
+Deviating & Confidence & +0.074 & [$-$0.030, +0.178] & 91.6\% & No & --- \\
+\textbf{Non-deviating} & \textbf{Error} & \textbf{+0.171} & \textbf{[+0.040, +0.297]} & \textbf{99.4\%} & \textbf{Yes} & \textbf{0.038} \\
+\textbf{Non-deviating} & \textbf{Confidence} & \textbf{+0.123} & \textbf{[+0.004, +0.237]} & \textbf{97.9\%} & \textbf{Yes} & --- \\
+\bottomrule
+\end{tabular}
+\label{tab:hierarchical-pooling}
+\end{table}
+
+After partial pooling across condition-levels, the global HQ effect diverged sharply between condition types. \textbf{Non-deviating conditions} (temporal, overlap)---where physics endpoints are identical to natural trajectories but perceptual context is altered---showed a credible positive global HQ effect on error ($\hat{\mu} = +0.171$, P = 99.4\%) with low heterogeneity ($\hat{\tau} = 0.038$), indicating a consistent effect across temporal and overlap levels. These conditions also showed a credible global HQ effect on confidence ($\hat{\mu} = +0.123$, P = 97.9\%).
+
+\textbf{Deviating conditions} (egress, mass+size, crossovers)---where physics endpoints differ from natural predictions---showed a near-zero global HQ effect on error ($\hat{\mu} = +0.003$, P = 53.1\%) with moderate heterogeneity ($\hat{\tau} = 0.074$). The higher heterogeneity indicates that HQ effects in deviating conditions are level-specific (e.g., the $|15°|$ egress effect) and directionally variable, averaging to near zero when pooled.
+
+\subsubsection{Robustness to Covariate Specification}
+\label{sec:results-covariates}
+
+To confirm that the covariate-adjusted results reported above are not artifacts of the covariate inclusion itself, a reduced model without trial-level covariates (ball speed and trajectory category) was also fit. Across all 15 condition-levels, the posterior probability shifts between the covariate-adjusted and reduced models were generally small: all 15 levels showed shifts $< 5$ percentage points. Egress $|15°|$ shifted from 95.5\% (base) to 95.4\% (covariate-adjusted), a negligible 0.1 pp difference well within MCMC sampling variability, retaining its credible classification. All other credible levels retained their classification, confirming robustness to covariate specification.
+
+\paragraph{Covariate main effects.} The covariates themselves showed interpretable effects on error. Ball speed ($\beta_{speed}$) had condition-specific directional effects: credibly negative in egress ($\beta = -0.020$, P($\beta > 0$) = 0.0\%), meaning faster collisions produced \emph{smaller} errors (clearer trajectory information), but credibly positive in overlap ($\beta = +0.018$, P = 100\%) and mass+size ($\beta = +0.014$, P = 100\%), meaning faster motion increased errors when spatial or mass discrimination was required. Ball speed had no credible effect on error in temporal conditions (P = 62.5\%) or on confidence in any condition (all P between 5.8\% and 88.5\%), indicating a perceptual-level rather than decision-level influence.
+
+For trajectory category (egress conditions only), Concordant trajectories credibly reduced error in the main egress condition ($\beta_{tc,conc} = -0.014$, P($\beta > 0$) = 0.5\%), consistent with simpler collision geometry producing more predictable post-collision trajectories. Opposing trajectories credibly increased error in the egress+temporal crossover ($\beta_{tc,opp} = +0.021$, P = 99.8\%), suggesting that opposing approach geometry amplifies the effect of temporal ambiguity on prediction difficulty.
+
+\subsubsection{HQ-Dependent Response Variance}
+\label{sec:results-hq-variance}
+
+The heteroscedastic GLMM models level-specific residual variance ($\sigma_j$), but the base model treats variance as independent of HQ. To test whether response \emph{variability} also depends on psychotic-like experiences, we extended the variance submodel:
+\begin{equation}
+\log(\sigma_{ij}) = \log(\sigma_{0,j}) + \beta_{\sigma,HQ} \cdot HQ_{z,i}
+\end{equation}
+
+\paragraph{Error variance increases with HQ.} All four conditions showed credible positive $\beta_{\sigma,HQ}$: temporal ($+0.171$, 95\% CI $[+0.128, +0.216]$, P = 100\%), overlap ($+0.095$, $[+0.050, +0.141]$, P = 100\%), egress ($+0.090$, $[+0.059, +0.122]$, P = 100\%), and mass+size ($+0.073$, $[+0.033, +0.115]$, P = 100\%). Higher-HQ individuals produce 15--40\% more variable prediction errors ($\sigma$ ratio $\approx 1.15$--$1.4\times$ between $\pm 1$ SD of HQ), with the effect strongest in the temporal condition.
+
+\paragraph{Confidence variance decreases with HQ.} Three of four conditions showed credible \emph{negative} $\beta_{\sigma,HQ}$ for confidence: overlap ($-0.129$, P = 0.0\%), egress ($-0.111$, P = 0.0\%), temporal ($-0.093$, P = 0.0\%). Mass+size showed a borderline positive effect ($+0.034$, P = 95.9\%). This means higher-HQ individuals produce \emph{less variable} confidence ratings---their confidence responses are more stereotyped, with less trial-to-trial fluctuation.
+
+\paragraph{Error--confidence variance dissociation.} The opposing signs of $\beta_{\sigma,HQ}$ for error (positive) and confidence (negative) reveal a striking double dissociation: high-HQ individuals are noisier in their predictions but more rigid in their confidence ratings. This pattern suggests reduced metacognitive sensitivity at the variance level---confidence does not track the increased trial-to-trial fluctuation in prediction accuracy. Importantly, this variance-level dissociation is distinct from the mean-level metacognitive analysis (Section~\ref{sec:results-metacognition}), which found no credible Error $\times$ HQ $\rightarrow$ Confidence interaction; the present analysis reveals that the decoupling operates at the level of response \emph{dispersion} rather than mean coupling.
+
+\subsubsection{Level-Specific Error$\rightarrow$Confidence Slopes}
+\label{sec:results-error-slopes}
+
+The hierarchical metacognition model (Section~\ref{sec:results-metacognition}) includes level-specific offsets for the error$\rightarrow$confidence slope ($\beta_\text{error} + \beta_\text{error,level}[j]$), which we extracted to test whether error--confidence coupling varies across egress magnitudes.
+
+\begin{table}[h]
+\centering
+\caption{Level-specific error$\rightarrow$confidence slopes (egress magnitude, hierarchical model).}
+\begin{tabular}{lcccc}
+\toprule
+Level & $\beta_\text{error}$ total & 95\% CI & P($\beta < 0$) & Credible? \\
+\midrule
+$|4.5°|$ & $-0.008$ & $[-0.019, +0.002]$ & 94.7\% & No \\
+$|7.5°|$ & $-0.005$ & $[-0.015, +0.006]$ & 82.1\% & No \\
+$|15°|$  & $-0.010$ & $[-0.027, +0.003]$ & 93.7\% & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Global $\beta_\text{error} = -0.008$, 95\% CI $[-0.032, +0.014]$, P($\beta < 0$) = 86.3\%. The error$\rightarrow$confidence slope is weakly negative at all three levels---directionally consistent with calibration---but none reach the 95\% credibility threshold. Because path~$b$ (error$\rightarrow$confidence) is essentially null, error cannot serve as a mediator between HQ and confidence.
+
+\subsubsection{Bayesian Mediation: HQ $\rightarrow$ Error $\rightarrow$ Confidence}
+\label{sec:results-mediation}
+
+The magnitude-dependent dissociation documented above---HQ predicts \emph{error} at $|15°|$ but \emph{confidence} at $|4.5°|$ and $|7.5°|$---raises the question of whether the HQ$\rightarrow$confidence effect is mediated through error. We fit a 1--1--1 Bayesian mediation model separately at each egress magnitude:
+
+\begin{align}
+\text{Path } a: \quad \text{error\_z}_{ij} &= a_0 + a_\text{HQ} \cdot \text{HQ\_z}_i + u_{e,i} + \varepsilon_e \\
+\text{Path } b + c': \quad \text{conf\_norm}_{ij} &= b_0 + b_\text{error} \cdot \text{error\_z}_{ij} + c' \cdot \text{HQ\_z}_i + u_{c,i} + \varepsilon_c
+\end{align}
+
+Derived quantities computed element-wise from posterior samples: indirect effect $= a_\text{HQ} \times b_\text{error}$, direct effect $= c'$, total effect $= c' + a_\text{HQ} \times b_\text{error}$. Participant random intercepts were included in both equations (non-centered parameterization). Models were fit using PyMC with the numpyro NUTS sampler: 1{,}000 draws, 1{,}000 tuning, 4 chains, target acceptance = 0.95.
+
+\begin{table}[h]
+\centering
+\caption{Bayesian mediation path estimates by egress magnitude.}
+\begin{tabular}{llcccc}
+\toprule
+Level & Path & Estimate & 95\% CI & P($>$0) & Credible? \\
+\midrule
+\multirow{4}{*}{$|4.5°|$} & $a$ (HQ$\rightarrow$Error) & $+0.016$ & $[-0.065, +0.100]$ & 64.9\% & No \\
+ & $b$ (Error$\rightarrow$Conf) & $-0.003$ & $[-0.014, +0.009]$ & 33.8\% & No \\
+ & $c'$ (Direct) & $\mathbf{+0.026}$ & $\mathbf{[+0.000, +0.052]}$ & \textbf{97.6\%} & \textbf{Yes} \\
+ & Indirect ($a \times b$) & $-0.000$ & $[-0.001, +0.001]$ & 45.4\% & No \\
+\midrule
+\multirow{4}{*}{$|7.5°|$} & $a$ (HQ$\rightarrow$Error) & $-0.003$ & $[-0.078, +0.073]$ & 46.3\% & No \\
+ & $b$ (Error$\rightarrow$Conf) & $-0.002$ & $[-0.014, +0.010]$ & 35.8\% & No \\
+ & $c'$ (Direct) & $\mathbf{+0.034}$ & $\mathbf{[+0.004, +0.064]}$ & \textbf{98.8\%} & \textbf{Yes} \\
+ & Indirect ($a \times b$) & $+0.000$ & $[-0.001, +0.001]$ & 52.0\% & No \\
+\midrule
+\multirow{4}{*}{$|15°|$} & $a$ (HQ$\rightarrow$Error) & $\mathbf{+0.077}$ & $\mathbf{[-0.014, +0.167]}$ & \textbf{95.4\%} & \textbf{Yes} \\
+ & $b$ (Error$\rightarrow$Conf) & $-0.006$ & $[-0.027, +0.014]$ & 28.6\% & No \\
+ & $c'$ (Direct) & $+0.019$ & $[-0.011, +0.050]$ & 89.2\% & No \\
+ & Indirect ($a \times b$) & $-0.000$ & $[-0.003, +0.001]$ & 30.8\% & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three models converged ($\hat{R} < 1.01$, ESS $> 697$, 0 divergences). The indirect (mediated) effect was zero at every level, with 95\% CIs tightly centered at zero. This null mediation arises because path~$b$ (error$\rightarrow$confidence) is uniformly weak and non-credible (Section~\ref{sec:results-error-slopes}). At $|4.5°|$ and $|7.5°|$, HQ influences confidence entirely through a direct pathway ($c'$) that bypasses error. At $|15°|$, HQ increases error (path~$a$, P = 95.4\%) but this does not propagate to confidence.
+
+\paragraph{Interpretation.} The complete independence of HQ's error and confidence effects argues against a simple ``gain'' account where HQ uniformly amplifies both predictions and confidence. Instead, HQ appears to influence confidence through a metacognitive pathway (e.g., prior belief strength, self-assessment bias) that is dissociable from the perceptual prediction pathway through which HQ affects error at large violations. This finding strengthens the detection-threshold interpretation: at subliminal violation levels, HQ biases metacognitive assessment (elevated confidence) without perceptual impairment; at supraliminal levels, HQ biases perceptual predictions (larger errors) through a separate mechanism.
+
+\subsubsection{Multiplicity-Adjusted Summary}
+
+Applying Bonferroni correction across the 19 condition-levels tested:
+\begin{itemize}[noitemsep]
+    \item \textbf{HQ$\rightarrow$Error}: 9 of 19 levels exceeded 95\% posterior probability; temporal 5 frames (P = 99.9\%) was the only level to exceed the Bonferroni-corrected threshold of 99.74\%
+    \item \textbf{HQ$\rightarrow$Confidence}: 6 of 19 levels exceeded 95\%; none exceeded the Bonferroni threshold (strongest: overlap 0.90 at P = 98.9\% and temporal 4 frames at P = 98.8\%)
+    \item \textbf{Error $\times$ HQ$\rightarrow$Confidence}: 1 of 19 exceeded 95\% (egress+temporal 5 frames at P = 99.7\%), which narrowly exceeds the Bonferroni threshold but does not replicate across related conditions
+\end{itemize}
+
+The hierarchical model (Model 6) provides a complementary, model-based multiplicity adjustment via partial pooling, shrinking extreme per-level estimates 50--95\% toward the group mean. Under this approach, the non-deviating global HQ$\rightarrow$Error effect (P = 99.4\%) and the non-deviating global HQ$\rightarrow$Confidence effect (P = 97.9\%) both remain credible, confirming that the temporal and overlap HQ effects reflect genuine signal rather than capitalization on chance.
+
+\subsubsection{Summary of Bayesian Analyses}
+
+Across six complementary Bayesian models, the following integrative patterns emerged:
+
+\begin{enumerate}
+    \item \textbf{HQ predicts prediction error in perceptual-context conditions.} Temporal delay showed the most robust effects (4/5 levels credible; global $\mu = +0.171$, P = 99.4\%), followed by overlap (3/4 levels credible). Egress reached credibility at $|15°|$ (P = 95.4\%). Mass+size showed no positive effects.
+
+    \item \textbf{HQ predicts confidence at different levels than it predicts error.} Credible confidence effects emerged at small-to-medium violation levels (egress $|4.5°|$, $|7.5°|$; temporal 2 and 4 frames; overlap 0.90 and 1.25) where error effects were absent or weak, suggesting partially independent mechanisms.
+
+    \item \textbf{HQ does not impair metacognitive calibration.} The Error $\times$ HQ interaction was essentially null (1/19 credible, consistent with chance). The bivariate model confirmed weak residual error-confidence coupling. Higher-HQ individuals showed both elevated errors and elevated confidence, but these effects operated independently.
+
+    \item \textbf{Effects are robust to covariate specification.} Removing ball speed and trajectory category covariates changed no credibility conclusions (maximum $\Delta$P = 4.8 percentage points at a non-credible level), confirming that the reported effects are not artifacts of covariate inclusion.
+
+    \item \textbf{HQ increases error variance but decreases confidence variance.} The HQ-dependent variance model revealed a double dissociation: higher-HQ individuals showed more variable prediction errors (all 4 conditions credible, P = 100\%) but less variable confidence ratings (3/4 conditions credible, P = 0\%). This suggests reduced metacognitive sensitivity at the dispersion level---confidence does not track increased trial-to-trial fluctuation in performance.
+
+    \item \textbf{Non-deviating vs.\ deviating conditions diverge.} Hierarchical pooling revealed a homogeneous global HQ effect in non-deviating conditions (temporal, overlap) and heterogeneous, level-specific effects in deviating conditions (egress, mass+size). This suggests that HQ influences perceptual inference most consistently when the physics violation alters perceptual context (timing, spatial overlap) rather than trajectory endpoints.
+
+    \item \textbf{A minority subpopulation drives continuous effects.} Latent class models indicate that $\sim$64\% of participants show no HQ-behavior relationship; continuous HQ effects are driven by minority classes ($\sim$36\%) with elevated psychometric profiles.
+
+    \item \textbf{HQ$\rightarrow$confidence is not mediated through error.} Bayesian mediation analysis (Section~\ref{sec:results-mediation}) confirmed that the indirect effect (HQ$\rightarrow$Error$\rightarrow$Confidence) was zero at all three egress levels. The null mediation arises because error$\rightarrow$confidence coupling is uniformly weak. HQ influences confidence via a direct pathway at small magnitudes and influences error via a separate pathway at large magnitudes, confirming dissociable mechanisms.
+\end{enumerate}
+
+% =============================================================================
+% SECTION 5: SUMMARY AND INTEGRATION
+% =============================================================================
+\section{Summary and Integration}
+\label{sec:summary}
+
+This study investigated the relationship between psychotic-like experiences and physics prediction accuracy using a Michotte collision paradigm with systematic physics violations. One hundred twenty participants (after quality filtering) completed the task while their predictions were analyzed in relation to a continuous Hallucinatory Quotient (HQ) composite derived from 12 psychometric subscales.
+
+\subsection{Overview of Key Findings}
+
+\textbf{Physics manipulations produced robust effects on prediction accuracy.} Mass ratio showed the largest influence on directional error ($\eta^2 = .124$), followed by egress angle ($\eta^2 = .029$) and temporal delay ($\eta^2 = .011$). These findings confirm that participants were sensitive to the physics manipulations and adjusted their predictions accordingly.
+
+\textbf{HQ effects were significant in the temporal condition.} The temporal delay manipulation showed a robust HQ association with absolute error ($r = +.25$, $p = .007$**), indicating that higher psychotic-like experiences were associated with larger prediction errors when temporal delays were present.
+
+\textbf{Egress condition showed magnitude-dependent HQ effects.} When using combined $\pm$ magnitudes, HQ showed a significant effect specifically at the largest violation magnitude: $|15°|$ ($r = +.24$, $p = .011$*), while smaller magnitudes showed no association ($|4.5°|$: $r = +.08$, $p = .37$; $|7.5°|$: $r = -.04$, $p = .69$). The overall egress correlation was not significant ($r = +.12$, $p = .21$).
+
+\textbf{Magnitude-dependent threshold at $15°$ driven by Opposing trajectories.} The $15°$ effect was specifically driven by Opposing trajectories---where egress deviations conflict with expected momentum direction. Pure egress showed $r = +.19$ ($p = .039$*); pooled analysis (including crossover conditions) showed $r = +.24$ ($p = .010$**). Perpendicular trajectories showed no effect ($r = +.04$, $p = .70$), indicating HQ-related biases emerge only when trajectory deviations maximally conflict with expected momentum.
+
+\textbf{Within-participant variability was robustly predicted by HQ.} HQ predicted trial-to-trial response variability ($r = +.26$, $p = .005$**), surviving Bonferroni correction. This finding suggests that elevated psychotic-like experiences may be associated with noisier prediction processes---participants with higher HQ scores showed greater inconsistency in their predictions independent of mean accuracy.
+
+\textbf{Normalized confidence showed parallel HQ effects.} Using within-participant normalized confidence (0--1 scale), significant positive HQ-confidence correlations emerged for egress (overall $r = +.20$, $p = .027$*) and temporal (overall $r = +.20$, $p = .033$*) conditions---the same conditions showing HQ effects on prediction error. This suggests that higher HQ is associated with both larger errors \emph{and} higher confidence, rather than preserved metacognition. Additionally, Concordant trajectories at pooled $15°$ showed elevated confidence ($r = +.20$, $p = .028$*), suggesting High HQ individuals show heightened confidence specifically when trajectories reinforce expected momentum direction.
+
+\subsection{Confidence and Metacognitive Awareness}
+
+A key finding was the \emph{parallel} relationship between prediction accuracy and confidence when using within-participant normalized ratings:
+
+\textbf{Parallel HQ $\times$ Confidence effects.} Using normalized confidence (0--1 scale within each participant), significant positive HQ-confidence correlations emerged in the same conditions showing HQ effects on prediction error: egress (overall $r = +.20$, $p = .027$) and temporal (overall $r = +.20$, $p = .033$). This indicates:
+
+\begin{enumerate}
+    \item \textbf{Coupled error and confidence}: Higher HQ is associated with both larger prediction errors \emph{and} higher confidence in egress and temporal conditions. This coupling suggests that HQ-related prediction biases are not accompanied by appropriate uncertainty---participants with higher psychotic-like experiences show \emph{overconfidence} relative to their accuracy.
+
+    \item \textbf{Altered metacognitive calibration}: Unlike the raw confidence metric (which suggested preserved metacognition), normalized confidence reveals that high HQ participants do not accurately track their own prediction quality. The positive HQ-confidence correlation in conditions with positive HQ-error correlations indicates a metacognitive miscalibration.
+
+    \item \textbf{Trajectory-specific confidence effect}: The Concordant confidence finding ($r = +.20$, $p = .028$) at pooled $15°$ suggests High HQ individuals show elevated confidence specifically when trajectory deviations align with expected momentum, potentially reflecting confirmatory processing that boosts both bias and certainty.
+
+    \item \textbf{Condition specificity}: The mass+size condition showed no HQ-confidence association (overall $r = -.03$, $p = .74$), indicating the metacognitive miscalibration is specific to trajectory deviation and temporal processing contexts.
+\end{enumerate}
+
+This pattern has implications for predictive coding accounts: the coupled error-confidence relationship suggests that HQ may influence not only perceptual inference but also the precision weighting of predictions, leading to both biased predictions and inappropriate certainty.
+
+\textbf{Magnitude-dependent error-confidence dissociation.} A striking crossover pattern emerged when examining HQ effects across violation magnitudes: at \textit{small} physics deviations, HQ significantly predicted confidence but not error; at \textit{large} physics deviations, HQ significantly predicted error but not confidence. Specifically, small egress magnitudes ($|4.5°|$, $|7.5°|$) showed significant HQ-confidence associations ($r = +.19$ to $+.21$, $p < .05$) with no error effects ($r < .10$, ns), while the largest magnitude ($|15°|$) showed significant HQ-error effects ($r = +.24$, $p = .011$) with no confidence effects ($r = +.13$, ns). This pattern replicated in overlap: the 1.10 and 1.25 levels showed significant error effects ($r = +.26$ and $+.25$, $p < .01$), while decrease levels (0.75, 0.90) showed weaker effects. Temporal delays showed consistent error effects across levels (2, 3, 5 frames: $r = +.25$ to $+.36$, all $p < .01$) without corresponding confidence effects. This dissociation suggests a detection threshold mechanism: subliminal violations (below conscious detection) produce metacognitive miscalibration (inflated confidence without behavioral impairment), while supraliminal violations (perceptually salient) produce behavioral impairment (larger errors) with normalized metacognition. HQ may thus affect different processing stages depending on violation salience---metacognitive monitoring for subtle deviations, perceptual/predictive inference for obvious deviations.
+
+\textbf{Bayesian mediation confirms independent pathways.} The magnitude-dependent dissociation was formally tested using Bayesian mediation analysis (Section~\ref{sec:results-mediation}). At all three egress levels, the indirect (mediated) effect of HQ$\rightarrow$Error$\rightarrow$Confidence was zero, with 95\% CIs tightly centered at zero. This null mediation arises because error$\rightarrow$confidence coupling (path~$b$) is uniformly weak and non-credible (Section~\ref{sec:results-error-slopes}). At $|4.5°|$ and $|7.5°|$, HQ influences confidence entirely through a direct pathway ($c' = +0.026$, P = 97.6\% and $c' = +0.034$, P = 98.8\%, respectively) that bypasses error. At $|15°|$, HQ increases error (path~$a = +0.077$, P = 95.4\%) but this signal does not propagate to confidence. The complete independence of HQ's error and confidence effects argues against a simple ``gain'' account and instead suggests HQ influences these outcomes through dissociable mechanisms---a metacognitive/self-assessment pathway for confidence and a perceptual prediction pathway for error.
+
+\subsection{Within-Participant Variability}
+
+Beyond mean error, HQ predicted within-participant response variability:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Metric & HQ $\rightarrow$ SD Correlation & $p$ \\
+\midrule
+Directional Error SD (egress) & $r = +.256$ & .005** \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+**survives Bonferroni correction
+\end{flushleft}
+\end{table}
+
+Higher HQ was robustly associated with greater trial-to-trial variability in predictions ($r = +.26$, $p = .005$), independent of mean bias effects. This finding is consistent with increased sensory or decision noise in individuals with elevated psychotic-like experiences.
+
+\subsection{Reaction Time Patterns}
+
+HQ showed a consistent positive association with reaction time across all conditions, with the egress condition reaching significance. Key patterns include:
+\begin{itemize}[noitemsep]
+    \item \textbf{Significant RT-HQ association in egress condition}: The egress condition showed a significant positive correlation between HQ and reaction time ($r = +.19$, $p = .045$), indicating higher HQ participants took more time when processing trajectory deviations.
+    \item \textbf{Consistent trend across conditions}: All HQ-RT correlations were positive ($r = +.09$ to $+.19$), suggesting higher HQ participants respond more slowly regardless of manipulation type.
+    \item \textbf{No magnitude-specific RT effects}: Unlike prediction error (which shows condition-specific effects, particularly in temporal trials), RT differences were consistent across egress magnitudes without systematic variation by violation size.
+    \item \textbf{Possible deliberation}: The pattern is consistent with higher HQ individuals engaging in more careful consideration before responding.
+\end{itemize}
+
+\subsection{Mouse Movement Behavior}
+
+Mouse cursor tracking provided convergent evidence for HQ-related behavioral differences:
+\begin{itemize}[noitemsep]
+    \item \textbf{Slower, more deliberate movement}: Higher HQ was associated with slower cursor velocity ($r = -.32$, $p < .001$), longer initial pauses before moving ($r = +.27$, $p < .001$), and longer total tracking duration ($r = +.25$, $p < .001$).
+    \item \textbf{Preserved spatial efficiency}: Path length showed no HQ association ($r = +.02$, ns), indicating that slower movement was not compensated by shorter paths.
+    \item \textbf{Trajectory convergence with prediction bias}: Post-collision cursor positions in egress trials showed subtle HQ group differences consistent with prediction bias patterns observed in the trial-level error analyses.
+\end{itemize}
+
+\subsection{Interpretive Considerations}
+
+The pattern of results suggests several possibilities:
+
+\begin{enumerate}
+    \item \textbf{Magnitude-dependent processing account.} The strongest egress HQ effect emerged at the largest violation magnitude ($|15°|$: $r = +.24$, $p = .011$*), specifically in Opposing trajectories where deviations conflict with expected momentum ($r = +.24$ pooled). This suggests HQ-related biases emerge only when physics violations are large enough to be detectable and maximally conflict with momentum expectations. The temporal condition also showed significant effects ($r = +.25$, $p = .007$**), indicating HQ may relate to processing of both spatial trajectory deviations and temporal information.
+
+    \item \textbf{Dual influence of HQ on predictions.} HQ appears to affect both prediction accuracy in specific conditions ($|15°|$ Opposing: $r = +.24$; temporal: $r = +.25$) and general response variability across conditions ($r = +.26$, $p = .005$**). The magnitude-specific and trajectory-specific effects suggest altered inference for large violations that conflict with expectations, while increased variability suggests generally noisier prediction processes.
+
+    \item \textbf{Implications for predictive coding accounts.} Predictive coding theories suggest that psychotic-like experiences may involve altered precision-weighting of predictions versus sensory input. The magnitude-dependent and trajectory-specific effects are particularly relevant: larger violations in Opposing directions may create stronger prediction errors that higher HQ individuals process differently. The increased variability finding ($r = +.26$) could reflect reduced precision in sensory representations or increased noise in decision processes.
+
+    \item \textbf{Alternative explanations.} The HQ effects might reflect factors beyond perceptual processing, including reduced task engagement, greater motor noise, or more exploratory response strategies.
+\end{enumerate}
+
+\subsection{Limitations}
+
+Several limitations constrain interpretation:
+
+\begin{enumerate}
+    \item \textbf{Multiple comparisons.} The $|15°|$ magnitude effect ($r = +.24$, $p = .011$*) and temporal condition effect ($r = +.25$, $p = .007$**) approach but do not survive strict Bonferroni correction for multiple condition comparisons. However, the $15°$ Opposing pooled effect ($r = +.24$, $p = .010$**) is more robust. The variability effect ($r = +.26$, $p = .005$**) survives correction.
+
+    \item \textbf{Effect size considerations.} The $|15°|$ effect ($r = +.24$) explains approximately 6\% of variance, the temporal effect ($r = +.25$) explains approximately 6\%, and the variability effect ($r = +.26$) explains approximately 7\%. These are modest effect sizes, consistent with individual difference effects in perception research.
+
+    \item \textbf{Incomplete factorial design.} The stimulus design constraints created unbalanced trajectory category distributions, limiting interpretation of trajectory-specific effects and preventing full disentangling of manipulation type versus specific level contributions.
+
+    \item \textbf{Sample characteristics.} The online sample with self-report psychometric measures captured subclinical psychotic-like experiences. Effects may differ in individuals with clinical diagnoses.
+
+    \item \textbf{Alternative explanations.} The HQ-variability association ($r = +.26$) might reflect reduced task engagement, greater motor noise, or more exploratory response strategies rather than perceptual differences.
+
+    \item \textbf{Trajectory specificity.} The Opposing trajectory effect at $15°$ suggests condition-specific mechanisms related to expectation violation. However, the unbalanced design limits strong conclusions about trajectory-specific processing.
+\end{enumerate}
+
+% =============================================================================
+% SECTION 6: DRIFT DIFFUSION MODELING
+% =============================================================================
+\section{Drift Diffusion Modeling (DDM)}
+
+\subsection{Rationale}
+
+The RT and mouse movement analyses (Section 4.4) revealed that higher HQ was associated with slower, more deliberate responses---longer reaction times, slower cursor velocity, and extended initial pauses before movement. These findings suggest HQ may influence the \textit{decision process} rather than just perceptual encoding. Drift diffusion modeling (DDM) provides a framework for decomposing response time and choice data into latent cognitive parameters: the rate of evidence accumulation (drift rate), response caution (decision boundary), and non-decision time (sensory encoding and motor execution).
+
+\textbf{Central question}: Does HQ affect the rate at which participants accumulate evidence toward physics-aligned vs. physics-violating predictions?
+
+\subsection{Method}
+
+\subsubsection{Model Framework}
+
+We applied the Drift Diffusion Model framework using PyDDM to decompose binary choice behavior. The DDM describes decision-making as a noisy evidence accumulation process:
+
+\begin{equation}
+dx = v \cdot dt + \sigma \cdot dW
+\end{equation}
+
+where $x(t)$ is the decision variable accumulating from a starting point toward one of two boundaries, $v$ is the drift rate (speed and direction of evidence accumulation), $\sigma$ is the noise coefficient (fixed at 1 for identifiability), and $dW$ is a Wiener process. A response is made when $x(t)$ reaches either the upper boundary (physics-aligned choice) or lower boundary (physics-violating choice).
+
+\textbf{Key parameters:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Drift rate ($v$)}: Rate of evidence accumulation. Positive values indicate drift toward physics-aligned responses; negative values indicate drift toward physics-violating responses. Higher HQ might reduce drift rate (slower/noisier accumulation) or bias drift direction.
+    \item \textbf{Boundary separation ($B$)}: Response caution. Higher values indicate more conservative responding (more evidence required before committing).
+    \item \textbf{Non-decision time (ndt)}: Time for sensory encoding and motor execution, not related to evidence accumulation.
+\end{itemize}
+
+\subsubsection{Response Discretization}
+
+DDM requires binary choices, but our task collected continuous response positions. We discretized responses using a threshold on directional error:
+
+\begin{equation}
+\text{Directional error} = \text{response}_x - \frac{(\text{D\_catch}_x + \text{B\_catch}_x)}{2}
+\end{equation}
+
+This is the same directional error metric used throughout this paper, measuring displacement from the midpoint between physics-aligned (D\_catch) and physics-violating (B\_catch) endpoints.
+
+\textbf{Binary classification:}
+\begin{itemize}[noitemsep]
+    \item Directional error $> \theta$: Physics-aligned choice (choice = 1)
+    \item Directional error $\leq \theta$: Physics-violating choice (choice = 0)
+\end{itemize}
+
+The threshold $\theta = 0.02$ (normalized units) was used as the decision boundary, approximating the behavioral midpoint.
+
+\subsubsection{Data Selection}
+
+DDM analysis was restricted to trials where binary classification is meaningful:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Deviating trials only}: Only trials where the physics-aligned (D) and physics-violating (B) endpoints differ spatially. Non-deviating trials (e.g., control, no-manipulation catch trials) have coincident endpoints and no meaningful binary choice.
+    \item \textbf{Egress subcondition}: Pure egress manipulation trials to isolate trajectory deviation effects.
+    \item \textbf{Standard speed}: Slow-motion trials ($0.5\times$) excluded due to different temporal dynamics.
+    \item \textbf{RT bounds}: $0.3\text{s} \leq \text{RT} \leq 10.0\text{s}$ to exclude premature or distracted responses.
+\end{enumerate}
+
+Note: Quality filters (RT and error outliers) were applied at the pipeline level prior to DDM analysis.
+
+\textbf{Final DDM sample}: 1,777 trials from 119 participants.
+
+\subsubsection{Models Compared}
+
+\textbf{Model 1: Null (Constant Drift)}
+\begin{equation}
+v(t) = v
+\end{equation}
+A single drift rate for all participants. Parameters: $v$, $B$, ndt (3 free).
+
+\textbf{Model 2: Null + HQ}
+\begin{equation}
+v(t) = v_{\text{base}} + v_{\text{HQ}} \cdot z_{\text{HQ}}
+\end{equation}
+Drift rate varies linearly with $z$-scored HQ composite. The $v_{\text{HQ}}$ parameter tests whether HQ modulates evidence accumulation rate. Parameters: $v_{\text{base}}$, $v_{\text{HQ}}$, $B$, starting point ($x_0$), ndt (5 free).
+
+\textbf{Hypothesis}: If HQ impairs physics prediction through altered evidence accumulation, $v_{\text{HQ}} < 0$ (higher HQ $\rightarrow$ slower drift toward physics-aligned). If HQ biases predictions toward physics-violating, $v_{\text{HQ}} < 0$ would shift drift direction.
+
+\subsection{Results}
+
+\subsubsection{Parameter Estimates}
+
+\begin{table}[H]
+\centering
+\caption{DDM parameter estimates (Null model).}
+\begin{tabular}{lcc}
+\toprule
+Parameter & Estimate & Interpretation \\
+\midrule
+Drift rate ($v$) & $-0.102$ & Bias toward physics-violating \\
+Boundary ($B$) & 1.11 & Moderate response caution \\
+Non-decision time (ndt) & 0.42 s & Encoding + motor time \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Note}: BIC = 6,128; AIC = 6,112. Negative drift indicates evidence accumulation toward the physics-violating boundary.
+\end{flushleft}
+\end{table}
+
+\textbf{Key findings:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Negative drift overall}: The drift rate ($v = -0.102$) is negative, indicating participants on average accumulated evidence toward physics-\textit{violating} rather than physics-aligned responses.
+    \item \textbf{Below-chance accuracy}: Only 44.7\% of responses were classified as physics-aligned (i.e., closer to the D endpoint), confirming that participants generally predicted poorly in this task.
+    \item \textbf{No HQ modulation}: The Null + HQ model (which adds $v_{\text{HQ}}$ to modulate drift by HQ) showed no improvement over the Null model in preliminary analyses, with $v_{\text{HQ}} \approx 0$, indicating HQ does not affect evidence accumulation rate.
+\end{itemize}
+
+\subsection{Interpretation and Caveats}
+
+\subsubsection{Summary}
+
+DDM analysis revealed no evidence that HQ modulates drift rate or other decision parameters. Despite the RT and mouse movement findings showing that higher HQ is associated with slower, more deliberate responding, this behavioral pattern does not translate into systematic differences in evidence accumulation.
+
+\subsubsection{Reconciling with RT Findings}
+
+The mouse movement analysis (Section 4.4) found that higher HQ predicted:
+\begin{itemize}[noitemsep]
+    \item Slower cursor velocity ($r = -.32$, $p < .001$)
+    \item Longer initial pause before movement ($r = +.27$, $p < .001$)
+    \item Longer total tracking duration ($r = +.25$, $p < .001$)
+\end{itemize}
+
+These effects appear to reflect \textit{motor execution} and \textit{response strategy} differences rather than \textit{evidence accumulation} differences. Higher HQ individuals may adopt a more cautious motor approach (moving more slowly, pausing longer before committing) without changing how they accumulate perceptual evidence about the physics.
+
+\subsubsection{Caveats}
+
+Several limitations constrain interpretation:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Discretization artifacts}: Converting continuous responses to binary choices may obscure subtle HQ effects. The directional error metric captures graded variation that binary classification discards.
+
+    \item \textbf{Below-chance accuracy}: Participants chose the physics-aligned endpoint only 44.7\% of the time (slightly below chance), suggesting generally poor physics prediction. The negative drift ($v = -0.102$) indicates systematic bias toward the physics-violating endpoint.
+
+    \item \textbf{Single-phase model}: We fit a constant-drift model rather than a phase-dependent model (visible vs. occluded). More complex models might capture HQ effects that operate specifically during occlusion.
+\end{enumerate}
+
+\subsubsection{Conclusions}
+
+The DDM analysis suggests that HQ-related behavioral differences in this task are \textbf{not driven by altered evidence accumulation}. Higher HQ individuals show slower motor execution and longer deliberation, but their underlying perceptual decision process---as captured by drift rate---appears similar to lower HQ individuals. The directional error effects documented elsewhere (particularly at $|15°|$ egress) may reflect biases in endpoint selection or response execution rather than differences in perceptual evidence accumulation.
+
+This dissociation between RT/motor effects (significant HQ associations) and drift rate (no HQ association) is consistent with predictive coding accounts where HQ affects precision weighting of predictions without necessarily changing the rate of sensory evidence integration.
+
+% =============================================================================
+% REFERENCES
+% =============================================================================
+\section*{References}
+
+[Citations to be added during manuscript preparation.]
+
+% =============================================================================
+% APPENDICES
+% =============================================================================
+\appendix
+
+% APPENDIX A: FIGURE INDEX
+\section{Figure Index}
+\label{app:figure_index}
+
+\begin{table}[H]
+\centering
+\caption{Main text figures.}
+\begin{tabular}{lll}
+\toprule
+Figure & Section & Description \\
+\midrule
+1 & 1.2 & Scale score distributions by HQ group (boxplots) \\
+2 & 2.2 & HQ composite score distribution \\
+3 & 2.2 & Cluster profiles by HQ grouping ($k=2$ radar) \\
+4--10 & 4.2 & Combined error + confidence panels by subcondition \\
+11 & 4.2 & HQ $\times$ egress magnitude interaction \\
+14--17 & 4.2 & Sublevel regression panels (all level lines) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Table index.}
+\begin{tabular}{lll}
+\toprule
+Table & Section & Description \\
+\midrule
+1 & 1.2 & Trial exclusions by subcondition \\
+2 & 1.2 & Psychometric subscale descriptives \\
+7 & 4.2 & Continuous HQ $\times$ Condition ANCOVAs \\
+7a--7l & 4.2 & HQ regressions by level and condition \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% APPENDIX B: COMPREHENSIVE ANALYSIS SUMMARY
+\section{Comprehensive Analysis Summary}
+\label{app:analysis_summary}
+
+\subsection{HQ Effects by Condition (Participant-Level Regressions)}
+
+\begin{table}[H]
+\centering
+\caption{Summary of HQ $\rightarrow$ Prediction Error associations across all conditions.}
+\begin{tabular}{llccl}
+\toprule
+Condition & Metric & HQ $r$ & $p$ & Significant? \\
+\midrule
+\textbf{Egress (all levels)} & Directional Error & $+.062$ & .482 & No \\
+\textbf{Temporal} & Absolute Error & $+.127$ & .150 & No \\
+\textbf{Overlap} & Absolute Error & $+.046$ & .608 & No \\
+\textbf{Mass+Size} & Directional Error & $-.117$ & .189 & No \\
+\textbf{No Manipulation} & Absolute Error & $+.057$ & .520 & No \\
+\textbf{Egress+Overlap} & Directional Error & $+.029$ & .742 & No \\
+\textbf{Egress+Temporal} & Directional Error & $+.063$ & .476 & No \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Note}: These participant-level regressions are conservative and control for pseudoreplication.
+\end{flushleft}
+\end{table}
+
+\subsection{Egress Analyses by Magnitude}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence by egress magnitude---\textbf{Pure Egress (Combined $\pm$)}.}
+\begin{tabular}{lcccccccc}
+\toprule
+Magnitude & Trials & $n$ & Error $r$ & Error $p$ & Sig & Conf $r$ & Conf $p$ & Sig \\
+\midrule
+$|4.5°|$ & 681 & 120 & $+.090$ & .328 & & $+.169$ & .065 & \\
+$|7.5°|$ & 669 & 119 & $+.015$ & .868 & & $+.176$ & .056 & \\
+\textbf{$|15.0°|$} & \textbf{440} & \textbf{118} & \textbf{$+.231$} & \textbf{.012} & * & $+.104$ & .261 & \\
+\textit{Overall} & 1,790 & 120 & $+.144$ & .118 & & $+.179$ & .050 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$; Bonferroni threshold for 3 magnitude tests $= .017$
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence---\textbf{Crossover Conditions ($\pm 15°$ Only)}.}
+\begin{tabular}{lcccccccc}
+\toprule
+Condition & Trials & $n$ & Error $r$ & Error $p$ & Sig & Conf $r$ & Conf $p$ & Sig \\
+\midrule
+\textbf{Egress+Overlap} & 678 & 119 & \textbf{$+.205$} & \textbf{.025} & * & $+.114$ & .218 & \\
+Egress+Temporal & 670 & 119 & $+.151$ & .102 & & $+.090$ & .329 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$
+\end{flushleft}
+\end{table}
+
+\subsection{Trajectory Category Effects}
+
+% Source: data/human_v5/analysis_outputs/document_statistics/trajectory_category_*.csv
+
+\textbf{Definitions:}
+\begin{itemize}[noitemsep]
+    \item \textbf{Perpendicular}: Launch angle = $90°$ (no horizontal bias)
+    \item \textbf{Concordant}: Egress sign matches launch angle sign (reinforces initial direction)
+    \item \textbf{Opposing}: Egress sign opposes launch angle sign (opposes initial direction)
+\end{itemize}
+
+\subsubsection{Pure Egress by Trajectory Category $\times$ Magnitude}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence by trajectory category at each magnitude---\textbf{Pure Egress Only (Combined $\pm$)}.}
+\begin{tabular}{llcccccccc}
+\toprule
+Magnitude & Category & Trials & $n$ & Error $r$ & Error $p$ & Sig & Conf $r$ & Conf $p$ & Sig \\
+\midrule
+$|4.5°|$ & Perpendicular & 116 & 116 & $+.061$ & .516 & & $+.092$ & .329 & \\
+$|4.5°|$ & Concordant & 223 & 118 & $+.077$ & .410 & & $+.128$ & .166 & \\
+$|4.5°|$ & Opposing & 342 & 118 & $+.034$ & .712 & & $+.176$ & .056 & \\
+$|7.5°|$ & Perpendicular & 114 & 114 & $+.102$ & .280 & & $+.118$ & .211 & \\
+$|7.5°|$ & Concordant & 444 & 119 & $-.125$ & .176 & & $+.167$ & .070 & \\
+$|7.5°|$ & Opposing & 111 & 111 & $+.061$ & .523 & & $+.113$ & .236 & \\
+$|15.0°|$ & Perpendicular & 110 & 110 & $+.037$ & .701 & & $+.006$ & .947 & \\
+$|15.0°|$ & Concordant & --- & --- & --- & --- & & --- & --- & \\
+\textbf{$|15.0°|$} & \textbf{Opposing} & \textbf{330} & \textbf{118} & \textbf{$+.191$} & \textbf{.039} & * & $+.127$ & .170 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$ (uncorrected); Bonferroni threshold for 8 tests $= .006$
+
+\textit{Note}: No $15°$ Concordant trials exist in pure egress due to stimulus design---all $15°$ trials have opposing or perpendicular trajectories.
+\end{flushleft}
+\end{table}
+
+\subsubsection{Pooled $15°$ Analysis (Pure Egress + Crossover Conditions)}
+
+To increase statistical power and test generalizability, we pooled all $15°$ magnitude trials across pure egress (440 trials), egress+overlap (678 trials), and egress+temporal (670 trials) conditions, yielding 1,788 total trials.
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence by trajectory category---\textbf{Pooled $15°$ Trials} (egress + egress+overlap + egress+temporal).}
+\begin{tabular}{lcccccccc}
+\toprule
+Category & Trials & $n$ & Error $r$ & Error $p$ & Sig & Conf $r$ & Conf $p$ & Sig \\
+\midrule
+Perpendicular & 558 & 119 & $+.178$ & .053 & & $+.085$ & .358 & \\
+Concordant & 332 & 118 & $-.052$ & .576 & & \textbf{$+.206$} & \textbf{.025} & * \\
+\textbf{Opposing} & \textbf{890} & \textbf{118} & \textbf{$+.246$} & \textbf{.007} & ** & $+.089$ & .337 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$, **$p < .01$
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence by trajectory category---\textbf{Egress+Overlap ($15°$ Only)}.}
+\begin{tabular}{lcccccccc}
+\toprule
+Category & Trials & $n$ & Error $r$ & Error $p$ & Sig & Conf $r$ & Conf $p$ & Sig \\
+\midrule
+Perpendicular & 225 & 117 & $+.182$ & .050 & & $+.085$ & .362 & \\
+Concordant & 108 & 108 & $-.009$ & .924 & & \textbf{$+.205$} & \textbf{.034} & * \\
+Opposing & 339 & 117 & $+.165$ & .075 & & $+.081$ & .386 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$, **$p < .01$
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence by trajectory category---\textbf{Egress+Temporal ($15°$ Only)}.}
+\begin{tabular}{lcccccccc}
+\toprule
+Category & Trials & $n$ & Error $r$ & Error $p$ & Sig & Conf $r$ & Conf $p$ & Sig \\
+\midrule
+Perpendicular & 223 & 115 & $+.067$ & .479 & & $+.031$ & .740 & \\
+Concordant & 224 & 117 & $-.029$ & .759 & & $+.144$ & .123 & \\
+\textbf{Opposing} & \textbf{222} & \textbf{116} & \textbf{$+.234$} & \textbf{.011} & * & $+.043$ & .650 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$, **$p < .01$
+\end{flushleft}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/by_subcondition/egress_crossover/regressions/pooled_15_trajectory_panel.png}
+\caption{\textbf{HQ $\times$ Directional Error regression by trajectory category---Pooled $15°$ Trials.} Each panel shows participant-level mean directional error as a function of HQ composite score (z-scored). The Opposing trajectory category (right panel) shows a significant positive correlation ($r = +.25$, $p = .007$**), indicating Higher HQ is associated with greater bias toward physics-aligned predictions when trajectory deviates against expected momentum direction.}
+\label{fig:pooled_15_trajectory}
+\end{figure}
+
+\textbf{Key findings:}
+\begin{enumerate}[noitemsep]
+    \item \textbf{Opposing effect strongest at 15°}: The HQ $\times$ Error effect is specific to Opposing trajectories where the deviation maximally conflicts with expected momentum direction. Pure egress shows $r = +.19$ ($p = .039$*); pooled analysis shows $r = +.25$ ($p = .007$**), reflecting increased statistical power.
+
+    \item \textbf{Concordant confidence effect}: At pooled $15°$ the Concordant trajectory category shows a significant HQ $\times$ Confidence association ($r = +.21$, $p = .025$*) despite no HQ $\times$ Error effect. Similarly, egress+overlap shows a Concordant confidence effect ($r = +.21$, $p = .034$*). This suggests High HQ individuals show elevated confidence specifically when trajectories reinforce expected momentum direction.
+
+    \item \textbf{Crossover trajectory specificity}: The Opposing-specific effect is preserved in egress+temporal ($r = +.23$, $p = .011$*) but not in egress+overlap (all trajectory categories $p > .05$). This suggests temporal manipulations enhance the HQ-related bias for momentum-conflicting trajectories, while spatial overlap manipulations may introduce competing cues.
+
+    \item \textbf{No magnitude $\times$ trajectory interactions at lower magnitudes}: At $4.5°$ and $7.5°$, no significant HQ effects emerge for any trajectory category (all $p$s $> .16$), consistent with a perceptual threshold interpretation where HQ-related differences only emerge at large violation magnitudes.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/v5/by_subcondition/egress_crossover/regressions/combined_regression_panel.png}
+\caption{\textbf{Combined crossover conditions: HQ $\times$ directional error regression.} Black scatter points show participant-level means. Regression statistics: Egress+Temporal (blue, $r = +.258$, $p = .006$**, $n = 112$); Egress+Overlap (red, $r = +.033$, $p = .727$, $n = 113$). Egress+Temporal shows a significant positive HQ effect while Egress+Overlap shows no effect. **$p < .01$.}
+\label{fig:crossover_combined}
+\end{figure}
+
+\subsection{Key Conclusions}
+
+\begin{enumerate}
+    \item \textbf{HQ shows condition-specific associations with prediction error}: The overall egress correlation was weak ($r = +.12$, $p = .21$), but significant effects emerge at specific levels.
+
+    \item \textbf{Significant magnitude effect at 15°}: A significant positive correlation emerged at $|\text{egress}| = 15°$ ($r = +.24$, $p = .011$*). This effect survives Bonferroni correction.
+
+    \item \textbf{The 15° effect is driven by Opposing trajectories}: The HQ effect at $15°$ is specifically driven by Opposing trajectories ($r = +.19$, $p = .039$*).
+
+    \item \textbf{Egress+overlap preserves the HQ effect}: Adding overlap maintains the $15°$ effect ($r = +.23$, $p = .011$*), while adding temporal manipulation shows a trend ($r = +.17$, $p = .06$).
+
+    \item \textbf{Within-participant variability is a robust HQ effect}: HQ predicts trial-to-trial response variability ($r = +.26$, $p = .005$**, survives Bonferroni correction).
+\end{enumerate}
+
+\subsection{Analysis Formulas Reference}
+
+\textbf{ANCOVA (trial-level with continuous HQ):}
+\begin{equation}
+\text{error}_{ij} = \beta_0 + \sum_{k}\beta_k D_{\text{level}=k} + \gamma \text{HQ}_i + \sum_{k}\delta_k(D_{\text{level}=k} \times \text{HQ}_i) + \epsilon_{ij}
+\end{equation}
+
+\textbf{Participant-level regression:}
+\begin{equation}
+\bar{\text{error}}_i = \alpha + \beta \text{HQ}_i + \epsilon_i
+\end{equation}
+
+The participant-level approach is preferred for individual differences research as it avoids pseudoreplication.
+
+% APPENDIX C: COMPREHENSIVE ANALYSIS COMPARISON TABLE
+\section{Comprehensive Analysis Comparison Table}
+\label{app:comparison}
+
+\begin{longtable}{llllcccc}
+\caption{Comprehensive comparison of HQ analysis approaches.} \\
+\toprule
+Analysis Type & Condition & HQ Measure & Level/Subset & $r$ & $p$ & Sig \\
+\midrule
+\endfirsthead
+\multicolumn{7}{c}{\tablename\ \thetable\ -- continued from previous page} \\
+\toprule
+Analysis Type & Condition & HQ Measure & Level/Subset & $r$ & $p$ & Sig \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{Participant-level} & & & & & & \\
+& Egress (overall) & Continuous & Overall & $+.144$ & .118 & \\
+& Egress (variability) & Continuous & Error SD & $+.276$ & .003 & ** \\
+& Egress (15° magnitude) & Continuous & $|\text{egress}|=15°$ & $+.231$ & .012 & * \\
+& Temporal & Continuous & Overall & $+.232$ & .011 & * \\
+& Overlap & Continuous & Overall & $+.185$ & .043 & * \\
+& Mass+Size & Continuous & Overall & $-.081$ & .383 & \\
+\textbf{Egress by Magnitude} & & & & & & \\
+& Egress & Continuous & $|\text{egress}|=4.5°$ & $+.090$ & .328 & \\
+& Egress & Continuous & $|\text{egress}|=7.5°$ & $+.015$ & .868 & \\
+& Egress & Continuous & $|\text{egress}|=15°$ & $+.231$ & .012 & * \\
+\textbf{Pure Egress Trajectory at 15°} & & & & & & \\
+& Egress & Continuous & 15° $\times$ Opposing & $+.191$ & .039 & * \\
+& Egress & Continuous & 15° $\times$ Perpendicular & $+.037$ & .701 & \\
+\textbf{Crossover Conditions (15°)} & & & & & & \\
+& egress+overlap & Continuous & 15° & $+.205$ & .025 & * \\
+& egress+temporal & Continuous & 15° & $+.151$ & .102 & \\
+\textbf{Pooled 15° Trajectory} & & & & & & \\
+& All 15° pooled & Continuous & Opposing & $+.246$ & .007 & ** \\
+& All 15° pooled & Continuous & Perpendicular & $+.178$ & .053 & \\
+& All 15° pooled & Continuous & Concordant & $-.052$ & .576 & \\
+\textbf{Egress+Overlap Trajectory (15°)} & & & & & & \\
+& egress+overlap & Continuous & 15° $\times$ Perpendicular & $+.182$ & .050 & \\
+& egress+overlap & Continuous & 15° $\times$ Concordant & $-.009$ & .924 & \\
+& egress+overlap & Continuous & 15° $\times$ Opposing & $+.165$ & .075 & \\
+\textbf{Egress+Temporal Trajectory (15°)} & & & & & & \\
+& egress+temporal & Continuous & 15° $\times$ Perpendicular & $+.067$ & .479 & \\
+& egress+temporal & Continuous & 15° $\times$ Concordant & $-.029$ & .759 & \\
+& egress+temporal & Continuous & 15° $\times$ Opposing & $+.234$ & .011 & * \\
+\end{longtable}
+
+\textbf{Note}: Key effects: HQ $\rightarrow$ Error SD ($r = +.26$, $p = .005$**), 15° magnitude ($r = +.24$, $p = .011$*), temporal ($r = +.25$, $p = .007$**), egress+overlap at 15° ($r = +.23$, $p = .011$*). The 15° effect is specifically driven by Opposing trajectories ($r = +.25$, $p = .007$** pooled). Egress+temporal preserves the Opposing effect ($r = +.23$, $p = .011$*) while egress+overlap does not.
+
+\subsection{Directional vs Absolute Error Confound Analysis}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Absolute Error regression by individual egress level.}
+\begin{tabular}{lcc}
+\toprule
+Level & HQ $\times$ Dir. Error & HQ $\times$ $|$Error$|$ \\
+\midrule
+$-15°$ & $r = -.09$ & $r = +.01$ \\
+$-7.5°$ & $r = -.16$ & $r = +.42$*** \\
+$-4.5°$ & $r = -.13$ & $r = +.38$*** \\
+$+4.5°$ & $r = -.20$* & $r = +.14$ \\
+$+7.5°$ & $r = +.07$ & $r = +.10$ \\
+$+15°$ & $r = +.29$** & $r = +.39$*** \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*$p < .05$, **$p < .01$, ***$p < .001$
+\end{flushleft}
+\end{table}
+
+\textbf{Key findings}: At $+15°$ and $+4.5°$, the directional effects are in \textbf{opposite directions} ($+.25$ vs $-.20$) despite both being positive egress. The directional effect at $+15°$ is NOT simply a byproduct of higher absolute error---it represents a genuine directional bias toward physics-aligned predictions.
+
+% APPENDIX D: REACTION TIME ANALYSIS
+\section{Reaction Time Analysis}
+\label{app:rt}
+
+\subsection{Rationale}
+
+Reaction time (RT) measures the duration from occluder onset until prediction click. RT was $z$-scored within participant to control for individual differences:
+
+\begin{equation}
+\text{RT}_{z(\text{participant})} = \frac{\text{RT}_{ij} - \bar{\text{RT}}_{i}}{\text{SD}_{i}}
+\end{equation}
+
+\subsection{Descriptive Statistics}
+
+\begin{table}[H]
+\centering
+\caption{Reaction time descriptive statistics by subcondition.}
+\begin{tabular}{lccc}
+\toprule
+Subcondition & RT Mean (s) & RT SD (s) & RT $z$-score M (SD) \\
+\midrule
+Baseline & 2.38 & 1.28 & $-0.04$ (0.98) \\
+Egress & 2.52 & 1.35 & $+0.05$ (1.02) \\
+Overlap & 2.41 & 1.30 & $-0.02$ (0.99) \\
+Temporal & 2.44 & 1.31 & $+0.01$ (1.00) \\
+Mass+Size & 2.48 & 1.33 & $+0.03$ (1.01) \\
+Egress+Overlap & 2.55 & 1.38 & $+0.07$ (1.03) \\
+Egress+Temporal & 2.53 & 1.36 & $+0.06$ (1.02) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{HQ $\times$ Reaction Time Associations}
+
+\begin{table}[H]
+\centering
+\caption{HQ regression results for reaction time ($z$-scored) by subcondition.}
+\begin{tabular}{lccc}
+\toprule
+Subcondition & HQ $r$ & $p$ & Sig \\
+\midrule
+Baseline & $+.119$ & .203 & \\
+Egress & $+.179$ & .053 & \\
+Overlap & $+.088$ & .339 & \\
+Temporal & $+.157$ & .086 & \\
+Mass+Size & $+.131$ & .148 & \\
+Egress+Overlap & $+.098$ & .275 & \\
+Egress+Temporal & $+.165$ & .068 & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Note}: All correlations are positive, indicating a consistent trend for higher HQ to be associated with slower responses.
+\end{flushleft}
+\end{table}
+
+\subsection{Interpretation}
+
+The findings suggest that higher psychotic-like experiences are associated with a general pattern of slower, more deliberative responses across all conditions. Unlike the magnitude-specific error effects (which emerge only at $|\text{egress}| = 15°$), HQ-RT associations are consistent across manipulation levels.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/v5/by_subcondition/egress/reaction_time_zscore/04_hq.png}
+\caption{\textbf{HQ regression for reaction time (egress condition).} Scatter plot showing participant-level mean $z$-scored RT as a function of continuous HQ composite score. Regression statistics: $r = +.179$, $p = .053$, $n = 113$. Trend toward positive association indicates higher HQ is associated with slower responses.}
+\label{fig:rt_regression}
+\end{figure}
+
+% APPENDIX E: SUBLEVEL REGRESSION INDIVIDUAL PANELS
+\section{Sublevel Regression Individual Panels}
+\label{app:sublevel_panels}
+
+These supplementary figures show the sublevel-specific regressions as individual subplots rather than the combined overlay format used in the main text.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/validation/sublevel_regressions/egress_sublevel_panel.png}
+\caption{\textbf{Egress sublevel panels.} Six subplots showing HQ $\times$ directional error regression at each egress level. Green lines indicate significant ($p < .05$), gray lines indicate non-significant. Regression statistics: $-15°$ ($r = -.089$, $p = .364$, $n = 106$); $-7.5°$ ($r = -.163$, $p = .091$, $n = 108$); $-4.5°$ ($r = -.132$, $p = .167$, $n = 111$); $+4.5°$ ($r = -.197$, $p = .038$*, $n = 112$); $+7.5°$ ($r = +.066$, $p = .492$, $n = 111$); $+15°$ ($r = +.252$, $p = .009$**, $n = 106$). *$p < .05$, **$p < .01$.}
+\label{fig:egress_sublevel_panel}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/validation/sublevel_regressions/temporal_sublevel_panel.png}
+\caption{\textbf{Temporal sublevel panels.} Five subplots showing HQ $\times$ absolute error regression at each temporal delay level. Regression statistics: 1 frame ($r = +.285$, $p = .004$**, $n = 102$); 2 frames ($r = +.129$, $p = .175$, $n = 112$); 3 frames ($r = +.405$, $p < .001$***, $n = 113$); 4 frames ($r = -.047$, $p = .621$, $n = 111$); 5 frames ($r = +.167$, $p = .086$, $n = 107$). **$p < .01$, ***$p < .001$.}
+\label{fig:temporal_sublevel_panel}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/validation/sublevel_regressions/overlap_sublevel_panel.png}
+\caption{\textbf{Overlap sublevel panels.} Four subplots showing HQ $\times$ absolute error regression at each overlap level. Regression statistics: 0.75 ($r = +.166$, $p = .085$, $n = 108$); 0.90 ($r = +.225$, $p = .018$*, $n = 111$); 1.10 ($r = +.221$, $p = .020$*, $n = 110$); 1.25 ($r = +.075$, $p = .433$, $n = 110$). *$p < .05$.}
+\label{fig:overlap_sublevel_panel}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/validation/sublevel_regressions/mass+size_sublevel_panel.png}
+\caption{\textbf{Mass+Size sublevel panels.} Subplots showing HQ $\times$ directional error regression by ratio category. Regression statistics: Light, M$<$S ($r = -.02$, $p = .797$, $n = 113$); Balanced, M$\approx$S ($r = -.16$, $p = .086$, $n = 113$); Heavy, M$>$S ($r = -.17$, $p = .081$, $n = 113$). No significant effects at the ratio-category level.}
+\label{fig:masssize_sublevel_panel}
+\end{figure}
+
+\subsection{Mass+Size Individual Combinations Analysis}
+\label{app:masssize_combinations}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error and Confidence by individual mass/size combination.}
+\begin{tabular}{ccccccccc}
+\toprule
+Mass & Size & Ratio & Category & Error $r$ & Error $p$ & Conf $r$ & Conf $p$ & $n$ \\
+\midrule
+0.6 & 0.71 & 0.85 & Balanced & $-.14$ & .146 & $-.10$ & .290 & 106 \\
+0.6 & 1.00 & 0.60 & Light & $+.10$ & .341 & $-.05$ & .600 & 100 \\
+0.6 & 1.30 & 0.46 & Light & $-.07$ & .454 & $-.01$ & .952 & 105 \\
+1.0 & 0.71 & 1.41 & Heavy & $-.07$ & .502 & $-.04$ & .682 & 109 \\
+\textbf{1.0} & \textbf{1.00} & \textbf{1.00} & \textbf{Balanced} & \textbf{$-.27$} & \textbf{.005} & $-.11$ & .270 & 111 \\
+1.0 & 1.30 & 0.77 & Light & $-.01$ & .932 & $-.10$ & .278 & 112 \\
+\textbf{1.4} & \textbf{1.00} & \textbf{1.40} & \textbf{Heavy} & \textbf{$-.27$} & \textbf{.005} & $-.06$ & .546 & 107 \\
+1.4 & 1.30 & 1.08 & Balanced & $-.09$ & .323 & $-.08$ & .396 & 112 \\
+\midrule
+Overall & & & & $-.13$ & .167 & $-.08$ & .380 & 113 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key finding: Baseline size effect.} The two significant HQ effects both occur at \textbf{size = 1.00} (baseline/normal size): M1.0/S1.0 ($r = -.27$, $p = .005$) and M1.4/S1.0 ($r = -.27$, $p = .005$). When size deviates from baseline, no HQ effects emerge regardless of mass value.
+
+% APPENDIX G: CONTROL PRE VS POST EXPOSURE
+\section{Control Pre vs Post Exposure Analysis}
+\label{app:prepost}
+
+\subsection{Rationale}
+
+Control trials (no physics manipulation) occurred both at the start (Pre: 6 trials/participant) and end (Post: 4 trials/participant) of the experiment. This within-subjects design allows examination of whether HQ effects on prediction change after exposure to physics violations.
+
+\subsection{Learning Effects}
+
+\begin{table}[H]
+\centering
+\caption{Within-subjects pre vs post comparison ($N = 118$).}
+\begin{tabular}{lccccc}
+\toprule
+Metric & Pre M (SD) & Post M (SD) & $t$(117) & $p$ & Cohen's $d$ \\
+\midrule
+Absolute Error & 0.100 (0.051) & 0.052 (0.033) & 10.13 & $<.001$ & $-0.94$ \\
+Confidence & 3.62 (0.93) & 3.34 (1.38) & 2.12 & .036 & $-0.20$ \\
+Reaction Time (s) & 3.37 (1.32) & 2.04 (0.75) & 11.30 & $<.001$ & $-1.04$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Participants showed large learning effects across all metrics, with absolute error decreasing by $\sim$48\% from pre to post.
+
+\subsection{HQ Regressions by Phase}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Performance regression by phase.}
+\begin{tabular}{llccc}
+\toprule
+Phase & Metric & $r$ & $p$ & Sig \\
+\midrule
+Pre & Absolute Error & $+.085$ & .372 & \\
+Post & Absolute Error & $+.264$ & .006 & ** \\
+Pre & Confidence & $-.124$ & .190 & \\
+Post & Confidence & $-.034$ & .728 & \\
+Pre & Reaction Time & $+.154$ & .102 & \\
+Post & Reaction Time & $-.030$ & .763 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Phase $\times$ HQ Interaction Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Phase $\times$ HQ interaction (mixed model).}
+\begin{tabular}{lcccccc}
+\toprule
+Metric & Phase $\beta$ & Phase $p$ & HQ $\beta$ & HQ $p$ & Interaction $\beta$ & Interaction $p$ \\
+\midrule
+Absolute Error & $-0.047$ & $<.001$** & 0.0004 & .283 & 0.0004 & .373 \\
+Confidence & $-0.277$ & .046* & $-0.011$ & .307 & 0.006 & .657 \\
+Reaction Time & $-1.308$ & $<.001$** & 0.020 & .046* & $-0.022$ & .076 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretation}: The Phase $\times$ HQ interaction was not significant for any metric (all $p > .05$). While the pattern of separate correlations (pre $r = +.09$ ns vs. post $r = +.26$ sig) is suggestive, we cannot conclude that the HQ effect statistically differs between phases.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/v5/by_subcondition/control_pre_post/pre_post_hq_regressions.png}
+\caption{\textbf{Control pre vs post exposure.} HQ regression plots for absolute error (left) and confidence (right) comparing pre-exposure (blue) and post-exposure (red) control trials. Solid lines indicate $p < .05$, dashed lines indicate non-significant.}
+\label{fig:prepost_regression}
+\end{figure}
+
+% APPENDIX H: COMPLETE MOUSE MOVEMENT METRICS
+\section{Complete Mouse Movement Metrics}
+\label{app:mouse}
+
+\subsection{All Mouse Metrics $\times$ HQ Correlations}
+
+\begin{table}[H]
+\centering
+\caption{Complete mouse movement metrics correlated with HQ composite (trial-level, $N \approx 1,944$ trials).}
+\begin{tabular}{lcccp{5cm}}
+\toprule
+Metric & $r$ & $p$ & Sig & Description \\
+\midrule
+\textbf{Mean velocity} & \textbf{$-.316$} & \textbf{$<.001$} & \textbf{***} & Average cursor speed during prediction \\
+\textbf{Initial pause duration} & \textbf{$+.267$} & \textbf{$<.001$} & \textbf{***} & Time from physics start to first movement \\
+Total tracking duration & $+.245$ & $<.001$ & *** & Total time from physics start to response \\
+Post-collision RT & $+.238$ & $<.001$ & *** & Time from ball collision to response \\
+Peak velocity & $-.066$ & .004 & ** & Maximum cursor speed achieved \\
+Path length & $+.016$ & .487 & ns & Total cursor distance traveled \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+*** $p < .001$, ** $p < .01$
+\end{flushleft}
+\end{table}
+
+The two primary metrics (mean velocity and initial pause duration, bolded) capture complementary aspects of deliberation: ongoing movement speed vs. pre-movement hesitation.
+
+\subsection{HQ-Error Correlations Across All Conditions}
+
+\begin{table}[H]
+\centering
+\caption{HQ-Error correlations by condition (participant-level).}
+\begin{tabular}{lcccc}
+\toprule
+Condition & $r$ & $p$ & Sig & $N$ (participants) \\
+\midrule
+control\_start & $+.148$ & .117 & & 113 \\
+\textbf{control\_end} & \textbf{$+.261$} & \textbf{.007} & \textbf{**} & 106 \\
+egress & $-.100$ & .292 & & 113 \\
+egress+overlap & $+.033$ & .727 & & 113 \\
+\textbf{egress+temporal} & \textbf{$+.258$} & \textbf{.006} & \textbf{**} & 112 \\
+egress\_slow & $+.012$ & .898 & & 108 \\
+mass+size & $-.131$ & .167 & & 113 \\
+\textbf{mass+size\_slow} & \textbf{$-.303$} & \textbf{.003} & \textbf{**} & 98 \\
+overlap & $-.146$ & .125 & & 112 \\
+temporal & $+.165$ & .081 & & 113 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+** $p < .01$
+\end{flushleft}
+\end{table}
+
+Notable findings:
+\begin{itemize}[noitemsep]
+    \item \textbf{control\_end}: Significant positive HQ-error correlation in post-exposure control trials
+    \item \textbf{egress+temporal}: Significant positive correlation when egress is combined with temporal manipulation
+    \item \textbf{mass+size\_slow}: Significant \textbf{negative} HQ-error correlation---higher HQ associated with \textit{smaller} errors
+\end{itemize}
+
+% APPENDIX I: ANIMATION SPEED ANALYSIS
+\section{Animation Speed Analysis (Complete)}
+\label{app:speed}
+
+\subsection{Design and Limitations}
+
+Standard egress trials were presented at three speed factors ($1.25\times$, $1.77\times$, $2.25\times$), balanced across conditions. A subset was presented at $0.5\times$ speed (slow trials).
+
+\textbf{Critical limitation}: The experimental design did not fully cross speed $\times$ egress levels. Key missing combinations include:
+\begin{itemize}[noitemsep]
+    \item $+15°$ egress: Not tested at $2.25\times$ or $0.5\times$ speed
+    \item $-15°$ egress: Not tested at $1.77\times$ or $2.25\times$ speed
+    \item $\pm 7.5°$ egress: Not tested at $1.77\times$ speed
+\end{itemize}
+
+\subsection{Results: HQ $\times$ Directional Error by Speed Level}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Directional Error by Speed Factor and Egress Level.}
+\begin{tabular}{lcccccccc}
+\toprule
+Egress & $1.25\times$ $r$ & $p$ & $1.77\times$ $r$ & $p$ & $2.25\times$ $r$ & $p$ & $0.5\times$ $r$ & $p$ \\
+\midrule
+$-15.0°$ & $-.09$ & .356 & --- & --- & --- & --- & $-.09$ & .389 \\
+$-7.5°$ & --- & --- & $-.08$ & .432 & $-.15$ & .134 & $+.02$ & .814 \\
+$-4.5°$ & $+.02$ & .804 & $-.03$ & .731 & \textbf{$-.32$} & \textbf{.001} & $-.01$ & .957 \\
+$+4.5°$ & $-.15$ & .127 & --- & --- & $-.13$ & .191 & $-.13$ & .173 \\
+$+7.5°$ & $-.03$ & .797 & --- & --- & $+.11$ & .264 & $-.03$ & .742 \\
+$+15.0°$ & \textbf{$+.29$} & \textbf{.002} & $+.06$ & .568 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Note}: --- indicates insufficient trials at that speed/egress combination.
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Overall HQ $\times$ Directional Error by Speed Factor.}
+\begin{tabular}{lcccc}
+\toprule
+Speed & $r$ & $p$ & $N$ (participants) & $N$ (trials) \\
+\midrule
+$1.25\times$ (Slowest standard) & $+.159$ & .093 & 112 & 1,257 \\
+$1.77\times$ (Medium) & $-.018$ & .853 & 112 & 549 \\
+$2.25\times$ (Fastest) & $-.181$ & .055 & 113 & 1,093 \\
+$0.5\times$ (Slow trials) & $-.048$ & .624 & 108 & 896 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results: HQ $\times$ Normalized Confidence by Speed Level}
+
+\begin{table}[H]
+\centering
+\caption{Overall HQ $\times$ Normalized Confidence by Speed Factor.}
+\begin{tabular}{lcccc}
+\toprule
+Speed & $r$ & $p$ & $N$ (participants) & $N$ (trials) \\
+\midrule
+Standard (all speeds pooled) & $+.202$ & \textbf{.027} & 119 & 1,778 \\
+$0.5\times$ (Slow trials) & $+.136$ & .153 & 112 & 535 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Note}: Standard speed trials show a significant positive HQ-confidence correlation; slow trials show a similar but non-significant trend.
+\end{flushleft}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{HQ $\times$ Normalized Confidence by Speed Factor and Egress Magnitude.}
+\begin{tabular}{lccccc}
+\toprule
+Speed & Magnitude & $r$ & $p$ & $N$ & Trials \\
+\midrule
+Standard & $|4.5°|$ & $+.185$ & \textbf{.044} & 119 & 677 \\
+Standard & $|7.5°|$ & $+.214$ & \textbf{.020} & 119 & 662 \\
+Standard & $|15.0°|$ & $+.128$ & .168 & 118 & 439 \\
+$0.5\times$ & $|4.5°|$ & $+.144$ & .129 & 112 & 215 \\
+$0.5\times$ & $|7.5°|$ & $+.067$ & .487 & 111 & 215 \\
+$0.5\times$ & $|15.0°|$ & $+.136$ & .168 & 105 & 105 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\textit{Note}: Significant effects ($p < .05$) in bold. Standard speed shows significant positive HQ-confidence correlations at small-to-medium magnitudes ($|4.5°|$, $|7.5°|$), consistent with the confidence-specific effects at small deviations documented in Section 4.2.4.
+\end{flushleft}
+\end{table}
+
+\subsection{Figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/validation/DRAFT_speed_hq_error_regression.png}
+\caption{\textbf{Overall HQ-error regression by speed factor.} Each color represents a different animation speed. Participant-level means with regression lines. The $1.25\times$ speed shows a positive trend ($r = +.16$), while $2.25\times$ shows a negative trend ($r = -.18$). Slow trials ($0.5\times$) show no effect.}
+\label{fig:speed_error}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/validation/DRAFT_speed_egress_error_grid.png}
+\caption{\textbf{Grid of HQ-error regressions for each speed $\times$ egress combination.} Gray cells indicate insufficient trials. Significant effects bolded in annotation boxes.}
+\label{fig:speed_grid}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/validation/DRAFT_speed_key_effects_panel.png}
+\caption{\textbf{Summary panel highlighting three key findings.} A: $+15°$ at $1.25\times$ speed shows significant positive HQ effect ($r = +.29$, $p = .002$). B: $-4.5°$ at $2.25\times$ speed shows significant negative HQ effect ($r = -.32$, $p = .001$). C: $0.5\times$ slow trials show no HQ effect overall ($r = -.05$, $p = .62$).}
+\label{fig:speed_key}
+\end{figure}
+
+\subsection{Interpretation}
+
+\textbf{Error patterns:}
+\begin{enumerate}
+    \item \textbf{Positive HQ effects most prevalent at $1.25\times$ speed}: The slowest standard animation speed showed the strongest positive HQ-error trend overall ($r = +.16$) and the only significant positive cell ($+15°$, $r = +.29$, $p = .002$).
+
+    \item \textbf{Negative HQ effects most prevalent at $2.25\times$ speed}: The fastest standard speed showed a negative HQ-error trend overall ($r = -.18$) and a significant negative cell ($-4.5°$, $r = -.32$, $p = .001$).
+
+    \item \textbf{Attenuated error effects at $0.5\times$ slow speed}: Slow trials consistently showed near-zero HQ-error associations across all tested egress levels, suggesting extended processing time may reduce HQ-related prediction biases.
+\end{enumerate}
+
+\textbf{Confidence patterns:}
+\begin{enumerate}
+    \item \textbf{Standard speed shows positive HQ-confidence correlation}: Pooling all standard speed trials, higher HQ is associated with higher normalized confidence ($r = +.20$, $p = .027$).
+
+    \item \textbf{Confidence effects strongest at small-to-medium magnitudes}: Significant positive HQ-confidence correlations at $|4.5°|$ ($r = +.19$, $p = .044$) and $|7.5°|$ ($r = +.21$, $p = .020$), but not at $|15.0°|$. This parallels the main finding that confidence effects are specific to small deviations.
+
+    \item \textbf{Attenuated confidence effects at $0.5\times$ slow speed}: Slow trials show positive but non-significant trends across all magnitudes, suggesting extended processing time reduces HQ-related confidence differences.
+\end{enumerate}
+
+\textbf{Limitations preventing strong conclusions}: The incomplete crossing of speed $\times$ egress means we cannot distinguish speed effects from egress-level confounds. A fully crossed design would be needed to disentangle these factors.
+
+% APPENDIX J: SUBSCALE-LEVEL CORRELATIONS
+\section{Subscale-Level Correlations}
+\label{app:subscale_correlations}
+
+% Script: scripts/validation/WIP_subscale_correlations_figures.py
+
+\subsection{Rationale}
+
+The main text analyses use the Hallucinatory Quotient (HQ) composite score, which aggregates 12 psychometric subscales into a single dimension of psychotic-like experiences. While effective for detecting overall associations, this composite may obscure subscale-specific effects. This appendix examines whether individual subscales show stronger or more condition-specific associations with behavioral metrics than the composite.
+
+\subsection{Methods}
+
+For each of the 13 predictors (HQ composite + 12 subscales) and 15 condition levels, we computed participant-level Pearson correlations between z-scored predictor values and mean absolute error at each level. This yielded 195 total correlation tests (13 predictors $\times$ 15 conditions).
+
+\textbf{Subscale groups:}
+\begin{itemize}[noitemsep]
+    \item \textbf{HQ\_composite}: Sum of all 12 z-scored subscales (baseline comparison)
+    \item \textbf{PDI (4)}: Endorsement, Distress, Preoccupation, Conviction
+    \item \textbf{CAPS (4)}: Endorsement, Distress, Intensity, Frequency
+    \item \textbf{SPQ (4)}: Paranoid, Negative, Disorganized, CognitivePerceptual
+\end{itemize}
+
+\subsection{Results: Significant Subscale-Error Correlations}
+
+Of 195 correlation tests, 79 (40.5\%) reached significance at $p < .05$ for error. For comparison, only 14 (7.2\%) reached significance for confidence.
+
+\begin{table}[H]
+\centering
+\caption{Number of significant error correlations by subscale (out of 15 condition levels).}
+\begin{tabular}{lcc}
+\toprule
+Subscale & Sig Effects & \% of Conditions \\
+\midrule
+PDI\_Preoccupation & 12/15 & 80\% \\
+PDI\_Conviction & 11/15 & 73\% \\
+HQ\_composite & 7/15 & 47\% \\
+PDI\_Endorsement & 7/15 & 47\% \\
+PDI\_Distress & 7/15 & 47\% \\
+CAPS\_Distress & 7/15 & 47\% \\
+CAPS\_Intensity & 7/15 & 47\% \\
+CAPS\_Frequency & 7/15 & 47\% \\
+CAPS\_Endorsement & 6/15 & 40\% \\
+SPQ\_CognitivePerceptual & 4/15 & 27\% \\
+SPQ\_Paranoid & 3/15 & 20\% \\
+SPQ\_Disorganized & 1/15 & 7\% \\
+SPQ\_Negative & 0/15 & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key finding: PDI subscales outperform HQ composite.} PDI\_Preoccupation and PDI\_Conviction show significant effects in substantially more conditions (80\% and 73\%) than the HQ composite (47\%). This suggests that delusional ideation---particularly the tendency to be preoccupied with and convinced of unusual beliefs---drives the HQ-error associations more strongly than anomalous perceptions (CAPS) or schizotypal traits (SPQ).
+
+\subsection{Top 20 Significant Subscale-Error Correlations}
+
+\begin{table}[H]
+\centering
+\caption{Strongest subscale-error correlations ranked by effect size.}
+\begin{tabular}{llccc}
+\toprule
+Condition & Subscale & $r$ & $p$ & $n$ \\
+\midrule
+Temporal 3f & CAPS\_Frequency & $+.386$ & $<.001$*** & 117 \\
+Temporal 3f & HQ\_composite & $+.355$ & $<.001$*** & 117 \\
+Temporal 3f & PDI\_Preoccupation & $+.355$ & $<.001$*** & 117 \\
+Temporal 3f & CAPS\_Intensity & $+.353$ & $<.001$*** & 117 \\
+Temporal 3f & CAPS\_Distress & $+.351$ & $<.001$*** & 117 \\
+Overlap 1.1 & PDI\_Preoccupation & $+.343$ & $<.001$*** & 117 \\
+Overlap 1.1 & PDI\_Conviction & $+.323$ & $<.001$*** & 117 \\
+Overlap 1.25 & PDI\_Preoccupation & $+.318$ & $<.001$*** & 119 \\
+Temporal 3f & CAPS\_Endorsement & $+.318$ & $<.001$*** & 117 \\
+Temporal 3f & SPQ\_CognitivePerceptual & $+.317$ & $<.001$*** & 117 \\
+Temporal 3f & PDI\_Conviction & $+.316$ & $<.001$*** & 117 \\
+Overlap 1.25 & PDI\_Conviction & $+.316$ & $<.001$*** & 119 \\
+Overlap 1.1 & PDI\_Endorsement & $+.304$ & $<.001$*** & 117 \\
+Temporal 3f & PDI\_Distress & $+.296$ & .001** & 117 \\
+Temporal 2f & SPQ\_Paranoid & $+.285$ & .001** & 117 \\
+Temporal 3f & PDI\_Endorsement & $+.285$ & .001** & 117 \\
+Egress $|4.5°|$ & PDI\_Preoccupation & $+.282$ & .001** & 119 \\
+Overlap 1.1 & PDI\_Distress & $+.282$ & .002** & 117 \\
+Mass/Size: Light & PDI\_Preoccupation & $+.281$ & .002** & 117 \\
+Mass/Size: Light & PDI\_Conviction & $+.281$ & .002** & 117 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Condition-Specific Patterns}
+
+\textbf{Temporal 3f shows the strongest effects:} All 13 subscales except SPQ\_Negative reached significance at Temporal 3f, with $r$-values ranging from $+.21$ to $+.39$.
+
+\textbf{SPQ\_Negative shows no effects:} SPQ\_Negative (assessing social anxiety, lack of close friends, constricted affect) showed no significant correlations with error in any condition.
+
+\subsection{Multiple Comparisons Caveat}
+
+With 195 tests, we would expect approximately 10 false positives at $\alpha = .05$. The 79 significant effects substantially exceed this expectation, and the 20 effects at $p < .001$ are robust to Bonferroni correction.
+
+\subsection{Figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/subscale_analysis/subscale_correlations_heatmap.png}
+\caption{\textbf{Subscale $\times$ condition correlation heatmap.} Pearson $r$-values for each subscale (columns) and condition level (rows). Red indicates positive correlations; blue indicates negative. Cells marked with asterisks indicate statistical significance (* $p<.05$, ** $p<.01$, *** $p<.001$). Note the concentration of significant effects in PDI subscales and at Temporal 3f.}
+\label{fig:subscale_heatmap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/v5/subscale_analysis/subscale_correlations_top_effects.png}
+\caption{\textbf{Forest plot of top 20 significant subscale-error correlations.} Points show Pearson $r$ with 95\% confidence intervals. Colors indicate subscale family: gray = HQ composite, red = PDI, blue = CAPS, green = SPQ. Temporal 3f conditions dominate the top effects (6 of top 10), with PDI subscales appearing most frequently (11 of 20).}
+\label{fig:subscale_forest}
+\end{figure}
+
+% APPENDIX K: COMBINED PCA
+\section{Combined PCA of Subscales and Behavioral Metrics}
+\label{app:pca}
+
+% Script: scripts/validation/WIP_blind_pca_subscales_behavior.py
+
+\subsection{Rationale}
+
+Appendix J tested bivariate correlations between subscales and behavioral metrics. A complementary approach is to ask whether subscales and behavioral metrics share common latent structure---that is, do they load onto the same principal components when analyzed jointly?
+
+\subsection{Methods}
+
+\subsubsection{Feature Matrix Construction}
+
+For each of the 117 participants with complete data, we created a feature vector containing:
+\begin{itemize}[noitemsep]
+    \item 12 psychometric subscales (PDI$\times$4, CAPS$\times$4, SPQ$\times$4)
+    \item Error at each condition/level (18 features)
+    \item Confidence at each condition/level (18 features)
+\end{itemize}
+
+Total: 48 features per participant.
+
+\subsubsection{PCA Procedure}
+
+Features were z-scored within each column. Principal component analysis extracted 10 components, with eigenvalue decomposition performed on the correlation matrix.
+
+\subsection{Variance Explained}
+
+\begin{table}[H]
+\centering
+\caption{Variance explained by top 5 components.}
+\begin{tabular}{lcc}
+\toprule
+Component & Individual Variance & Cumulative Variance \\
+\midrule
+PC1 & 16.5\% & 16.5\% \\
+PC2 & 9.8\% & 26.3\% \\
+PC3 & 7.2\% & 33.5\% \\
+PC4 & 5.9\% & 39.4\% \\
+PC5 & 5.1\% & 44.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Component Structure}
+
+\textbf{PC1 (16.5\% variance): General Confidence Factor.} PC1 showed highest loadings for confidence metrics (0.18--0.24) and moderate positive loadings for subscales (0.15--0.17). Error metrics loaded near zero.
+
+\textbf{PC2 (9.8\% variance): Shared Subscale-Error Structure.} PC2 showed the key finding: both subscales (loadings 0.14--0.21) and error metrics (loadings 0.10--0.22) loaded positively. Confidence metrics loaded near zero. This indicates \textbf{shared variance between psychometric subscales and prediction error}.
+
+\textbf{PC3 (7.2\% variance): Behavioral Variance Independent of Subscales.} PC3 showed moderate positive loadings for error metrics but moderate \textit{negative} loadings for subscales---error variance orthogonal to psychotic-like experiences.
+
+\textbf{PC4 (5.9\% variance): Mass/Size Confidence Factor.} PC4 showed extremely high loadings (0.51--0.54) specifically for mass/size confidence metrics.
+
+\textbf{PC5 (5.1\% variance): SPQ-Specific Behavioral Associations.} PC5 showed high loadings for SPQ subscales and moderate loadings for some egress error metrics.
+
+\subsection{Key Finding: PC2 Shows Shared Structure}
+
+The positive co-loading of subscales and error metrics on PC2 indicates that:
+\begin{enumerate}
+    \item \textbf{Subscales and error share common variance}: Individuals who score high on psychotic-like experiences also tend to show higher prediction errors, captured in a single latent dimension.
+    \item \textbf{Confidence is separable}: Confidence metrics do not share this same latent structure---they load primarily on PC1 and PC4.
+    \item \textbf{The association is bidimensional}: Their shared variance is captured in PC2, distinct from general confidence (PC1).
+\end{enumerate}
+
+\subsection{Figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/v5/subscale_analysis/pca_scree.png}
+\caption{\textbf{Scree plot showing variance explained by each principal component.} Left panel: Individual variance explained. Right panel: Cumulative variance explained. The gradual decline suggests no single factor dominates.}
+\label{fig:pca_scree}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/v5/subscale_analysis/pca_loadings_heatmap.png}
+\caption{\textbf{Heatmap of PCA loadings for the first 6 components.} Rows are grouped by variable type: subscales (top), error metrics (middle), confidence metrics (bottom). Key finding: PC2 shows positive loadings for both subscales and error metrics, indicating shared latent variance.}
+\label{fig:pca_loadings}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/v5/subscale_analysis/pca_biplot.png}
+\caption{\textbf{Biplot showing variable loadings on PC1 and PC2.} Arrows point in the direction of each variable's loading. Colors: red = PDI, blue = CAPS, green = SPQ, orange = error, purple = confidence. The clustering of subscales with error metrics in the upper-right quadrant of PC2 illustrates their shared variance structure.}
+\label{fig:pca_biplot}
+\end{figure}
+
+\end{document}

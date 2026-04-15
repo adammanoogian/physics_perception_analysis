@@ -1,0 +1,5 @@
+max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass,all_pass
+1.0037242853052302,"<xarray.DataArray 'theta' ()> Size: 1B
+array(True)",923.4154212467206,"<xarray.DataArray 'alpha' ()> Size: 1B
+array(True)",2058.5314456158794,"<xarray.DataArray 'alpha' ()> Size: 1B
+array(True)",0,True,True

@@ -1,0 +1,5 @@
+max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass,model_type,condition
+1.004827327920456,"<xarray.DataArray 'beta_intercept' ()> Size: 1B
+array(True)",1590.282476990791,"<xarray.DataArray 'beta_intercept' ()> Size: 1B
+array(True)",3331.7622215436445,"<xarray.DataArray 'beta_intercept' ()> Size: 1B
+array(True)",0,True,Normal,temporal

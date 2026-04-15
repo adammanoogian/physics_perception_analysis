@@ -1,0 +1,59 @@
+# Shared Analysis Environment (ds_env)
+# =============================================
+# Covers: physics_dev, psilocybin_prl_analyses
+#
+# Create:
+#   conda env create -f environment.yml
+#   # Or on M3 cluster:
+#   bash cluster/00_setup_env.sh
+#
+# Activate:
+#   conda activate ds_env
+#
+# Update:
+#   conda env update -f environment.yml --prune
+
+name: ds_env
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+
+  # === CORE ===
+  - numpy>=1.24
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - scipy>=1.10
+  - seaborn>=0.12
+
+  # === STATISTICS & ML ===
+  - scikit-learn>=1.2
+  - statsmodels>=0.14
+
+  # === PIP PACKAGES ===
+  - pip
+  - pip:
+    # --- JAX / Bayesian (pinned for pyhgf compatibility) ---
+    - jax>=0.4.26,<0.4.32
+    - jaxlib>=0.4.26,<0.4.32
+    - numpyro>=0.13
+    - pymc>=5.20
+    - arviz>=0.20
+    - pytensor>=2.20
+
+    # --- physics_dev ---
+    - pyddm>=0.9.0
+    - physicsTask @ git+https://github.com/adammanoogian/physicsTask.git
+
+    # --- psilocybin_prl_analyses ---
+    - pyhgf>=0.2.8,<0.3
+    - bambi>=0.13.0
+    - pingouin>=0.5.5
+    - groupBMC>=1.0
+    - ptitprince>=0.3.1
+    - pyarrow>=14.0
+    - pyyaml>=6.0
+    - ipywidgets>=8.0
+    - ipympl>=0.9.0

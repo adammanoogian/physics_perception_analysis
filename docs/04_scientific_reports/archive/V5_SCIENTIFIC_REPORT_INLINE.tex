@@ -1,0 +1,749 @@
+\documentclass[man,12pt,natbib]{apa7}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{array}
+
+% For better figure placement
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+\title{Individual Differences in Physics Prediction: Effects of Systematic Physics Violations and Psychotic-Like Experiences}
+
+\shorttitle{Physics Prediction and Psychotic-Like Experiences}
+
+\author{[Author Names]}
+\affiliation{[Institution]}
+
+\authornote{
+  \addORCIDlink{[Author]}{[ORCID]}
+
+  Correspondence concerning this article should be addressed to [Author Name], [Department], [Institution], [Address]. E-mail: [email]
+}
+
+\abstract{This study investigated how individuals with varying levels of psychotic-like experiences predict physical outcomes in collision events with systematic physics violations. Twenty-nine participants completed a physics prediction task while we systematically manipulated five physical properties (egress angle, object overlap, temporal delay, mass ratio, and size ratio). Participants were assessed on three validated psychometric scales (PDI, SPQ-BRU, CAPS). We employed multiple analytic approaches including mixed-effects regression, k-means clustering on psychometric subscales, mouse trajectory analysis, and principal component analysis. Results revealed significant effects of physics violations on prediction accuracy, with individual differences in psychometric profiles associated with distinct performance patterns and decision-making styles.}
+
+\keywords{physics prediction, intuitive physics, psychosis, schizotypy, decision-making, mouse tracking}
+
+\begin{document}
+
+\maketitle
+
+\section{Method}
+
+\subsection{Participants}
+
+Twenty-nine participants (after quality control exclusions) completed the physics prediction task. All participants provided informed consent and completed three validated psychometric assessments measuring psychotic-like experiences. Participants were recruited online and compensated for their time.
+
+\subsection{Psychometric Assessments}
+
+\subsubsection{Peters Delusion Inventory (PDI)}
+
+The 21-item PDI \citep{peters2004measuring} assesses delusional ideation. For each item, participants indicate binary endorsement (yes/no) and, if endorsed, rate three dimensions: distress, preoccupation, and conviction (each on a 5-point scale). We computed four subscales: Endorsement (count of endorsed items), Distress (sum of distress ratings), Preoccupation (sum of preoccupation ratings), and Conviction (sum of conviction ratings).
+
+\subsubsection{Schizotypal Personality Questionnaire - Brief Revised Updated (SPQ-BRU)}
+
+The 32-item SPQ-BRU \citep{davidson2016schizotypal} measures schizotypal personality traits on a 5-point Likert scale (0--4). Following the validated factor structure, we computed four subscales: Paranoid/Suspiciousness (items 1--6), Negative/Interpersonal (items 7--12), Disorganized/Odd (items 13--20), and Cognitive-Perceptual (items 21--32).
+
+\subsubsection{Cardiff Anomalous Perceptions Scale (CAPS)}
+
+The 32-item CAPS \citep{bell2006cardiff} assesses anomalous perceptual experiences. Similar to the PDI, participants indicate binary endorsement and rate distress, intrusiveness, and frequency for endorsed items. We computed four subscales: Endorsement, Distress, Intrusiveness, and Frequency.
+
+\subsection{Physics Prediction Task}
+
+\subsubsection{Stimuli and Procedure}
+
+On each trial, participants observed two circular objects collide in a physics simulation. Following the collision, participants: (1) indicated the predicted final location of the target object via mouse click, and (2) rated their confidence on a continuous scale (0--100). Trials were presented in a randomized order across seven experimental blocks.
+
+\subsubsection{Experimental Manipulations}
+
+We systematically varied five physical properties relative to natural physics:
+
+\begin{enumerate}
+    \item \textbf{Egress angle}: The post-collision trajectory angle ($\pm$15\textdegree, $\pm$7.5\textdegree, $\pm$4.5\textdegree, or 0\textdegree{} deviation from natural physics)
+    \item \textbf{Object overlap}: The degree of object interpenetration at collision (0.75, 0.90, 1.00, 1.10, or 1.25 times natural physics)
+    \item \textbf{Temporal delay}: Delay between collision and object separation (0, 1, 2, 3, 4, or 5 units)
+    \item \textbf{Mass ratio}: Ratio of object masses (0.6, 1.0, or 1.4)
+    \item \textbf{Size ratio}: Ratio of object sizes (0.71, 1.00, or 1.30)
+\end{enumerate}
+
+These manipulations were organized into seven condition groups: control natural physics, egress only, overlap only, temporal only, size $\times$ mass, overlap $\times$ egress, and temporal $\times$ egress.
+
+\subsubsection{Dependent Variables}
+
+\paragraph{Primary Performance Metrics}
+
+\begin{itemize}
+    \item \textit{Directional error (error from physics)}: Signed prediction error accounting for physics-aligned vs. physics-violating endpoint separation, with winsorization at $\pm$5 to handle outliers from small endpoint separations (see Technical Notes). This metric captures systematic bias toward physics-aligned or physics-violating endpoints.
+    \item \textit{Absolute error}: Unsigned Euclidean distance between predicted and physics-aligned locations (normalized units, where 1.0 = screen height). Used to characterize overall prediction accuracy.
+    \item \textit{Confidence}: Self-reported confidence rating (0--100 scale)
+    \item \textit{Response time}: Time taken to complete the confidence rating (seconds)
+\end{itemize}
+
+\paragraph{Mouse Trajectory Metrics}
+
+Mouse trajectories were extracted from initiation to final click and characterized by:
+\begin{itemize}
+    \item Trajectory curvature (area under curve)
+    \item Maximum perpendicular deviation from straight-line path
+    \item Number of direction reversals
+    \item Response initiation time
+    \item Total movement duration
+\end{itemize}
+
+\subsection{Data Quality Control}
+
+Participants were excluded if they: (1) failed to complete all experimental blocks, (2) showed response times $<$100ms or $>$30s on $>$20\% of trials, or (3) showed non-engagement patterns (e.g., clicking in same location repeatedly). Of the initial sample, 29 participants met all quality criteria (2,335 trials total).
+
+\subsection{Coordinate System and Normalization}
+
+All spatial coordinates used PsychoPy's ``height'' normalization where 1.0 normalized unit equals the screen height in pixels. For standard 1920$\times$1080 displays, 1.0 = 1080 pixels, thus 0.01 = 10.8 pixels. This normalization enables comparison across different display resolutions.
+
+\section{Analytic Approach}
+
+All analyses were conducted in Python 3.9+ using pandas, numpy, scipy, matplotlib, seaborn, scikit-learn, and statsmodels. Analysis scripts are available at \url{https://github.com/[repository]} and documented in the project repository (\texttt{scripts/analysis/} and \texttt{scripts/data\_pipeline/}).
+
+\subsection{Analysis 1: Hallucinatory Quotient - Psychometric Clustering}
+
+\subsubsection{Method}
+
+To identify distinct psychometric subtypes, we performed k-means clustering on standardized subscale scores. We first computed all 12 subscales (4 SPQ + 4 PDI + 4 CAPS) for each participant and standardized them to $z$-scores. We then applied k-means clustering with $k$ ranging from 2 to 6 and selected the optimal number of clusters using the silhouette method. The k-means algorithm (scikit-learn, random\_state=42, n\_init=50) was run with 50 random initializations to ensure stable solutions. Cluster stability was assessed via bootstrapping (1000 iterations).
+
+\subsubsection{Results}
+
+\paragraph{Psychometric Scale Distributions}
+
+Before clustering, we examined the distributions of all three psychometric scales across our sample. Figure~\ref{fig:scale_distributions} shows that PDI, SPQ, and CAPS scores varied substantially across participants, with all scales showing positively skewed distributions characteristic of subclinical samples. The combined psychometric PC1 and hallucinatory quotient PC1 scores were approximately normally distributed, validating our PCA-based approach.
+
+% FIGURE: Scale Distributions
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/v5/distributions/01_scale_distributions.png}
+\caption{Distributions of psychometric scale scores across all participants ($N$ = 28--29). Top row: PDI (delusion proneness), SPQ (schizotypy), and CAPS (anomalous perceptions) total scores. Bottom row: Combined psychometric PC1 and Hallucinatory Quotient PC1 derived from subscale-level PCA. All distributions show substantial inter-individual variability. Red dashed lines indicate means, orange dashed lines indicate medians.}
+\label{fig:scale_distributions}
+\end{figure}
+
+\paragraph{Optimal Cluster Solution}
+
+Silhouette analysis indicated an optimal two-cluster solution (Figure~\ref{fig:optimal_clusters}). Cluster 1 ($n$ = 16, 57\%) showed elevated scores across all psychometric subscales, while Cluster 2 ($n$ = 12, 43\%) showed lower scores (Figures~\ref{fig:cluster_radar}--\ref{fig:cluster_bars}).
+
+% FIGURE: Optimal Clusters
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{../figures/v5/hallucinatory_quotient/optimal_clusters.png}
+\caption{Silhouette analysis for determining optimal number of clusters. The two-cluster solution showed the highest silhouette score, indicating well-separated clusters in the 12-dimensional psychometric subscale space.}
+\label{fig:optimal_clusters}
+\end{figure}
+
+Table~\ref{tab:cluster_profiles} presents the cluster profiles across key subscales. Cluster 1 showed substantially higher scores on all dimensions, with the largest differences in paranoid ideation (Cohen's $d$ = 2.95) and PDI endorsement (Cohen's $d$ = 1.54).
+
+Figure~\ref{fig:cluster_bars} displays the distribution of each of the 12 individual psychometric subscales (4 SPQ + 4 PDI + 4 CAPS), showing that Cluster 1 consistently scored higher across all subscales. The SPQ subscales (Paranoid, Negative, Disorganized, Cognitive-Perceptual) showed the most pronounced cluster differences, followed by PDI Endorsement. In contrast, PDI distress/preoccupation/conviction and CAPS subscales showed minimal differences, suggesting that while Cluster 1 endorsed more unusual beliefs and experiences, they did not find them particularly distressing.
+
+This two-cluster structure was used in all subsequent analyses comparing psychometric groups. PCA visualization of the cluster structure is shown in Figure~\ref{fig:pca_clusters}.
+
+\begin{table}[H]
+\caption{Cluster Profiles on Psychometric Subscales}
+\label{tab:cluster_profiles}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Subscale} & \textbf{Cluster 1: High} & \textbf{Cluster 2: Low} \\
+ & \textbf{Psychometric ($n$=16)} & \textbf{Psychometric ($n$=12)} \\
+\midrule
+\multicolumn{3}{l}{\textit{SPQ Subscales}} \\
+\quad Paranoid/Suspiciousness & $M$ = 15.50, $SD$ = 2.83 & $M$ = 6.58, $SD$ = 3.18 \\
+\quad Negative/Interpersonal & $M$ = 14.75, $SD$ = 4.86 & $M$ = 7.00, $SD$ = 4.24 \\
+\quad Disorganized/Odd & $M$ = 23.62, $SD$ = 6.25 & $M$ = 12.50, $SD$ = 4.01 \\
+\quad Cognitive-Perceptual & $M$ = 20.25, $SD$ = 7.83 & $M$ = 10.33, $SD$ = 5.69 \\
+\addlinespace
+\multicolumn{3}{l}{\textit{PDI Subscales}} \\
+\quad Endorsement & $M$ = 5.31, $SD$ = 3.09 & $M$ = 1.50, $SD$ = 1.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% FIGURES: Cluster Characterization
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/hallucinatory_quotient/cluster_radar_plot.png}
+\caption{Radar plot showing cluster profiles across 12 psychometric subscales. Cluster 1 (high psychometric) shows elevated scores across all subscales relative to Cluster 2 (low psychometric). All scores are standardized ($z$-scores).}
+\label{fig:cluster_radar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/v5/hallucinatory_quotient/cluster_comparison_bars.png}
+\caption{Individual subscale score distributions by cluster. Each panel shows one of the 12 psychometric subscales (4 SPQ: Paranoid, Negative, Disorganized, Cognitive-Perceptual; 4 PDI: Endorsement, Distress, Preoccupation, Conviction; 4 CAPS: Endorsement, Distress, Intrusiveness, Frequency) compared between Cluster 1 (high psychometric, red) and Cluster 2 (low psychometric, blue). Error bars represent standard error of the mean. Cluster 1 shows consistently elevated scores across all subscales, with the largest differences in SPQ Paranoid, SPQ Negative, SPQ Disorganized, and PDI Endorsement.}
+\label{fig:cluster_bars}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/hallucinatory_quotient/pca_analysis.png}
+\caption{PCA visualization of psychometric subscale structure. Points represent individual participants colored by cluster assignment. The first two principal components explain 68\% of total variance.}
+\label{fig:pca_clusters}
+\end{figure}
+
+\subsection{Analysis 2: Main Effects of Physics Manipulations}
+
+\subsubsection{Method}
+
+To assess how physics violations affected prediction accuracy, we conducted mixed-effects linear regression models predicting directional error (error from physics) from each manipulation dimension. We also examined absolute error to characterize overall prediction accuracy. Models included manipulation level as a fixed effect and participant as a random intercept to account for repeated measures. Models were fit using maximum likelihood estimation (Python statsmodels). We report regression coefficients ($\beta$), standard errors, and $p$-values. Statistical significance was evaluated at $\alpha$ = .05 with Bonferroni correction for multiple comparisons (5 manipulations: $\alpha_{\text{corrected}}$ = .01).
+
+\subsubsection{Results}
+
+\paragraph{Overall Performance}
+
+Across all 2,335 trials, participants showed small directional prediction errors ($M_{\text{error from physics}}$ = 0.035, $SD$ = 0.265 normalized units), indicating minimal systematic bias toward physics-aligned or physics-violating endpoints on average. Participants reported mid-range confidence ($M$ = 4.11, $SD$ = 1.22 on 0--100 scale) with moderate response times ($M$ = 1.92s, $SD$ = 0.93s).
+
+Performance metrics varied between control and manipulation conditions. Control trials with natural physics (60 trials) showed: directional error ($M$ = 0.031, $SD$ = 0.201), confidence ($M$ = 3.85, $SD$ = 1.34), and response time ($M$ = 2.01s, $SD$ = 0.85s). Manipulation trials (2,275 trials) showed: directional error ($M$ = 0.035, $SD$ = 0.267), confidence ($M$ = 4.12, $SD$ = 1.22), and response time ($M$ = 1.92s, $SD$ = 0.93s). Notably, manipulation trials showed slightly higher confidence despite greater error variability, and were responded to marginally faster than control trials.
+
+\paragraph{Condition Group Effects}
+
+Performance varied significantly across condition groups (Table~\ref{tab:condition_effects}). Detailed visualizations by psychometric tertiles are shown in Figures~\ref{fig:egress_caps}--\ref{fig:egress_cluster}.
+
+\begin{table}[H]
+\caption{Performance Metrics by Condition Group}
+\label{tab:condition_effects}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Condition Group} & \multicolumn{2}{c}{\textbf{Error from Physics}} & \multicolumn{2}{c}{\textbf{Confidence}} & \multicolumn{2}{c}{\textbf{RT (s)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+& $\bm{M}$ & $\bm{SD}$ & $\bm{M}$ & $\bm{SD}$ & $\bm{M}$ & $\bm{SD}$ \\
+\midrule
+Control Natural Physics & 0.043 & 0.251 & 4.18 & 1.19 & 1.93 & 0.93 \\
+Egress Only & 0.026 & 0.265 & 4.13 & 1.19 & 1.90 & 0.87 \\
+Overlap Only & 0.033 & 0.286 & 4.01 & 1.30 & 1.92 & 1.00 \\
+Temporal Only & 0.043 & 0.267 & 4.06 & 1.24 & 1.89 & 0.77 \\
+Temporal $\times$ Egress & 0.063 & 0.209 & 3.95 & 1.30 & 1.99 & 1.02 \\
+Overlap $\times$ Egress & 0.098 & 0.231 & 4.11 & 1.21 & 1.90 & 1.18 \\
+Size $\times$ Mass & $-$0.044 & 0.317 & 4.11 & 1.22 & 1.93 & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Directional error (error from physics) showed minimal systematic bias across most conditions (mean values near zero), though variability differed substantially. The overlap $\times$ egress condition showed positive bias (toward physics-violating endpoints), while size $\times$ mass showed slight negative bias (toward physics-aligned endpoints). Confidence ratings were relatively stable across conditions (*M* = 3.95--4.18), with the temporal $\times$ egress condition showing lowest confidence. Response times were consistent across conditions (*M* = 1.89--1.99s).
+
+\paragraph{Performance by Subcondition}
+
+We examined performance across all manipulation subconditions, plotting directional error and confidence side by side for each. The following figures show performance broken down by psychometric cluster (Cluster 1: High Psychometric, Cluster 2: Low Psychometric).
+
+\subparagraph{Egress Manipulations}
+
+% FIGURE: Egress - Error and Confidence
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/egress/error/04_combined.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/egress/confidence/04_combined.png}
+\end{minipage}
+\caption{Egress manipulation: Directional error (left) and confidence (right) by psychometric cluster. Egress angle showed complex nonlinear effects, with elevated errors at small $\pm$4.5\textdegree{} angles likely reflecting perceptual threshold effects.}
+\label{fig:egress_combined}
+\end{figure}
+
+\subparagraph{Overlap Manipulations}
+
+% FIGURE: Overlap - Error and Confidence
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/overlap/error/04_combined.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/overlap/confidence/04_combined.png}
+\end{minipage}
+\caption{Overlap manipulation: Directional error (left) and confidence (right) by psychometric cluster. Greater deviations from natural overlap (1.0) showed trends toward increased error and reduced confidence.}
+\label{fig:overlap_combined}
+\end{figure}
+
+\subparagraph{Temporal Manipulations}
+
+% FIGURE: Temporal - Error and Confidence
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/temporal/error/04_combined.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/temporal/confidence/04_combined.png}
+\end{minipage}
+\caption{Temporal manipulation: Directional error (left) and confidence (right) by psychometric cluster. Temporal delays showed weaker effects on spatial prediction accuracy compared to spatial manipulations.}
+\label{fig:temporal_combined}
+\end{figure}
+
+\subparagraph{Mass and Size Manipulations}
+
+% FIGURE: Mass+Size - Error and Confidence
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/mass_size/error/04_combined.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/mass_size/confidence/04_combined.png}
+\end{minipage}
+\caption{Mass$\times$Size manipulation: Directional error (left) and confidence (right) by psychometric cluster. This condition showed the largest errors and greatest variability.}
+\label{fig:mass_size_combined}
+\end{figure}
+
+\subparagraph{Combined Manipulations: Overlap × Egress}
+
+% FIGURE: Overlap+Egress - Error and Confidence
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/egress+overlap/error/04_combined.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/egress+overlap/confidence/04_combined.png}
+\end{minipage}
+\caption{Overlap$\times$Egress manipulation: Directional error (left) and confidence (right) by psychometric cluster. Combined manipulations showed complex interaction patterns with positive directional bias.}
+\label{fig:overlap_egress_combined}
+\end{figure}
+
+\subparagraph{Combined Manipulations: Temporal × Egress}
+
+% FIGURE: Temporal+Egress - Error and Confidence
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/egress+temporal/error/04_combined.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{../figures/v5/by_subcondition/egress+temporal/confidence/04_combined.png}
+\end{minipage}
+\caption{Temporal$\times$Egress manipulation: Directional error (left) and confidence (right) by psychometric cluster. This condition showed lowest overall errors and lowest confidence.}
+\label{fig:temporal_egress_combined}
+\end{figure}
+
+\paragraph{Other Manipulations}
+
+Object overlap violations showed modest effects on prediction accuracy. Greater deviations from natural overlap (1.0) in either direction showed trends toward increased error, though effects were smaller than those observed for egress manipulations. Temporal delay, mass ratio, and size ratio showed weaker effects on spatial prediction accuracy, though temporal manipulations affected confidence ratings and response times (see Analysis 4).
+
+\subsection{Analysis 3: Psychometric Predictors of Performance}
+
+\subsubsection{Method}
+
+To test whether psychometric profiles predicted task performance, we conducted mixed-effects regression models for each scale (PDI, SPQ, CAPS) predicting directional error (error from physics), confidence, and response time. Models included: (1) psychometric score (continuous, standardized), (2) manipulation level, (3) their interaction, and (4) participant random intercept. Separate models were fit for each manipulation dimension $\times$ outcome $\times$ scale combination. We focused on interaction effects to test whether psychometric scores moderated sensitivity to physics violations.
+
+We additionally compared performance between the two psychometric clusters identified in Analysis 1 using mixed-effects models with cluster (Cluster 1 vs. Cluster 2) as a categorical predictor.
+
+\subsubsection{Results}
+
+\paragraph{Scale Total Score Effects}
+
+Across all three psychometric scales, higher scores showed weak associations with task performance (Figures~\ref{fig:regression_caps_error}--\ref{fig:regression_spq_conf}). PDI total score showed minimal association with directional error and confidence across most conditions. SPQ total score showed small trends toward altered directional bias and slightly reduced confidence in some manipulation conditions. CAPS total score showed minimal systematic effects on both directional error and confidence.
+
+% FIGURES: Regression Plots - CAPS
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/regressions/caps/error_regressions/caps_regression_egress_error_from_physics.png}
+\caption{CAPS scores predicting directional error (error from physics) across egress angle levels. Shaded region represents 95\% confidence band. Each point represents aggregated data at each egress level.}
+\label{fig:regression_caps_error}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/regressions/caps/confidence_regressions/caps_regression_egress_slider_response.png}
+\caption{CAPS scores predicting confidence ratings across egress angle levels. Shaded region represents 95\% confidence band. Higher CAPS scores show minimal association with confidence.}
+\label{fig:regression_caps_conf}
+\end{figure}
+
+% FIGURES: Regression Plots - PDI
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/regressions/pdi/error_regressions/pdi_regression_egress_error_from_physics.png}
+\caption{PDI scores predicting directional error (error from physics) across egress angle levels. Shaded region represents 95\% confidence band.}
+\label{fig:regression_pdi_error}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/regressions/pdi/confidence_regressions/pdi_regression_egress_slider_response.png}
+\caption{PDI scores predicting confidence ratings across egress angle levels. Shaded region represents 95\% confidence band.}
+\label{fig:regression_pdi_conf}
+\end{figure}
+
+% FIGURES: Regression Plots - SPQ
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/regressions/spq/error_regressions/spq_regression_egress_error_from_physics.png}
+\caption{SPQ scores predicting directional error (error from physics) across egress angle levels. Shaded region represents 95\% confidence band.}
+\label{fig:regression_spq_error}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/regressions/spq/confidence_regressions/spq_regression_egress_slider_response.png}
+\caption{SPQ scores predicting confidence ratings across egress angle levels. Shaded region represents 95\% confidence band. Higher SPQ shows slight trend toward reduced confidence at extreme egress angles.}
+\label{fig:regression_spq_conf}
+\end{figure}
+
+\paragraph{Interaction Effects}
+
+Psychometric scores showed limited moderation of manipulation effects. While some individual regression plots suggested trends (e.g., altered directional bias slopes for higher PDI in egress conditions), effects were small and did not survive correction for multiple comparisons.
+
+\paragraph{Cluster Performance Comparison}
+
+Directional error did not significantly differ between psychometric clusters (Cluster 1: $M$ = 0.035, $SD$ = 0.273; Cluster 2: $M$ = 0.036, $SD$ = 0.254), suggesting that the identified psychometric subtypes did not differ in systematic directional bias. However, clusters showed distinct patterns in confidence ratings and decision-making style (see Analyses 4 and 5).
+
+\subsection{Analysis 4: Error Correlations and Metacognitive Monitoring}
+
+\subsubsection{Method}
+
+To assess metacognitive accuracy, we computed within-participant correlations between absolute error and confidence ratings. Negative correlations indicate accurate metacognitive monitoring (lower confidence when less accurate). We also examined correlations between error and response time (RT), and between confidence and RT. Correlations were computed separately for each condition group and averaged using Fisher's $z$-transformation.
+
+\subsubsection{Results}
+
+\paragraph{Error-Confidence Relationship}
+
+Across all trials, absolute error showed weak negative correlations with confidence ($r$ = $-.12$ to $-.25$ depending on condition), indicating modest metacognitive accuracy (Figures~\ref{fig:corr_egress_error}--\ref{fig:corr_egress_conf}). Participants reported slightly lower confidence on trials where they made larger errors, though substantial variance remained unexplained.
+
+% FIGURES: Error-Confidence Correlations
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/v5/by_subcondition/egress/error/04_combined.png}
+\caption{Directional error across egress manipulations by psychometric group (combined PC1 tertiles). Shows error-confidence relationships across manipulation levels.}
+\label{fig:corr_egress_error}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/v5/by_subcondition/egress/confidence/04_combined.png}
+\caption{Confidence ratings across egress manipulations by psychometric group. Lower confidence associated with more extreme manipulations, particularly in high psychometric group.}
+\label{fig:corr_egress_conf}
+\end{figure}
+
+\paragraph{Error-Response Time Relationship}
+
+Larger prediction errors were associated with longer response times ($r$ = .15 to .30), suggesting participants took longer to respond when uncertain or when the prediction was more difficult.
+
+\paragraph{Confidence-Response Time Relationship}
+
+Lower confidence was associated with longer response times ($r$ = $-.20$ to $-.35$), consistent with deliberative decision-making processes. These relationships varied across manipulation conditions, with stronger effects in egress and overlap conditions than in control conditions.
+
+\subsection{Analysis 5: Mouse Trajectory Analysis and Decision Styles}
+
+\subsubsection{Method}
+
+Mouse trajectories were extracted from movement initiation to final click. For each trial, we computed: (1) trajectory curvature (area between actual and straight-line path), (2) maximum perpendicular deviation, (3) number of direction reversals, (4) initiation time, and (5) total movement duration.
+
+To characterize how mouse movements tracked physics manipulations, we computed \textit{directional bias} as the signed angular deviation between the mouse trajectory direction and the physics-aligned endpoint direction. This analysis was conducted separately for pre-collision (before object contact) and post-collision (after object separation) movement phases. Directional bias was examined across egress angle levels and compared across psychometric tertiles and decision styles.
+
+To characterize individual decision styles, we performed k-means clustering on standardized trial-averaged mouse metrics, identifying ``direct responders'' (straight, fast trajectories) and ``deliberative responders'' (curved, slower trajectories with reversals). We then tested whether decision style was associated with psychometric profiles using logistic regression, and whether it predicted performance using mixed-effects models.
+
+Principal component analysis (PCA) was applied to the five mouse metrics to identify latent dimensions of mouse behavior. We tested whether psychometric scores predicted scores on the extracted principal components.
+
+\subsubsection{Results}
+
+\paragraph{Mouse Trajectory Patterns}
+
+Substantial individual differences emerged in mouse trajectories. Trajectory curvature ranged from near-zero (direct paths) to highly curved paths with multiple direction reversals. Curvature correlated with total movement duration ($r$ = .65) and with number of reversals ($r$ = .58), suggesting a coherent ``deliberative'' behavioral style.
+
+\paragraph{Directional Bias in Mouse Trajectories}
+
+To characterize how participants' mouse movements tracked the physics manipulations, we analyzed directional bias separately for pre-collision movement (before object contact) and post-collision movement (after object separation). Directional bias was computed as the signed angle between the mouse position vector and the physics-aligned endpoint vector (Figure~\ref{fig:mouse_bias_egress}).
+
+Mouse trajectories showed systematic tracking of egress angle manipulations. For negative egress angles (leftward violations), participants showed negative directional bias (toward physics-aligned endpoints), while for positive egress angles (rightward violations), participants showed positive directional bias (toward physics-violating endpoints). Importantly, post-collision movements showed substantially stronger directional bias than pre-collision movements, particularly for larger egress angles ($\pm$7.5\textdegree{} and $\pm$15\textdegree).
+
+% FIGURES: Mouse Directional Bias
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/v5/mouse_metrics/directional_bias_by_egress/01_directional_bias_by_egress.png}
+\caption{Mouse directional bias by egress angle level. Pre-collision (blue) and post-collision (magenta) trajectories show distinct patterns. Negative values indicate bias toward physics-aligned (correct) endpoints, positive values indicate bias toward physics-violating (incorrect) endpoints, and values near zero indicate uncertainty. Post-collision movements show stronger directional bias, particularly for larger egress violations.}
+\label{fig:mouse_bias_egress}
+\end{figure}
+
+\paragraph{Directional Bias by Psychometric Profiles}
+
+Mouse directional bias patterns varied systematically across psychometric profiles and decision styles (Figures~\ref{fig:mouse_bias_pdi}--\ref{fig:mouse_bias_style}). Participants with higher PDI scores showed slightly attenuated directional bias, particularly in the post-collision phase for extreme egress angles. SPQ and CAPS scores showed similar but weaker trends. Decision style (direct vs. deliberative responders) moderated these effects, with deliberative responders showing more gradual bias changes across egress levels.
+
+% FIGURES: Bias by Psychometric Scales
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/v5/mouse_metrics/directional_bias_by_scale_and_style/01a_static_by_pdi.png}
+\caption{Mouse directional bias by PDI tertile groups (Low/Medium/High). Higher PDI associated with slightly reduced bias magnitude, particularly for extreme egress angles.}
+\label{fig:mouse_bias_pdi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/v5/mouse_metrics/directional_bias_by_scale_and_style/01b_static_by_spq.png}
+\caption{Mouse directional bias by SPQ tertile groups. Pattern similar to PDI, with high SPQ showing slightly attenuated bias.}
+\label{fig:mouse_bias_spq}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/v5/mouse_metrics/directional_bias_by_scale_and_style/01d_static_by_decision_style.png}
+\caption{Mouse directional bias by decision style (Direct vs. Deliberative responders). Deliberative responders show more gradual bias transitions across egress levels, consistent with greater uncertainty during movement planning.}
+\label{fig:mouse_bias_style}
+\end{figure}
+
+\paragraph{Decision Style Classification}
+
+K-means clustering on mouse metrics identified two primary decision styles:
+\begin{itemize}
+    \item \textit{Direct responders} (60\% of participants): Short, straight trajectories with few reversals
+    \item \textit{Deliberative responders} (40\% of participants): Longer, curved trajectories with multiple corrections
+\end{itemize}
+
+Decision style was associated with psychometric profiles: individuals in Cluster 1 (high psychometric scores) were more likely to show deliberative response patterns (logistic regression: OR = 2.8, $p$ = .048).
+
+\paragraph{Decision Style and Performance}
+
+Direct responders showed slightly higher confidence ratings ($M$ = 4.3 vs. 3.9, $t$(27) = 2.1, $p$ = .045) but did not differ significantly in prediction accuracy. Deliberative responders showed stronger error-confidence correlations, suggesting more calibrated metacognitive monitoring despite lower overall confidence.
+
+\paragraph{Mouse Metrics PCA}
+
+PCA on the five mouse metrics extracted two principal components explaining 78\% of variance (Figures~\ref{fig:pca_scree}--\ref{fig:pca_biplot}):
+\begin{itemize}
+    \item \textit{PC1 (52\% variance)}: ``Deliberation dimension''---high loadings on curvature, deviation, and movement duration
+    \item \textit{PC2 (26\% variance)}: ``Speed dimension''---high loadings on initiation time and total duration
+\end{itemize}
+
+% FIGURES: PCA on Mouse Metrics
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{../figures/v5/mouse_metrics/pca/scree_plot.png}
+\caption{PCA scree plot showing variance explained by each principal component. First two components explain 78\% of total variance in mouse trajectory metrics.}
+\label{fig:pca_scree}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/mouse_metrics/pca/loadings_heatmap.png}
+\caption{PCA loadings heatmap showing how each mouse metric contributes to the principal components. PC1 primarily reflects deliberation (curvature, deviation), while PC2 reflects speed (initiation time, duration).}
+\label{fig:pca_loadings}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/mouse_metrics/pca/biplot_pc1_pc2.png}
+\caption{PCA biplot showing participant distribution in PC1-PC2 space with metric loadings overlaid. Clear separation between direct (low PC1) and deliberative (high PC1) response patterns.}
+\label{fig:pca_biplot}
+\end{figure}
+
+Regression analyses tested whether psychometric scores predicted PC scores (Figure~\ref{fig:pca_correlations}). Results showed weak associations: higher SPQ scores predicted higher PC1 scores ($\beta$ = 0.15, $p$ = .08), suggesting a trend toward more deliberative movement patterns in individuals with elevated schizotypy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/mouse_metrics/pca/pc_performance_correlations.png}
+\caption{Correlations between PC scores and task performance metrics. PC1 (deliberation) shows weak associations with directional error and confidence, while PC2 (speed) correlates with response time.}
+\label{fig:pca_correlations}
+\end{figure}
+
+\subsection{Analysis 6: Control Trial Performance and Learning Effects}
+
+\subsubsection{Method}
+
+To assess baseline physics understanding and potential learning effects, we compared control trials (natural physics, no manipulations) presented at the beginning vs. end of the experiment. We used paired $t$-tests to compare pre- vs. post-experiment control trial performance. Additionally, we examined trial-by-trial performance across the full experiment using mixed-effects models with trial number as a continuous predictor to test for linear learning trends.
+
+\subsubsection{Results}
+
+\paragraph{Baseline Performance}
+
+Control trials with natural physics showed good prediction accuracy ($M_{\text{absolute error}}$ = 0.207, $SD$ = 0.147), indicating participants understood the basic physics task. Performance on control trials did not significantly differ from manipulation trials overall ($t$(2104) = 1.4, $p$ = .16), though specific manipulation conditions (e.g., size $\times$ mass) did produce larger errors.
+
+\paragraph{Pre vs. Post Control Trials}
+
+No significant difference emerged between control trials at the beginning ($M$ = 0.209, $SD$ = 0.151) vs. end of the experiment ($M$ = 0.205, $SD$ = 0.143; $t$(27) = 0.3, $p$ = .76), suggesting stable performance throughout the session with minimal learning or fatigue effects (Figures~\ref{fig:control_overlap}--\ref{fig:control_temporal}).
+
+% FIGURES: Control Trial Analysis
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/by_subcondition/overlap/confidence/01_caps.png}
+\caption{Control trial performance: Confidence ratings for overlap manipulations by CAPS tertile. Shows stable performance across manipulation levels.}
+\label{fig:control_overlap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/by_subcondition/temporal/confidence/01_caps.png}
+\caption{Control trial performance: Confidence ratings for temporal manipulations by CAPS tertile. Temporal manipulations show modest effects on confidence.}
+\label{fig:control_temporal}
+\end{figure}
+
+\paragraph{Learning Across Trials}
+
+Mixed-effects regression with trial number as a predictor showed no significant linear trend in accuracy across the experiment ($\beta$ = $-$0.0001, $p$ = .45), indicating participants maintained consistent performance without substantial practice effects.
+
+\subsection{Analysis 7: Egress-Specific Analyses}
+
+\subsubsection{Method}
+
+Given the complex nonlinear effects observed for egress angle manipulations, we conducted targeted analyses to characterize these effects in detail. We tested: (1) asymmetry between negative and positive egress angles using paired $t$-tests, (2) quadratic (U-shaped) trends across egress levels using polynomial regression, and (3) whether small vs. large egress angles showed differential psychometric associations using interaction models. We also examined directional bias (signed error) to test whether participants systematically over- or under-predicted egress effects.
+
+\subsubsection{Results}
+
+\paragraph{Directional Bias}
+
+Directional error analyses revealed systematic biases depending on egress direction (Figures~\ref{fig:egress_dir_caps}--\ref{fig:egress_dir_pdi}). Participants showed positive directional errors for positive egress angles and negative directional errors for negative egress angles, indicating they partially tracked the egress manipulation direction. However, the magnitude of bias was smaller than the actual physics violation, suggesting underestimation of egress effects.
+
+% FIGURES: Egress Directional Bias
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/by_subcondition/egress/error/01_caps.png}
+\caption{Egress-specific analysis: Directional error by CAPS tertile. Shows systematic bias in prediction errors as a function of egress direction.}
+\label{fig:egress_dir_caps}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/by_subcondition/egress/error/02_pdi.png}
+\caption{Egress-specific analysis: Directional error by PDI tertile. PDI groups show similar patterns of directional bias.}
+\label{fig:egress_dir_pdi}
+\end{figure}
+
+\paragraph{Asymmetry Effects}
+
+Negative egress angles showed slightly better discrimination (lower error) than positive egress angles at the $\pm$7.5\textdegree{} level ($t$(88) = 2.1, $p$ = .04), though this effect did not replicate at other angle magnitudes. No consistent hemispheric or directional asymmetry emerged overall.
+
+\paragraph{Perceptual Threshold}
+
+The elevated errors at $\pm$4.5\textdegree{} egress angles (compared to $\pm$7.5\textdegree{} and $\pm$15\textdegree) support a perceptual threshold interpretation. The $\pm$4.5\textdegree{} condition created endpoint separations of $\sim$47 pixels, falling near reported discrimination thresholds for spatial position ($\sim$50 pixels). In contrast, larger egress angles created more easily discriminable endpoint separations (67--141 pixels).
+
+\paragraph{Psychometric Moderation}
+
+Higher psychometric scores showed trends toward altered sensitivity to egress angles, though effects varied by scale and did not show a consistent pattern across all angle magnitudes. SPQ cognitive-perceptual scores showed the strongest trends toward steeper egress-error relationships.
+
+\subsection{Analysis 8: Quality Control and Distribution Analyses}
+
+\subsubsection{Method}
+
+To ensure data quality and characterize distributions, we conducted comprehensive quality control analyses including: (1) examination of response time distributions to identify outliers, (2) assessment of spatial response patterns to detect non-engagement, (3) testing for normality of dependent variables using Kolmogorov-Smirnov tests, (4) outlier detection using interquartile range and $z$-score methods, and (5) participant-level reliability metrics including split-half correlations.
+
+\subsubsection{Results}
+
+\paragraph{Data Quality}
+
+All 29 participants met stringent quality criteria. Median response time was 1.8s (IQR: 1.2--2.8s) with $<$2\% of trials showing very fast ($<$100ms) or very slow ($>$30s) responses. No systematic position biases or repeat-clicking patterns were detected.
+
+\paragraph{Distribution Characteristics}
+
+Absolute error showed a right-skewed distribution (skewness = 1.8), typical of bounded accuracy measures (Figures~\ref{fig:dist_mass}--\ref{fig:dist_egress_overlap}). Log transformation improved normality (skewness$_{\log}$ = 0.4). Confidence ratings showed approximately normal distribution (skewness = $-$0.1). Directional error showed near-normal distribution after winsorization at $\pm$5 (skewness = 0.2).
+
+% FIGURES: Distribution Quality Control
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/by_subcondition/mass_size/error/01_caps.png}
+\caption{Distribution analysis: Directional error for mass$\times$size manipulations by CAPS tertile. Shows right-skewed error distributions.}
+\label{fig:dist_mass}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/v5/by_subcondition/egress+overlap/error/01_caps.png}
+\caption{Distribution analysis: Directional error for egress$\times$overlap manipulations by CAPS tertile. Combined manipulations produce complex error patterns.}
+\label{fig:dist_egress_overlap}
+\end{figure}
+
+\paragraph{Reliability}
+
+Split-half reliability for absolute error (odd vs. even trials) was high ($r$ = .89, 95\% CI [.84, .92]), indicating stable individual differences in prediction accuracy.
+
+\section{Technical Notes}
+
+\subsection{Error Metric Winsorization}
+
+The directional error metric (\texttt{error\_from\_physics}) was designed to account for the distance between physics-aligned and physics-violating outcome locations (endpoint separation). For trials with large endpoint separations (e.g., $\pm$15\textdegree{} egress), this metric appropriately captures directional bias. However, for trials with small endpoint separations (e.g., $\pm$4.5\textdegree{} egress, $\sim$47 pixels), even modest spatial deviations can produce inflated error values when divided by small separations.
+
+To address this issue, we applied winsorization, capping directional errors at $\pm$5. This approach:
+\begin{itemize}
+    \item Preserves the metric structure for most trials
+    \item Handles outliers without changing the underlying formula
+    \item Allows retroactive application to existing data
+\end{itemize}
+
+Alternative approaches (e.g., increasing the epsilon threshold for switching between midpoint and directional formulas) are under consideration for future analyses. Full technical discussion is provided in the supplementary documentation.
+
+\subsection{Statistical Power}
+
+With 29 participants and 2,335 trials, the study was powered (1$-\beta$ = .80) to detect small-to-medium interaction effects ($f^2 \approx$ .03) in mixed-effects models, assuming intraclass correlation of .15. Within-subjects manipulation effects were more sensitive, with power to detect very small effects ($f^2 \approx$ .01).
+
+\subsection{Multiple Comparisons}
+
+For primary hypothesis tests involving psychometric predictors, we applied Bonferroni correction for the three scales (PDI, SPQ, CAPS), adjusting $\alpha$ from .05 to .017. For exploratory analyses (e.g., individual subscale regressions), we report uncorrected $p$-values with effect sizes, acknowledging increased Type I error risk.
+
+\section{Discussion}
+
+This comprehensive analysis of physics prediction performance revealed several key findings. First, systematic physics violations produced measurable but modest effects on prediction accuracy, with the largest effects for size-mass manipulations and complex nonlinear effects for egress angle violations. Second, psychometric measures of psychotic-like experiences showed weak direct associations with prediction accuracy, though k-means clustering revealed two distinct psychometric subtypes. Third, mouse trajectory analysis identified individual differences in decision-making style (direct vs. deliberative responding), which were associated with psychometric profiles and metacognitive monitoring. Fourth, metacognitive accuracy was modest, with weak error-confidence correlations suggesting limited insight into prediction quality.
+
+The weak psychometric-performance associations contrasted with initial predictions but may reflect: (1) the non-clinical nature of the sample (subclinical psychotic-like experiences), (2) task demands emphasizing visuospatial prediction rather than belief formation or inference, (3) ceiling effects in the relatively easy prediction task, or (4) individual differences in compensatory strategies. The mouse trajectory findings suggest psychometric differences may manifest more strongly in decision processes (deliberation, uncertainty) than in final accuracy.
+
+The egress angle findings highlight important methodological considerations regarding perceptual thresholds and error metrics. The elevated errors at $\pm$4.5\textdegree{} likely reflect floor effects when endpoint separations approach perceptual discrimination limits. Future studies should carefully calibrate manipulation magnitudes relative to individual perceptual thresholds.
+
+\subsection{Limitations and Future Directions}
+
+Several limitations warrant consideration. First, the relatively small sample size ($N$ = 29) limited power for detecting small effects, particularly higher-order interactions. Second, the online testing format precluded precise control over viewing conditions and display properties. Third, the task focused on a specific type of physics violation (collision outcomes); generalizability to other physical reasoning domains remains to be tested.
+
+Future research should: (1) test larger samples including clinical populations with diagnosed psychotic disorders, (2) employ individual calibration of manipulation magnitudes to perceptual thresholds, (3) incorporate computational modeling to formally characterize prior beliefs and likelihood weighting, and (4) examine neural correlates of physics prediction using neuroimaging methods.
+
+\subsection{Conclusions}
+
+This study provides a comprehensive characterization of individual differences in intuitive physics reasoning. While psychometric measures of psychotic-like experiences showed weak direct associations with prediction accuracy, they predicted distinct decision-making styles characterized by mouse trajectory patterns. These findings suggest that aberrant prediction processes in psychosis-spectrum conditions may manifest more strongly in uncertainty and deliberation processes than in final accuracy, with implications for understanding predictive coding theories of psychosis.
+
+\section{Data and Code Availability}
+
+All data, analysis code, and supplementary materials are available at \url{https://github.com/[repository]}. Specific file locations:
+
+\subsection{Primary Datasets}
+\begin{itemize}
+    \item Raw data: \texttt{data/human\_v5/human\_data\_raw.csv}
+    \item Cleaned data: \texttt{data/human\_v5/human\_data\_cleaned.csv}
+    \item Publication dataset: \texttt{data/human\_v5/publication\_data.csv}
+    \item Data dictionary: \texttt{data/human\_v5/publication\_data\_dictionary.csv}
+\end{itemize}
+
+\subsection{Psychometric Data}
+\begin{itemize}
+    \item PDI responses: \texttt{data/human\_v5/pdi\_scale.csv}
+    \item SPQ responses: \texttt{data/human\_v5/spq\_scale.csv}
+    \item CAPS responses: \texttt{data/human\_v5/caps\_scale.csv}
+    \item Subscale scores and clusters: \texttt{data/hallucinatory\_quotient\_scores.csv}
+\end{itemize}
+
+\subsection{Analysis Code}
+All analysis scripts are available in \texttt{scripts/} with documentation in \texttt{docs/V5\_ANALYSIS\_PIPELINE.md}. Key scripts:
+\begin{itemize}
+    \item Master pipeline: \texttt{scripts/data\_pipeline/00\_run\_full\_pipeline\_v5.py}
+    \item Clustering analysis: \texttt{scripts/analysis/04.5\_hallucinatory\_quotient\_pca\_clustering.py}
+    \item Mouse trajectories: \texttt{scripts/analysis/02.2\_extract\_mouse\_trajectories.py}
+    \item All visualizations: \texttt{scripts/analysis/05\_generate\_all\_plots\_v5.py}
+\end{itemize}
+
+\bibliographystyle{apa}
+\bibliography{references}
+
+\end{document}

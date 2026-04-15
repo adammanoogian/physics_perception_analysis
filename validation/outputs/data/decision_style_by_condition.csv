@@ -1,0 +1,17 @@
+condition_type,condition_value,n_trials,tracker_pct,waiter_pct
+block_type,michotte,425,97.1764705882353,2.823529411764706
+block_type,michotte_angle,6374,99.98431126451209,0.015688735487919672
+block_type,two_random,1527,100.0,0.0
+occlusion_type,pre-collision_occlusion,1027,98.73417721518987,1.2658227848101267
+occlusion_type,standard,7299,100.0,0.0
+subcondition,control_start,615,97.88617886178862,2.113821138211382
+subcondition,no_manipulation,826,100.0,0.0
+subcondition,mass+size,1055,100.0,0.0
+subcondition,egress,1672,100.0,0.0
+subcondition,overlap,830,100.0,0.0
+subcondition,temporal,1050,100.0,0.0
+subcondition,egress+overlap,627,100.0,0.0
+subcondition,egress+temporal,621,100.0,0.0
+subcondition,control_end,412,100.0,0.0
+subcondition,egress_slow,522,100.0,0.0
+subcondition,mass+size_slow,96,100.0,0.0

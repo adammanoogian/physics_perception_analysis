@@ -1,0 +1,240 @@
+\documentclass[man,12pt,natbib]{apa7}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{array}
+
+% For better figure placement
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+% ===========================================================================
+% TEMPLATE INSTRUCTIONS
+% ===========================================================================
+% This is a template for creating custom physics prediction reports.
+%
+% HOW TO USE:
+% 1. Copy this file to a new name (e.g., grant_report_2025.tex)
+% 2. Write your narrative and interpretation in the marked sections
+% 3. Leave placeholders %%STAT:...%% and %%FIG:...%% where you want stats/figures
+% 4. Run: python scripts/reporting/fill_template_report.py your_report.tex
+% 5. Compile the filled .tex file
+%
+% PLACEHOLDER SYNTAX:
+% - [STAT NOT FOUND: MacroName] - Insert a statistical value (e.g., 29)
+% - [FIGURE NOT FOUND: description] - Insert a figure path (e.g., [FIGURE NOT FOUND: hq_confidence_comparison])
+% - %%AUTO_SECTION:type%% - Auto-generate section (e.g., %%AUTO_SECTION:stats_table%%)
+% ===========================================================================
+
+\title{%%WRITE:Title%%}
+
+\shorttitle{%%WRITE:Short Title%%}
+
+\author{%%WRITE:Authors%%}
+\affiliation{%%WRITE:Institution%%}
+
+\abstract{%%WRITE:Abstract - Write 150-250 word abstract summarizing study purpose, methods, key findings, and implications%%}
+
+\keywords{%%WRITE:keywords, separated, by, commas%%}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+%%WRITE:Introduce the research question and motivation. What phenomenon are you investigating? Why is it important?%%
+
+%%WRITE:Briefly review relevant literature and theoretical background%%
+
+%%WRITE:State hypotheses or research questions%%
+
+\section{Method}
+
+\subsection{Participants}
+
+29 participants (after quality control) completed the physics prediction task, contributing 2335 trials total.
+
+%%WRITE:Add additional participant details: recruitment method, compensation, demographics, exclusion criteria%%
+
+\subsection{Materials}
+
+\subsubsection{Psychometric Assessments}
+
+Participants completed three validated psychometric scales:
+
+\begin{itemize}
+    \item \textbf{PDI} ($M$ = 3.68, $SD$ = 3.14)
+    \item \textbf{SPQ-BRU} ($M$ = 57.96, $SD$ = 22.70)
+    \item \textbf{CAPS} ($M$ = 3.96, $SD$ = 5.02)
+\end{itemize}
+
+%%WRITE:Add brief description of what each scale measures and how they're relevant to your research question%%
+
+\subsubsection{Physics Prediction Task}
+
+%%WRITE:Describe the task. On each trial, participants...%%
+
+%%WRITE:Describe the physics manipulations. We varied five properties: egress angle, overlap, temporal delay, mass ratio, size ratio%%
+
+\subsection{Dependent Variables}
+
+%%WRITE:Define your dependent variables. Which metrics are you focusing on for this report?%%
+
+\begin{itemize}
+    \item Directional error (mean: 0.218)
+    \item Confidence ratings (mean: 4.113)
+    \item %%WRITE:Other metrics relevant to your analysis%%
+\end{itemize}
+
+\subsection{Analysis Plan}
+
+%%WRITE:Describe your analytic approach. What statistical tests will you use? How will you handle multiple comparisons?%%
+
+\section{Results}
+
+\subsection{%%WRITE:First Analysis Section Title%%}
+
+%%WRITE:Introduce this analysis. What question does it address?%%
+
+\paragraph{%%WRITE:Specific Finding 1%%}
+
+%%WRITE:Describe the statistical test and result. For example:%%
+
+A one-way ANOVA revealed that egress angle significantly affected directional error, $F$(5, 448) = 8.56, $p$ < .001, $\eta^2$ = 0.087.
+
+%%WRITE:Interpret this finding. What does it mean conceptually?%%
+
+[FIGURE NOT FOUND: egress_directional_error_by_hq]
+
+\paragraph{%%WRITE:Specific Finding 2%%}
+
+%%WRITE:Present another result...%%
+
+%%WRITE:Continue as needed for this analysis section%%
+
+\subsection{%%WRITE:Second Analysis Section Title%%}
+
+%%WRITE:Introduce second major analysis%%
+
+\paragraph{Confidence Differences by HQ Group.}
+
+%%WRITE:Example with HQ group comparisons%%
+
+High HQ participants ($n$ = 303, $M$ = 4.586) reported significantly higher confidence than Low HQ participants ($n$ = 229, $M$ = 4.147), $t$ = 5.55, $p$ < .001, Cohen's $d$ = 0.486.
+
+%%WRITE:Interpret: Why might high psychometric individuals show higher confidence? What are the theoretical implications?%%
+
+\paragraph{Prediction Accuracy.}
+
+%%WRITE:Contrast confidence with accuracy...%%
+
+However, this elevated confidence was \textit{not} accompanied by improved accuracy. Directional error did not differ between groups ($t$ = 0.16, $p$ = 0.871, $d$ = 0.015), nor did absolute error ($t$ = 0.23, $p$ = 0.821, $d$ = 0.022).
+
+%%WRITE:Discuss the metacognitive dissociation: elevated confidence without improved performance%%
+
+\subsection{%%WRITE:Additional Analysis Sections as Needed%%}
+
+%%WRITE:Add more results sections for:
+- Mouse trajectory analysis
+- Correlations between error, RT, and confidence
+- Effects of other physics manipulations (overlap, temporal, mass, size)
+- Learning effects across blocks
+- etc.
+%%
+
+\section{Discussion}
+
+\subsection{Summary of Key Findings}
+
+%%WRITE:Summarize 3-5 main findings from your results%%
+
+\begin{enumerate}
+    \item %%WRITE:Finding 1 with key statistics%%
+    \item %%WRITE:Finding 2%%
+    \item %%WRITE:Finding 3%%
+\end{enumerate}
+
+\subsection{Theoretical Implications}
+
+%%WRITE:What do these findings tell us about:
+- Physics prediction processes
+- Individual differences in psychotic-like experiences
+- Metacognitive monitoring
+- Decision-making under uncertainty
+%%
+
+\subsection{Limitations and Future Directions}
+
+%%WRITE:Acknowledge limitations:
+- Sample size (N = 29)
+- Online data collection
+- Generalizability
+- etc.
+%%
+
+%%WRITE:Propose future research directions%%
+
+\subsection{Conclusions}
+
+%%WRITE:Concluding paragraph - big picture takeaway%%
+
+\section*{Acknowledgments}
+
+%%WRITE:Funding, contributions, etc.%%
+
+\bibliographystyle{apa}
+\bibliography{references}
+
+%% ===========================================================================
+%% APPENDIX: AVAILABLE STATISTICAL PLACEHOLDERS
+%% ===========================================================================
+%% Sample Characteristics:
+%%   Nparticipants, Ntrials
+%%
+%% Scale Descriptives:
+%%   PDImean, PDISD
+%%   SPQmean, SPQSD
+%%   CAPSmean, CAPSSD
+%%
+%% Performance Descriptives:
+%%   Meanabsoluteerror
+%%   Meanconfidence
+%%
+%% HQ Comparisons (for each condition: egress, overlap, temporal, baseline):
+%%   Format: HQ{condition}{metric}{stat}
+%%   Conditions: egress, overlap, temporal, baseline
+%%   Metrics: DirectionalError, AbsoluteError, Confidence, ReactionTime
+%%   Stats: HighMean, LowMean, HighN, LowN, T, P, D, Sig
+%%
+%%   Examples:
+%%     5.55
+%%     = 0.987
+%%     -0.360
+%%
+%% ANOVA Results (for egress manipulation):
+%%   Format: egress{metric}ANOVA{stat}
+%%   Metrics: DirectionalError, AbsoluteError, Confidence, ReactionTime
+%%   Stats: F, DFbetween, DFwithin, P, EtaSq, Sig
+%%
+%%   Examples:
+%%     8.56
+%%     = 0.942
+%%
+%% Metadata:
+%%   reportDate
+%%   reportVersion
+%% ===========================================================================
+
+\end{document}

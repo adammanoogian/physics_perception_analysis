@@ -1,0 +1,2 @@
+max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass,condition
+1.0051394790942598,True,1514.7720304317163,True,1732.6449887256924,True,8,False,overlap

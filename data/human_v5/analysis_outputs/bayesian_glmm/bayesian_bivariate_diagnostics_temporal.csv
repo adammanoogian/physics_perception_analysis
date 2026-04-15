@@ -1,0 +1,6 @@
+condition,level,level_label,max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass
+temporal,1,1 frame,1.685888042135349,False,6.586861446492567,False,20.63934752877097,False,0,True
+temporal,2,2 frames,1.3007179180115258,False,10.601644035120914,False,26.86070550888843,False,0,True
+temporal,3,3 frames,1.838115322923512,False,5.926242407584412,False,13.751849268910066,False,38,False
+temporal,4,4 frames,1.1022703043357582,False,30.355940025607858,False,95.15156962610222,False,0,True
+temporal,5,5 frames,1.0254598667488413,False,180.38976565196435,False,160.38296238068023,False,0,True

@@ -1,0 +1,5 @@
+max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass,all_pass
+1.0030643162330553,"<xarray.DataArray 'mu_global' ()> Size: 1B
+array(True)",1367.7082098594194,"<xarray.DataArray 'alpha' ()> Size: 1B
+array(True)",2711.3443173713076,"<xarray.DataArray 'mu_global' ()> Size: 1B
+array(True)",0,True,True

@@ -1,0 +1,11 @@
+# Minimal project entrypoint.
+# Most Quarto configuration is kept in `config/quarto_defaults.yml`.
+
+project:
+  type: default
+  output-dir: build/_output
+  pre-render: config/pre_render.cmd
+  post-render: config/post_render.cmd
+
+metadata-files:
+  - config/quarto_defaults.yml

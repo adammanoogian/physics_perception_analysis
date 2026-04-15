@@ -1,0 +1,2 @@
+condition,parameter,mean,std,ci_2.5,ci_97.5,prob_positive,prob_negative,interpretation,credible,max_rhat,min_ess_bulk,min_ess_tail,n_divergences,convergence_note
+overlap,beta_sigma_hq,-0.13444664439502219,0.026260222743326324,-0.1855889213746362,-0.08279356848036849,0.0,1.0,Higher HQ = LESS variable,True,1.0024831710300899,1968.3273891959057,3169.120338835173,0,

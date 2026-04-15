@@ -1,0 +1,262 @@
+participant,age,handedness,location,vision,gender,education
+55a2159bfdf99b3cec08f1a9,34.0,1.0,Italy,1.0,1.0,2.0
+55ac3198fdf99b6de3b68b23,61.0,1.0,United Kingdom,2.0,1.0,5.0
+58f669cefb4d7500014af69b,49.0,1.0,United Kingdom,1.0,1.0,6.0
+590a361371adfd000150e4c2,42.0,1.0,United Kingdom,2.0,2.0,3.0
+59400f1c6b84600001e76c13,37.0,1.0,United Kingdom,1.0,2.0,7.0
+5987030cfd8cca00015cbc26,61.0,2.0,United Kingdom,1.0,2.0,6.0
+5a47473899311d0001df550e,42.0,1.0,United Kingdom,1.0,2.0,3.0
+5bb58e338f3bd70001e5df57,48.0,1.0,United States,1.0,1.0,3.0
+5bb756696322c5000159756c,44.0,1.0,United Kingdom,1.0,1.0,7.0
+5bbb5e3f118c0600013c3202,39.0,1.0,United Kingdom,1.0,2.0,8.0
+5c0ed000fd0c0a0001f881ea,47.0,1.0,Israel,2.0,2.0,7.0
+5c11202b0c2bfd0001864f47,27.0,1.0,Poland,2.0,1.0,3.0
+5c5cad3e4ee81200018eafe2,75.0,1.0,United Kingdom,1.0,2.0,2.0
+5c81582c4c1a61000155584f,49.0,3.0,United Kingdom,2.0,1.0,3.0
+5cf9179b8c98dc0001d5a431,32.0,1.0,Greece,1.0,1.0,5.0
+5d1e4a3ed4b9d60001ec8f1c,49.0,1.0,Israel,1.0,1.0,5.0
+5d4434c68225f9001642fcd3,29.0,2.0,Italy,2.0,1.0,2.0
+5d5016c7dec7eb0019a032c6,32.0,1.0,France,1.0,2.0,6.0
+5d78d57c8f579d001518e74f,47.0,1.0,United Kingdom,1.0,1.0,5.0
+,31.0,1.0,Poland,2.0,1.0,3.0
+5d951ede9b6f880018f63b6e,36.0,1.0,United States,2.0,1.0,2.0
+5dafea4de40355001651fa2f,31.0,1.0,Poland,1.0,1.0,5.0
+5dc12924d362410a4ad6d8dd,37.0,1.0,Germany,1.0,1.0,2.0
+5dd25456cc192027096069bb,27.0,1.0,Poland,1.0,2.0,6.0
+5dd9a7ff98981d926df9ea18,26.0,1.0,United Kingdom,1.0,1.0,5.0
+5e38397719e44f0244389781,31.0,1.0,Canada,2.0,1.0,5.0
+5e7dd5b90923ad0009f80bbc,49.0,2.0,United Kingdom,1.0,2.0,7.0
+5ea824f580b9ef228f589930,67.0,1.0,United Kingdom,1.0,2.0,6.0
+5ece224a617a9b1b932bd89b,25.0,1.0,South Africa,2.0,1.0,3.0
+5ed02ffb8090240f93ab74ad,26.0,1.0,Spain,2.0,2.0,6.0
+5ed94af267e7bf10f180c5b0,33.0,1.0,Canada,1.0,2.0,6.0
+5ef2aa5c7700a611f5f47de8,41.0,1.0,Mexico,1.0,1.0,6.0
+5f003e622ec97b13f2764ec9,37.0,1.0,South Africa,1.0,1.0,2.0
+5f25419d6c25411a2b68ddd8,40.0,1.0,United Kingdom,2.0,1.0,2.0
+5f857edcc4d42502bec40821,55.0,1.0,Greece,1.0,2.0,5.0
+5f8739ae0483431242e11d41,28.0,1.0,Portugal,1.0,2.0,6.0
+5fe3792db939ed02b8c1d0f8,33.0,1.0,Italy,3.0,1.0,6.0
+603659d5c391045d1e4b332b,24.0,1.0,United Kingdom,2.0,2.0,6.0
+6047b38939f7610352261d47,36.0,1.0,Mexico,1.0,1.0,6.0
+6081728972120aa7f9685791,42.0,2.0,Poland,1.0,1.0,6.0
+60a0dfc6f9936b0d30dfea15,35.0,1.0,Greece,1.0,1.0,6.0
+60a40dff42b126e6862a6257,38.0,2.0,Mexico,1.0,2.0,5.0
+60b7afcc714c4aea063e8054,33.0,1.0,Mexico,2.0,1.0,5.0
+60bd0d7121702f9b9967b57b,50.0,1.0,United Kingdom,1.0,2.0,5.0
+60bf28df4926a8b6391df575,23.0,1.0,Poland,1.0,1.0,5.0
+60cb3a3e82065e2f9dcdd8e7,25.0,1.0,South Africa,1.0,1.0,3.0
+60f49d9ac07165744f5f3cf4,31.0,2.0,Sweden,2.0,1.0,6.0
+60f6acaed2336346c8997195,26.0,1.0,South Africa,1.0,1.0,5.0
+,29.0,1.0,Poland,1.0,1.0,3.0
+6101dfd623c9f6373a3aa21a,29.0,3.0,South Africa,1.0,2.0,5.0
+610f855e849f1143e741e354,36.0,1.0,South Africa,2.0,2.0,2.0
+,22.0,1.0,South Africa,1.0,2.0,2.0
+6118df266b78994443b54644,22.0,1.0,South Africa,1.0,2.0,2.0
+6129ed2fa30b593821361cb3,30.0,1.0,South Africa,3.0,1.0,3.0
+6130c7f7d0112fa23b17079c,26.0,1.0,United Kingdom,2.0,2.0,6.0
+613395d1aa0bf5464cc858ed,35.0,1.0,Hungary,2.0,1.0,3.0
+6152f41b531ca8bbd81a816e,30.0,2.0,South Africa,1.0,2.0,5.0
+615dd7a74b5d8dd6dc602ca3,1995.0,1.0,South Africa,1.0,1.0,2.0
+61602f3b058c7449d82ec2cf,41.0,1.0,South Africa,1.0,2.0,6.0
+616c98c5821cbeeffb348e40,33.0,1.0,United Kingdom,2.0,2.0,5.0
+,34.0,1.0,South Africa,1.0,2.0,5.0
+,54.0,1.0,United States,2.0,2.0,3.0
+63c53a92320672e86322e0b3,29.0,1.0,Netherlands,1.0,1.0,5.0
+63d79fcd741f9cfb2f87152f,50.0,1.0,United Kingdom,1.0,6.0,5.0
+645f2d6b7d2fa796bd75c72e,53.0,1.0,United Kingdom,2.0,2.0,6.0
+652ae54b698bbd5c18c0c90e,31.0,1.0,United Kingdom,2.0,2.0,5.0
+653129d7d3a79e19e465dfef,40.0,1.0,South Africa,1.0,1.0,4.0
+6544fd514964fea23051c3b7,39.0,1.0,Canada,1.0,1.0,5.0
+655e09fc282e4139c82f834a,40.0,1.0,United Kingdom,2.0,2.0,5.0
+65cf6d8a589a67afcab54e6f,35.0,1.0,Greece,1.0,1.0,5.0
+65e07541b43de4b52497d0b6,37.0,1.0,South Africa,1.0,2.0,5.0
+65f1a7b4440c208c88810126,34.0,1.0,Egypt,1.0,1.0,5.0
+65f1ee12589aa15061efa22a,23.0,1.0,Kenya,1.0,2.0,5.0
+65f335ba737e19c6aad352aa,26.0,1.0,India,2.0,1.0,6.0
+65fb13bebfa339f73b4cf76a,31.0,1.0,Kenya,1.0,2.0,5.0
+65fbb4220141f00a2ed68e4b,27.0,1.0,Kenya,1.0,1.0,5.0
+,23.0,1.0,Kenya,3.0,1.0,5.0
+66015f3971c6f69214564a4f,36.0,1.0,France,1.0,1.0,6.0
+66017d3b17550f6147c72bba,40.0,1.0,Finland,2.0,2.0,4.0
+66158689100c088c6ca9c9a0,21.0,1.0,Slovakia,1.0,1.0,2.0
+6631974094690f6997799b7c,37.0,1.0,United Kingdom,1.0,1.0,5.0
+663b638be7226d4e3fcc255f,27.0,1.0,United Kingdom,1.0,2.0,5.0
+664b8f1d80e55e186408564b,47.0,1.0,South Africa,1.0,2.0,5.0
+6658c56f3d9230d99c3e6752,36.0,1.0,United Kingdom,1.0,1.0,6.0
+666c42e199c0d178fcb13d7b,37.0,1.0,Poland,2.0,1.0,5.0
+6671e82cc1fa43aced1c799a,63.0,1.0,United Kingdom,2.0,2.0,5.0
+667488ee1b74223f7c42334d,26.0,1.0,Poland,1.0,1.0,1.0
+667839fcaf5fa16cae9ff657,27.0,1.0,Poland,1.0,1.0,2.0
+6682afdddc274c7cc3e4ea16,34.0,1.0,Poland,2.0,1.0,5.0
+66878d3d1b2de9ef629d872f,26.0,2.0,Greece,1.0,1.0,6.0
+,30.0,1.0,South Africa,1.0,2.0,6.0
+66958f166a7d8eefadb14a7f,27.0,1.0,South Africa,1.0,2.0,5.0
+6697c2177d987a6d52b2b964,35.0,1.0,South Africa,2.0,2.0,3.0
+66a502272f546f0bf6174944,25.0,1.0,South Africa,1.0,1.0,5.0
+66b27357b559a425399dc040,24.0,1.0,South Africa,1.0,1.0,5.0
+66b3899cb004145c4c0b2124,27.0,1.0,South Africa,1.0,2.0,5.0
+66b61da8697a1059a78e7008,29.0,1.0,South Africa,1.0,1.0,5.0
+66bd001bdff5991cf61b905e,26.0,1.0,South Africa,2.0,1.0,5.0
+,34.0,1.0,South Africa,1.0,2.0,5.0
+66bf7692afaf8a137dd8d1bd,26.0,2.0,South Africa,4.0,2.0,6.0
+66c0e527746d984d9bff5f3f,34.0,1.0,Canada,2.0,1.0,5.0
+66d749dad04d6166d7928a7f,23.0,1.0,Hungary,1.0,1.0,5.0
+66dcc3f16b5907268579a346,54.0,1.0,South Africa,1.0,2.0,5.0
+66f5a8a132ed783139dd5818,26.0,3.0,South Africa,1.0,2.0,6.0
+671f8232486a6fef2600e287,54.0,1.0,South Africa,2.0,2.0,5.0
+672e4bec60ab7fbffe5272d5,23.0,1.0,United Kingdom,1.0,1.0,5.0
+,33.0,1.0,South Africa,1.0,2.0,5.0
+673757f92aa69c13b7841d90,55.0,1.0,United Kingdom,1.0,2.0,8.0
+673b465c673dad1f5797d29e,"""$",1.0,Germany,2.0,1.0,4.0
+673fc88106d7779a0f39642e,46.0,1.0,Brazil,1.0,1.0,5.0
+,20 Years,2.0,United Kingdom,1.0,1.0,5.0
+6753cd3df8e33d9740f0ee8e,54.0,1.0,South Africa,2.0,2.0,3.0
+676054ef296caad582258e02,37.0,2.0,United Kingdom,1.0,2.0,5.0
+6773bcdecee988907232d78f,20.0,1.0,South Africa,1.0,2.0,5.0
+677c0682ec510c0693fc5790,49.0,1.0,United States,2.0,2.0,2.0
+6780a03e84f574b4185e3f97,29.0,1.0,South Africa,1.0,2.0,6.0
+6780db9dafd89add339abb6b,25.0,1.0,South Africa,1.0,1.0,5.0
+678667f6eec3e2534412482e,28.0,1.0,South Africa,1.0,2.0,5.0
+678faf5b31008609fd85b185,46.0,1.0,South Africa,1.0,2.0,5.0
+6791a911ea35c72cfc49a805,47.0,1.0,Finland,2.0,2.0,5.0
+6792058312062a2d09a3ca4c,22.0,1.0,South Africa,1.0,1.0,5.0
+67adcef788620db2ba190704,34.0,1.0,South Africa,2.0,2.0,5.0
+67ba079d0b40d4569474bca3,28.0,1.0,Canada,2.0,1.0,5.0
+67d014450488628259ce02f7,29 years,1.0,South Africa,1.0,1.0,5.0
+67d023bfc18aa3172bd5c162,20.0,2.0,South Africa,1.0,2.0,5.0
+67d146b94afb279ab2a9caea,62.0,3.0,France,2.0,2.0,6.0
+,29.0,1.0,South Africa,1.0,2.0,6.0
+67d979a89f0273f08be9e143,29.0,1.0,South Africa,1.0,1.0,6.0
+67dc19acaa83409c086aa8fa,26.0,1.0,South Africa,1.0,1.0,5.0
+,69.0,1.0,United States,1.0,1.0,7.0
+67eb715fe49a4db63628edd2,60.0,1.0,South Africa,2.0,2.0,7.0
+682ebaf70a245a1e275337a3,25.0,1.0,Kenya,1.0,2.0,5.0
+683e151e5afaf0c674fbc9c9,33.0,1.0,Egypt,1.0,1.0,5.0
+68c16c19f33ca1073d3fb4d2,54.0,1.0,India,2.0,1.0,7.0
+68cd6c321312edafdbf210b8,35.0,1.0,Egypt,1.0,1.0,5.0
+691de2848815af8ad6273379,35.0,1.0,France,1.0,1.0,6.0
+,35.0,1.0,France,1.0,1.0,6.0
+6924a0be6d1b3ce2f2bf7716,25.0,1.0,Poland,1.0,2.0,6.0
+69320014320ba5a0c3991dc9,24.0,1.0,Italy,1.0,2.0,5.0
+6932d33ac0c0fce5031c80bf,23.0,1.0,Chile,2.0,1.0,1.0
+693b766af5fb0268041d555e,32.0,2.0,Australia,1.0,1.0,5.0
+,49.0,1.0,Australia,2.0,2.0,5.0
+,49.0,1.0,Australia,2.0,2.0,5.0
+,41.0,1.0,Australia,2.0,2.0,5.0
+,38.0,1.0,Australia,2.0,2.0,5.0
+,44.0,1.0,Australia,2.0,1.0,6.0
+,48.0,2.0,Australia,2.0,2.0,6.0
+,31.0,1.0,Australia,1.0,2.0,5.0
+,46.0,1.0,Australia,2.0,1.0,5.0
+,25.0,1.0,Egypt,1.0,1.0,5.0
+,32.0,1.0,Poland,1.0,2.0,6.0
+,61.0,1.0,United Kingdom,1.0,2.0,3.0
+,54.0,1.0,United Kingdom,2.0,2.0,3.0
+,51.0,1.0,Italy,1.0,2.0,2.0
+,34.0,1.0,Greece,2.0,1.0,2.0
+,22.0,2.0,Mexico,1.0,1.0,2.0
+,51.0,1.0,United States,1.0,1.0,5.0
+,64.0,1.0,United States,1.0,1.0,6.0
+,42.0,2.0,Mexico,2.0,1.0,5.0
+,50.0,1.0,United States,2.0,2.0,5.0
+,28.0,3.0,Chile,2.0,1.0,5.0
+,37.0,1.0,Spain,2.0,1.0,2.0
+,60.0,2.0,United Kingdom,1.0,2.0,5.0
+,34.0,1.0,United Kingdom,3.0,6.0,1.0
+,46.0,1.0,United Kingdom,1.0,2.0,4.0
+,49.0,2.0,United Kingdom,2.0,2.0,3.0
+,42.0,1.0,United Kingdom,1.0,1.0,2.0
+,45.0,1.0,United Kingdom,1.0,1.0,3.0
+,30.0,1.0,Spain,2.0,1.0,4.0
+,57.0,1.0,Italy,2.0,1.0,5.0
+,40.0,1.0,Spain,1.0,2.0,6.0
+,32.0,1.0,Spain,2.0,1.0,5.0
+,23.0,1.0,South Africa,1.0,2.0,5.0
+,22.0,1.0,South Africa,1.0,2.0,5.0
+,28.0,1.0,South Africa,1.0,2.0,5.0
+,23.0,1.0,South Africa,1.0,2.0,5.0
+,28.0,1.0,South Africa,1.0,2.0,6.0
+,60.0,2.0,United Kingdom,1.0,2.0,5.0
+,46.0,1.0,Australia,2.0,1.0,5.0
+,36.0,1.0,United Kingdom,1.0,1.0,6.0
+,53.0,2.0,United Kingdom,1.0,2.0,2.0
+,44.0,1.0,United Kingdom,1.0,2.0,5.0
+,30.0,1.0,Portugal,1.0,1.0,5.0
+,25.0,1.0,Poland,1.0,2.0,6.0
+,26.0,1.0,South Africa,1.0,2.0,3.0
+,2004.0,1.0,South Africa,1.0,2.0,6.0
+,22.0,1.0,South Africa,1.0,1.0,5.0
+,27.0,1.0,South Africa,1.0,2.0,5.0
+,20.0,1.0,South Africa,1.0,2.0,2.0
+,32.0,1.0,South Africa,1.0,2.0,5.0
+,25.0,2.0,South Africa,1.0,2.0,5.0
+,37.0,1.0,South Africa,1.0,1.0,6.0
+,25.0,1.0,South Africa,1.0,1.0,8.0
+,32.0,1.0,South Africa,1.0,2.0,5.0
+,22.0,1.0,Italy,2.0,2.0,5.0
+,22.0,1.0,Italy,2.0,2.0,5.0
+,24.0,1.0,South Africa,1.0,1.0,5.0
+,35.0,1.0,Egypt,1.0,2.0,5.0
+,61.0,1.0,South Africa,1.0,2.0,6.0
+,37.0,1.0,United Kingdom,1.0,1.0,5.0
+,32.0,1.0,United States,1.0,2.0,8.0
+,33.0,1.0,Canada,2.0,2.0,6.0
+,36.0,1.0,United States,1.0,2.0,5.0
+,33.0,1.0,Canada,2.0,2.0,6.0
+,38.0,1.0,Portugal,2.0,2.0,5.0
+,32.0,1.0,Portugal,1.0,2.0,6.0
+,42.0,1.0,United Kingdom,2.0,1.0,2.0
+,52.0,1.0,United Kingdom,1.0,2.0,5.0
+,37.0,2.0,United Kingdom,1.0,2.0,5.0
+,55.0,1.0,United Kingdom,1.0,1.0,2.0
+,52.0,2.0,United Kingdom,2.0,1.0,5.0
+,24.0,1.0,Portugal,1.0,2.0,5.0
+,39.0,1.0,United Kingdom,1.0,1.0,6.0
+,47.0,1.0,United Kingdom,1.0,2.0,6.0
+,45.0,2.0,United States,2.0,2.0,5.0
+,34.0,1.0,Italy,1.0,1.0,2.0
+,32.0,1.0,Slovenia,1.0,1.0,3.0
+,23.0,1.0,Poland,1.0,1.0,2.0
+,25.0,2.0,Italy,1.0,2.0,2.0
+,37.0,1.0,Germany,1.0,1.0,5.0
+,22.0,1.0,Spain,2.0,1.0,5.0
+,25.0,1.0,Belgium,2.0,1.0,5.0
+,32.0,1.0,Poland,2.0,1.0,6.0
+,21.0,1.0,United Kingdom,1.0,1.0,5.0
+,43.0,1.0,Canada,2.0,1.0,4.0
+,34.0,1.0,United States,1.0,2.0,2.0
+,34.0,1.0,Hungary,1.0,1.0,5.0
+,43.0,1.0,South Africa,1.0,2.0,6.0
+,31.0,1.0,South Africa,1.0,2.0,5.0
+,26.0,1.0,South Africa,1.0,2.0,5.0
+,32.0,1.0,South Africa,1.0,2.0,7.0
+,32.0,1.0,South Africa,2.0,1.0,5.0
+,35.0,1.0,South Africa,1.0,2.0,3.0
+,29.0,1.0,South Africa,1.0,1.0,5.0
+,24.0,1.0,South Africa,1.0,2.0,6.0
+,25.0,1.0,South Africa,1.0,2.0,5.0
+,40.0,1.0,Malawi,1.0,2.0,5.0
+,23.0,1.0,South Africa,1.0,2.0,5.0
+,24.0,1.0,South Africa,1.0,1.0,5.0
+,28.0,1.0,South Africa,1.0,2.0,6.0
+,27.0,1.0,South Africa,1.0,2.0,5.0
+,23.0,1.0,South Africa,1.0,2.0,6.0
+,22.0,1.0,South Africa,1.0,1.0,5.0
+,22.0,2.0,Israel,1.0,2.0,3.0
+,45.0,1.0,Kenya,1.0,1.0,5.0
+,28.0,1.0,Kenya,2.0,1.0,5.0
+,40.0,1.0,South Africa,1.0,1.0,6.0
+,26.0,1.0,South Africa,1.0,2.0,6.0
+,27.0,1.0,Poland,1.0,6.0,6.0
+,49.0,1.0,India,1.0,1.0,6.0
+,36.0,1.0,United Kingdom,1.0,1.0,5.0
+,25.0,1.0,India,2.0,2.0,5.0
+,29.0,1.0,Poland,1.0,6.0,5.0
+,26.0,1.0,South Africa,1.0,2.0,5.0
+,44.0,1.0,South Africa,1.0,1.0,5.0
+,27 years,1.0,South Africa,1.0,1.0,3.0
+,27.0,1.0,South Africa,1.0,2.0,5.0
+,35.0,1.0,Poland,1.0,1.0,5.0
+,48.0,1.0,South Africa,1.0,2.0,5.0
+,34.0,1.0,South Africa,1.0,2.0,5.0
+,27 years,1.0,South Africa,1.0,1.0,3.0

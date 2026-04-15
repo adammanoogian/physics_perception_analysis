@@ -1,0 +1,2 @@
+max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass,condition
+1.0046355379981258,True,1097.6971267480835,True,1919.1395805595694,True,0,True,egress_magnitude

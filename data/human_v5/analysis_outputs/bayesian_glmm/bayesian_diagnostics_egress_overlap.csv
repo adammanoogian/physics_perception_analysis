@@ -1,0 +1,5 @@
+max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass,model_type,condition
+1.0170206062900378,"<xarray.DataArray 'tau' ()> Size: 1B
+array(False)",159.78773863593577,"<xarray.DataArray 'tau' ()> Size: 1B
+array(False)",127.35059847104166,"<xarray.DataArray 'tau' ()> Size: 1B
+array(False)",0,True,Normal,egress_overlap

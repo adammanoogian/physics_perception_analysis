@@ -1,0 +1,7 @@
+V4 DATA QUALITY ANALYSIS REPORT
+====================================================================================================
+
+Total trials: 376
+Participants: 5
+Valid error metrics: 286
+

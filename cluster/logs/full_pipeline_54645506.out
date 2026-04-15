@@ -1,0 +1,262 @@
+============================================================
+Physics Dev — Base Pipeline
+============================================================
+Job ID: 54645506
+Node: m3k027
+CPUs: 4
+Skip clean: 0
+Start: Wed Apr  8 11:40:05 PM AEST 2026
+============================================================
+
+Environment:
+  jax: 0.4.31
+  jaxlib: 0.4.31
+  numpyro: 0.19.0
+  pymc: 5.25.1
+  numpy: 2.2.6
+
+Running: python 00_run_pipeline.py --clean --bayesian
+Started: Wed Apr  8 11:41:02 PM AEST 2026
+
+2026-04-08 23:41:02,606 __main__ INFO TASK V5 ANALYSIS PIPELINE - MASTER RUNNER
+2026-04-08 23:41:02,606 __main__ INFO Start time: 2026-04-08 23:41:02
+2026-04-08 23:41:02,606 __main__ INFO Project root: /fs04/fc37/adam/projects/physics_dev
+2026-04-08 23:41:02,615 __main__ INFO Cleaning generated outputs...
+2026-04-08 23:41:03,300 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/figures/v5
+2026-04-08 23:41:04,099 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs
+2026-04-08 23:41:04,101 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/human_data_raw.csv
+2026-04-08 23:41:04,102 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/human_data_cleaned.csv
+2026-04-08 23:41:04,103 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/human_data_filtered.csv
+2026-04-08 23:41:04,104 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/quality_filter_log.csv
+2026-04-08 23:41:04,105 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/participant_summary.csv
+2026-04-08 23:41:04,106 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/human_v5/participant_slow_trial_effects.csv
+2026-04-08 23:41:04,107 __main__ INFO   Deleted: /fs04/fc37/adam/projects/physics_dev/data/hallucinatory_quotient_scores.csv
+2026-04-08 23:41:04,108 __main__ INFO Clean complete. All generated outputs removed.
+2026-04-08 23:41:04,108 __main__ INFO Mode: FULL+CLEAN+BAYESIAN
+2026-04-08 23:41:04,108 __main__ INFO Note: Bayesian analyses may take 5-7 hours (Stage S06)
+2026-04-08 23:41:04,108 __main__ INFO Starting pipeline execution...
+2026-04-08 23:41:04,108 __main__ INFO Note: This may take 5-7 hours (with Bayesian analyses) depending on data size
+2026-04-08 23:41:04,108 __main__ INFO STAGE 1: S00 - STIMULUS GENERATION
+2026-04-08 23:41:04,108 __main__ INFO [SKIP] Stimulus generation skipped (use --regenerate-stimuli flag to enable)
+2026-04-08 23:41:04,108 __main__ INFO STAGE 2: S01 - DATA EXTRACTION & CLEANING
+2026-04-08 23:41:04,109 __main__ INFO [2.1] Running: S01_01_extract_raw_data.py
+2026-04-08 23:41:04,109 __main__ INFO Extract raw behavioral data and scales -> human_data_raw.csv
+2026-04-08 23:41:04,109 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:05,006 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:05,006 __main__ INFO Error:     raise ValueError("No objects to concatenate")
+2026-04-08 23:41:05,007 __main__ INFO [2.2] Running: S01_02_prepare_cleaned_data.py
+2026-04-08 23:41:05,007 __main__ INFO Prepare cleaned data with physics alignment -> human_data_cleaned.csv
+2026-04-08 23:41:05,007 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:06,027 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:06,027 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:06,028 __main__ INFO [2.3] Running: S01_03_apply_quality_filters.py
+2026-04-08 23:41:06,029 __main__ INFO Apply quality filters (FrameRate, error SD, RT SD) -> quality_filter_log.csv
+2026-04-08 23:41:06,029 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:06,903 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:06,904 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:06,905 __main__ INFO [2.4] Running: S01_04_compute_trial_covariates.py
+2026-04-08 23:41:06,905 __main__ INFO Compute trial-level covariates (ball speed, trial order, lag)
+2026-04-08 23:41:06,905 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:07,746 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:07,747 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:07,747 __main__ INFO STAGE 3: S02 - QUALITY CONTROL & HQ SCORING
+2026-04-08 23:41:07,747 __main__ INFO [3.1] Running: S02_01_participant_timing_quality.py
+2026-04-08 23:41:07,747 __main__ INFO Check completion times and quality flags
+2026-04-08 23:41:07,748 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:08,570 __main__ INFO [SUCCESS] Completed in 0.8s
+2026-04-08 23:41:08,571 __main__ INFO [3.2] Running: S02_02_hq_pca_clustering.py
+2026-04-08 23:41:08,571 __main__ INFO Compute HQ composite scores and cluster labels -> hallucinatory_quotient_scores.csv
+2026-04-08 23:41:08,571 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:25,811 __main__ INFO [SUCCESS] Completed in 17.2s
+2026-04-08 23:41:25,813 __main__ INFO [3.3] Running: S02_03_plot_hq_visualizations.py
+2026-04-08 23:41:25,813 __main__ INFO Plot HQ score distributions and scale comparisons
+2026-04-08 23:41:25,813 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:28,021 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:28,021 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:28,021 __main__ INFO STAGE 4: S03 - MOUSE TRACKING & BEHAVIORAL METRICS
+2026-04-08 23:41:28,022 __main__ INFO [4.1] Running: S03_01_extract_mouse_trajectories.py
+2026-04-08 23:41:28,022 __main__ INFO Extract mouse position trajectories
+2026-04-08 23:41:28,022 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:28,851 __main__ INFO [SUCCESS] Completed in 0.8s
+2026-04-08 23:41:28,852 __main__ INFO [4.2] Running: S03_02_compute_mouse_metrics.py
+2026-04-08 23:41:28,852 __main__ INFO Compute behavioral metrics from trajectories
+2026-04-08 23:41:28,852 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:30,182 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:30,183 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:30,184 __main__ INFO [4.3] Running: S03_07_plot_mouse_metrics.py
+2026-04-08 23:41:30,184 __main__ INFO Visualize mouse metrics
+2026-04-08 23:41:30,184 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:34,842 __main__ INFO [SUCCESS] Completed in 4.7s
+2026-04-08 23:41:34,843 __main__ INFO [4.4] Running: S03_08_plot_directional_bias_by_egress.py
+2026-04-08 23:41:34,843 __main__ INFO Plot directional bias by egress level
+2026-04-08 23:41:34,843 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:37,698 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:37,698 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:37,699 __main__ INFO [4.5] Running: S03_09_plot_confidence_curves.py
+2026-04-08 23:41:37,699 __main__ INFO Plot confidence curves across subconditions with inflection points
+2026-04-08 23:41:37,700 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:39,017 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:39,017 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:39,017 __main__ INFO STAGE 5: S04 - TRIAL SELECTION & CONDITION ANALYSIS
+2026-04-08 23:41:39,018 __main__ INFO [5.1] Running: S04_01_select_representative_trials.py
+2026-04-08 23:41:39,018 __main__ INFO Select exemplar trials for visualization
+2026-04-08 23:41:39,018 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:39,466 __main__ INFO [SUCCESS] Completed in 0.4s
+2026-04-08 23:41:39,467 __main__ INFO [5.2] Running: S04_02_control_directional_error.py
+2026-04-08 23:41:39,467 __main__ INFO Control trial directional errors
+2026-04-08 23:41:39,467 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:41,025 __main__ INFO [SUCCESS] Completed in 1.6s
+2026-04-08 23:41:41,027 __main__ INFO [5.3] Running: S04_03_egress_trajectory_shift.py
+2026-04-08 23:41:41,027 __main__ INFO Egress x launch angle interaction
+2026-04-08 23:41:41,027 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:44,210 __main__ INFO [SUCCESS] Completed in 3.2s
+2026-04-08 23:41:44,212 __main__ INFO [5.4] Running: S04_05_confidence_threshold.py
+2026-04-08 23:41:44,212 __main__ INFO Confidence calibration by scales
+2026-04-08 23:41:44,212 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:45,908 __main__ INFO [SUCCESS] Completed in 1.7s
+2026-04-08 23:41:45,908 __main__ INFO STAGE 6: S06 - BAYESIAN GLMM ANALYSES
+2026-04-08 23:41:45,909 __main__ INFO [6.1] Running: S06_01_bayesian_glmm_hq_outcome.py
+2026-04-08 23:41:45,909 __main__ INFO Bayesian GLMM: HQ to Error/Confidence + cross-condition forest plot
+2026-04-08 23:41:45,909 __main__ INFO CLI args: --outcome both --hq-variance --all --regression-panels --forest-plot --covariates
+2026-04-08 23:41:45,909 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:49,502 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:49,503 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:49,504 __main__ INFO [6.2] Running: S06_02_bayesian_metacognition.py
+2026-04-08 23:41:49,504 __main__ INFO Bayesian metacognition: Error x HQ to Confidence (per-level + hierarchical)
+2026-04-08 23:41:49,504 __main__ INFO CLI args: --hierarchical --all --regression-panels
+2026-04-08 23:41:49,504 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:52,963 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:52,964 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:52,965 __main__ INFO [6.3] Running: S06_03_bayesian_bivariate.py
+2026-04-08 23:41:52,965 __main__ INFO Bayesian bivariate error-confidence model (all conditions)
+2026-04-08 23:41:52,965 __main__ INFO CLI args: --all
+2026-04-08 23:41:52,965 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:41:56,399 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:41:56,399 __main__ INFO Error:     handle = open(
+2026-04-08 23:41:56,400 __main__ INFO [6.4] Running: S06_04_bayesian_latent_class.py
+2026-04-08 23:41:56,400 __main__ INFO Bayesian latent class mixture (3 model types)
+2026-04-08 23:41:56,400 __main__ INFO CLI args: --model-type error-confidence --all
+2026-04-08 23:41:56,400 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:00,076 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:00,076 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:00,077 __main__ INFO [6.5] Running: S06_05_bayesian_combined_glmm.py
+2026-04-08 23:42:00,077 __main__ INFO Combined hierarchical GLMM across conditions (pooled HQ effect)
+2026-04-08 23:42:00,077 __main__ INFO CLI args: --outcome both --compare --covariates
+2026-04-08 23:42:00,077 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:03,583 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:03,583 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:03,583 __main__ INFO [6.6] Running: S06_06_bayesian_mediation_egress.py
+2026-04-08 23:42:03,584 __main__ INFO Bayesian mediation analysis (egress: HQ->Error->Confidence)
+2026-04-08 23:42:03,584 __main__ INFO CLI args: --samples 1000 --chains 4
+2026-04-08 23:42:03,584 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:07,191 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:07,191 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:07,192 __main__ INFO [6.7] Running: S06_07_bayesian_halfeye_plots.py
+2026-04-08 23:42:07,192 __main__ INFO Half-eye posterior distribution plots for all conditions
+2026-04-08 23:42:07,192 __main__ INFO CLI args: --combined --all --formula
+2026-04-08 23:42:07,192 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:09,217 __main__ INFO [SUCCESS] Completed in 2.0s
+2026-04-08 23:42:09,217 __main__ INFO STAGE 7: S07 - SUBCONDITION ANALYSIS
+2026-04-08 23:42:09,218 __main__ INFO [7.1] Running: S07_01_subcondition_boxplots.py
+2026-04-08 23:42:09,218 __main__ INFO HQ-grouped boxplots by subcondition
+2026-04-08 23:42:09,218 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:12,067 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:12,067 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:12,068 __main__ INFO [7.2] Running: S07_02_sublevel_regression_panels.py
+2026-04-08 23:42:12,068 __main__ INFO Standardized HQ sublevel regression panels
+2026-04-08 23:42:12,068 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:14,105 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:14,105 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:14,106 __main__ INFO [7.3] Running: S07_03_subcondition_statistics.py
+2026-04-08 23:42:14,106 __main__ INFO Statistical summaries by subcondition
+2026-04-08 23:42:14,106 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:16,966 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:16,966 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:16,967 __main__ INFO [7.4] Running: S07_04_speed_regression_plots.py
+2026-04-08 23:42:16,968 __main__ INFO HQ × Error/Confidence regression by animation speed level
+2026-04-08 23:42:16,968 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:19,039 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:19,039 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:19,039 __main__ INFO STAGE 8: S08 - SLOW TRIALS & MOUSE TRAJECTORIES
+2026-04-08 23:42:19,040 __main__ INFO [8.1] Running: S08_04_slow_trial_scale_correlations.py
+2026-04-08 23:42:19,040 __main__ INFO Scale correlations for slow trials
+2026-04-08 23:42:19,040 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:21,832 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:21,832 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:21,833 __main__ INFO [8.2] Running: S08_05_mouse_trajectory_pipeline.py
+2026-04-08 23:42:21,833 __main__ INFO Mouse trajectory visualization pipeline
+2026-04-08 23:42:21,834 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:23,095 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:23,096 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:23,096 __main__ INFO [8.3] Running: S08_06_mouse_trajectory_by_subcondition.py
+2026-04-08 23:42:23,097 __main__ INFO Mouse trajectories by subcondition
+2026-04-08 23:42:23,097 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:24,405 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:24,405 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:24,405 __main__ INFO STAGE 9: S09 - LEARNING CURVES & BASELINE
+2026-04-08 23:42:24,406 __main__ INFO [9.1] Running: S09_01_learning_curves.py
+2026-04-08 23:42:24,406 __main__ INFO Learning curves and trial progression analysis
+2026-04-08 23:42:24,406 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:26,437 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:26,438 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:26,438 __main__ INFO [9.2] Running: S09_02_baseline_pre_post.py
+2026-04-08 23:42:26,439 __main__ INFO Control condition pre vs post analysis
+2026-04-08 23:42:26,439 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:32,625 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:32,625 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:32,626 __main__ INFO STAGE 10: S10 - STATISTICS & REPORTING
+2026-04-08 23:42:32,626 __main__ INFO [10.1] Running: S10_01_collate_summary.py
+2026-04-08 23:42:32,627 __main__ INFO Collate all analysis results into summary
+2026-04-08 23:42:32,627 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:33,649 __main__ INFO [SUCCESS] Completed in 1.0s
+2026-04-08 23:42:33,650 __main__ INFO [10.2] Running: S10_03_export_statistics.py
+2026-04-08 23:42:33,650 __main__ INFO Export document-ready statistics
+2026-04-08 23:42:33,650 __main__ INFO ----------------------------------------------------------------------------
+2026-04-08 23:42:35,207 __main__ INFO [FAILED] Exit code 1
+2026-04-08 23:42:35,207 __main__ INFO Error:     handle = open(
+2026-04-08 23:42:35,208 __main__ INFO PIPELINE EXECUTION COMPLETE - FULL+CLEAN+BAYESIAN
+2026-04-08 23:42:35,208 __main__ INFO Total time: 1.5 minutes
+2026-04-08 23:42:35,208 __main__ INFO Results:
+2026-04-08 23:42:35,208 __main__ INFO Total scripts: 34
+2026-04-08 23:42:35,208 __main__ INFO Successful: 10 (29.4%)
+2026-04-08 23:42:35,208 __main__ INFO Failed:        24
+2026-04-08 23:42:35,208 __main__ INFO Skipped:       0
+2026-04-08 23:42:35,208 __main__ INFO Errors encountered:
+2026-04-08 23:42:35,208 __main__ INFO 1. S01_01_extract_raw_data.py: Traceback (most recent call last):
+  File "/fs04/fc37/adam/projects/physics_dev/scripts/pipeline/S01
+2026-04-08 23:42:35,208 __main__ INFO 2. S01_02_prepare_cleaned_data.py: Traceback (most recent call last):
+  File "/fs04/fc37/adam/projects/physics_dev/scripts/pipeline/S01
+2026-04-08 23:42:35,209 __main__ INFO 3. S01_03_apply_quality_filters.py: Traceback (most recent call last):
+  File "/fs04/fc37/adam/projects/physics_dev/scripts/pipeline/S01
+2026-04-08 23:42:35,209 __main__ INFO 4. S01_04_compute_trial_covariates.py: Traceback (most recent call last):
+  File "/fs04/fc37/adam/projects/physics_dev/scripts/pipeline/S01
+2026-04-08 23:42:35,209 __main__ INFO 5. S02_03_plot_hq_visualizations.py: Traceback (most recent call last):
+  File "/fs04/fc37/adam/projects/physics_dev/scripts/pipeline/S02
+2026-04-08 23:42:35,209 __main__ INFO ... and 19 more
+2026-04-08 23:42:35,209 __main__ INFO Output locations:
+2026-04-08 23:42:35,209 __main__ INFO - Filtered data: /fs04/fc37/adam/projects/physics_dev/data/human_v5/human_data_filtered.csv
+2026-04-08 23:42:35,209 __main__ INFO - Raw data: /fs04/fc37/adam/projects/physics_dev/data/human_v5/human_data_raw.csv
+2026-04-08 23:42:35,209 __main__ INFO - Quality log: /fs04/fc37/adam/projects/physics_dev/data/human_v5/quality_filter_log.csv
+2026-04-08 23:42:35,210 __main__ INFO - Figures: /fs04/fc37/adam/projects/physics_dev/figures/v5
+2026-04-08 23:42:35,210 __main__ INFO End time: 2026-04-08 23:42:35
+
+============================================================
+Base Pipeline Verification
+============================================================
+  MISSING: data/human_v5/human_data_filtered.csv
+  OK: data/hallucinatory_quotient_scores.csv
+  Default Bayesian CSVs: 0
+  Figures: 2 PNGs
+
+============================================================
+Start: Wed Apr  8 11:40:05 PM AEST 2026
+End: Wed Apr  8 11:42:35 PM AEST 2026
+Exit code: 0
+Missing: 1
+JobID           Elapsed     MaxRSS  AllocCPUS      State 
+------------ ---------- ---------- ---------- ---------- 
+54645506       00:02:31                     4    RUNNING 
+54645506.ba+   00:02:31                     4    RUNNING 
+54645506.ex+   00:02:31                     4    RUNNING 
+============================================================
+STATUS: BASE PIPELINE FAILED (exit=0, missing=1)

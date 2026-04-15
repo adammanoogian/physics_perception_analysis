@@ -1,0 +1,215 @@
+{
+  "experiment_name": "physics_task_v4_smaller_diameter",
+  "design_type": "full_factorial",
+  "n_trials": 74,
+
+  "block_types": [
+    "michotte",
+    "michotte_angle",
+    "two_random"
+  ],
+
+  "condition_groups": [
+    {
+      "name": "control_natural_physics_start",
+      "description": "Control trials with natural physics at START (no manipulations, not randomized)",
+      "block_types": ["michotte", "michotte_angle", "two_random"],
+      "trials_per_block": 2,
+      "no_randomize": true,
+      "occlusion_type": "pre-collision_occlusion",
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {"values": [60, 75]}
+      }
+    },
+    {
+      "name": "overlap_only",
+      "description": "Spatial contact: 5 overlap × 2 trials = 10 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [0.75, 0.9, 1.0, 1.1, 1.25]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "egress_only",
+      "description": "Angular deviation manipulation: 7 egress × 3 trials = 21 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [-15.0, -7.5, -4.5, 0.0, 4.5, 7.5, 15.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 3,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "temporal_only",
+      "description": "Asynchrony: 5 temporal × 2 trials = 10 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [1, 2, 3, 4, 5]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "overlap_x_egress",
+      "description": "Overlap × Egress interaction: 4 combinations × 2 trials = 8 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [0.75, 1.25]},
+        "egress": {"values": [-15.0, 15.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "temporal_x_egress",
+      "description": "Temporal × Egress interaction: 4 combinations × 2 trials = 8 trials (sampling from 5 angles without replacement, replenish when exhausted)",
+      "block_types": ["michotte_angle"],
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [-15.0, 15.0]},
+        "temporal": {"values": [2, 5]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {
+          "angle_vector_design": {
+            "angles": [90, 75, 60, -60, -75],
+            "repeats": 2,
+            "sample_mode": "sample_without_replacement"
+          }
+        }
+      }
+    },
+    {
+      "name": "size_x_mass",
+      "description": "Size × Mass interaction - EXPANDED with 2 reps (strongest effect from pilot data), size reduced from 1.4 to 1.3 to prevent wall bounces",
+      "block_types": ["two_random"],
+      "trials_per_combination": 2,
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [0.6, 1.0, 1.4]},
+        "size": {"values": [0.71, 1.0, 1.3]}
+      }
+    },
+    {
+      "name": "control_natural_physics_end",
+      "description": "Control trials with natural physics at END (no manipulations, not randomized)",
+      "block_types": ["michotte", "michotte_angle", "two_random"],
+      "trials_per_block": 2,
+      "no_randomize": true,
+      "occlusion_type": "pre-collision_occlusion",
+      "conditions": {
+        "overlap": {"values": [1.0]},
+        "egress": {"values": [0.0]},
+        "temporal": {"values": [0]},
+        "mass": {"values": [1.0]},
+        "size": {"values": [1.0]},
+        "michotte_angle": {"values": [60, 75]}
+      }
+    }
+  ],
+
+  "simulation": {
+    "frameN": 120,
+    "max_retries": 3,
+    "seed": 42,
+    "reject_wall_bounces": true,
+    "speed_factors": [1.25, 1.77, 2.25],
+    "speed_balance": "33/33/33"
+  },
+
+  "output": {
+    "directory": "data/task_v4",
+    "save_batch_data": true,
+    "save_reduced_paths": true,
+    "save_full_paths": true,
+    "save_design_excel": true,
+    "save_failed_trials_log": true
+  },
+
+  "notes": {
+    "version": "v4_smaller_diameter",
+    "date_created": "2025-11-04",
+    "purpose": "Test smaller base diameter (0.125 vs 0.2) while maintaining v3 condition structure",
+    "changes": [
+      "Changed base diameter from 0.2 to 0.125 in PhysicsEntity class",
+      "All size multipliers [0.71, 1.0, 1.3] remain the same (relative sizes)",
+      "Actual diameters now: 0.71×0.125=0.089, 1.0×0.125=0.125, 1.3×0.125=0.163",
+      "All other conditions identical to v3",
+      "Testing impact of smaller collision radii on success rates"
+    ],
+    "total_trials": 74,
+    "expected_duration_minutes": 18,
+    "trials_per_block": {
+      "michotte": "4",
+      "michotte_angle": "57",
+      "two_random": "13"
+    },
+    "breakdown": {
+      "control_natural_physics_start": "2 trials × 3 blocks = 6 trials [NO MANIPULATIONS, SHOWN FIRST]",
+      "overlap_only": "5 overlap × 2 trials = 10 trials [ANGLE SAMPLING: without replacement]",
+      "egress_only": "7 egress × 3 trials = 21 trials [ANGLE SAMPLING: without replacement]",
+      "temporal_only": "5 temporal × 2 trials = 10 trials [ANGLE SAMPLING: without replacement]",
+      "overlap_x_egress": "4 combinations × 2 trials = 8 trials [ANGLE SAMPLING: without replacement]",
+      "temporal_x_egress": "4 combinations × 2 trials = 8 trials [ANGLE SAMPLING: without replacement]",
+      "size_x_mass": "3×3 levels × 2 reps = 18 trials",
+      "control_natural_physics_end": "2 trials × 3 blocks = 6 trials [NO MANIPULATIONS, SHOWN LAST]"
+    },
+    "power_analysis": {
+      "target_sample_size": "N=100-150",
+      "expected_effect_size": "r=0.25-0.30 (individual differences)",
+      "per_condition_reliability": "8-35 trials per condition → α>0.75",
+      "estimated_power": "80% to detect r=0.25 at N=120"
+    },
+    "speed_implementation": {
+      "slow_speed": 0.01,
+      "fast_speed": 0.0177,
+      "slow_flight_time": 40,
+      "fast_flight_time": 23,
+      "rationale": "Based on v2 human data: both speeds produced excellent performance (error ≈ -0.03), no RT differences"
+    }
+  }
+}

@@ -1,0 +1,2314 @@
+ERROR (pytensor.graph.rewriting.basic): Rewrite failure due to: constant_folding
+ERROR (pytensor.graph.rewriting.basic): node: ExpandDims{axis=0}(0.3)
+ERROR (pytensor.graph.rewriting.basic): TRACEBACK:
+ERROR (pytensor.graph.rewriting.basic): Traceback (most recent call last):
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/graph/rewriting/basic.py", line 1922, in process_node
+    replacements = node_rewriter.transform(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/graph/rewriting/basic.py", line 1086, in transform
+    return self.fn(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/tensor/rewriting/basic.py", line 1160, in constant_folding
+    return unconditional_constant_folding.transform(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/graph/rewriting/basic.py", line 1086, in transform
+    return self.fn(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/tensor/rewriting/basic.py", line 1109, in unconditional_constant_folding
+    thunk = node.op.make_thunk(node, storage_map, compute_map, no_recycling=[])
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/op.py", line 125, in make_thunk
+    return self.make_c_thunk(node, storage_map, compute_map, no_recycling)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/op.py", line 84, in make_c_thunk
+    outputs = cl.make_thunk(
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/basic.py", line 1185, in make_thunk
+    cthunk, module, in_storage, out_storage, error_storage = self.__compile__(
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/basic.py", line 1102, in __compile__
+    thunk, module = self.cthunk_factory(
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/basic.py", line 1625, in cthunk_factory
+    cache = get_module_cache()
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/basic.py", line 55, in get_module_cache
+    return _get_module_cache(config.compiledir, init_args=init_args)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/cmodule.py", line 1656, in get_module_cache
+    _module_cache = ModuleCache(dirname, **init_args)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/cmodule.py", line 741, in __init__
+    self.refresh()
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/cmodule.py", line 824, in refresh
+    with lock_ctx():
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/compile/compilelock.py", line 78, in lock_ctx
+    fl.acquire(timeout=timeout)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/filelock/_api.py", line 498, in acquire
+    self._acquire()
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/filelock/_unix.py", line 76, in _acquire
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+OSError: [Errno 116] Stale file handle
+
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[A
+
+Running chain 2:   5%|▌         | 150/3000 [00:04<00:10, 262.61it/s][A[A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:04<00:12, 237.27it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:04<00:12, 225.16it/s]
+Running chain 1:   5%|▌         | 150/3000 [00:04<00:12, 223.81it/s][A
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:07, 344.54it/s][A[A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:07, 340.82it/s][A[A[ARunning chain 0:  10%|█         | 300/3000 [00:05<00:08, 316.60it/s]
+Running chain 1:  10%|█         | 300/3000 [00:05<00:08, 316.68it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:05<00:06, 412.77it/s][A[A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:05<00:06, 414.38it/s][A[A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:05<00:06, 394.03it/s][ARunning chain 0:  15%|█▌        | 450/3000 [00:05<00:06, 391.42it/s]
+
+Running chain 2:  20%|██        | 600/3000 [00:05<00:05, 461.60it/s][A[A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:05, 470.79it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:05<00:05, 442.72it/s]
+Running chain 1:  20%|██        | 600/3000 [00:05<00:05, 440.92it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:05<00:04, 492.26it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:05<00:04, 496.72it/s][A[A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:06<00:04, 484.78it/s][ARunning chain 0:  25%|██▌       | 750/3000 [00:06<00:04, 475.77it/s]
+
+Running chain 2:  30%|███       | 900/3000 [00:06<00:04, 521.97it/s][A[A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:06<00:04, 512.26it/s][A[A[A
+Running chain 1:  30%|███       | 900/3000 [00:06<00:04, 499.13it/s][ARunning chain 0:  30%|███       | 900/3000 [00:06<00:04, 497.74it/s]
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:06<00:03, 575.82it/s][A[A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:06<00:03, 542.83it/s][A[A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:06<00:03, 531.39it/s][ARunning chain 0:  35%|███▌      | 1050/3000 [00:06<00:03, 532.63it/s]
+
+Running chain 2:  40%|████      | 1200/3000 [00:06<00:02, 658.00it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:06<00:03, 563.06it/s][A[A[A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:06<00:02, 729.75it/s][A[ARunning chain 0:  40%|████      | 1200/3000 [00:06<00:03, 549.80it/s]
+Running chain 1:  40%|████      | 1200/3000 [00:06<00:03, 546.08it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:06<00:01, 804.62it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:06<00:02, 570.25it/s][A[A[A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:07<00:01, 849.24it/s][A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:07<00:02, 562.43it/s]
+Running chain 1:  45%|████▌     | 1350/3000 [00:07<00:02, 558.84it/s][A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:07<00:01, 884.53it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:07<00:02, 582.59it/s][A[A[ARunning chain 0:  50%|█████     | 1500/3000 [00:07<00:02, 585.76it/s]
+Running chain 1:  50%|█████     | 1500/3000 [00:07<00:02, 575.55it/s][A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:07<00:01, 912.30it/s][A[A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:07<00:00, 932.87it/s][A[A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:07<00:02, 579.18it/s][A[A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:07<00:02, 589.57it/s]
+Running chain 1:  55%|█████▌    | 1650/3000 [00:07<00:02, 591.97it/s][A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:07<00:00, 922.67it/s][A[A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:07<00:02, 570.08it/s][A[A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:07<00:01, 600.54it/s][ARunning chain 0:  60%|██████    | 1800/3000 [00:07<00:02, 597.31it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:07<00:00, 917.02it/s][A[A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:07<00:00, 919.44it/s][A[A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:08<00:01, 570.65it/s][A[A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:08<00:01, 602.81it/s]
+Running chain 1:  65%|██████▌   | 1950/3000 [00:08<00:01, 597.61it/s][A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:08<00:00, 934.60it/s][A[A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:08<00:01, 576.71it/s][A[A[A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:08<00:00, 938.51it/s][A[ARunning chain 0:  70%|███████   | 2100/3000 [00:08<00:01, 598.58it/s]
+Running chain 1:  70%|███████   | 2100/3000 [00:08<00:01, 600.87it/s][A
+
+Running chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 941.18it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 355.46it/s]
+
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:08<00:01, 586.95it/s][A[A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:08<00:01, 617.76it/s][ARunning chain 0:  75%|███████▌  | 2250/3000 [00:08<00:01, 608.45it/s]Running chain 0:  80%|████████  | 2400/3000 [00:08<00:00, 619.78it/s]
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:08<00:01, 584.97it/s][A[A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:08<00:00, 610.78it/s][ARunning chain 0:  85%|████████▌ | 2550/3000 [00:08<00:00, 627.16it/s]
+Running chain 1:  85%|████████▌ | 2550/3000 [00:09<00:00, 603.06it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:09<00:00, 579.35it/s][A[A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:09<00:00, 611.22it/s]
+Running chain 1:  90%|█████████ | 2700/3000 [00:09<00:00, 612.84it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:09<00:00, 573.42it/s][A[A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:09<00:00, 641.73it/s][ARunning chain 0:  95%|█████████▌| 2850/3000 [00:09<00:00, 615.25it/s]
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:09<00:00, 587.47it/s][A[A[ARunning chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 624.05it/s]Running chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 308.46it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 615.10it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 308.05it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 585.85it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 306.12it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[A
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+Running chain 1:   5%|▌         | 150/3000 [00:05<00:14, 196.86it/s][A
+
+Running chain 2:   5%|▌         | 150/3000 [00:05<00:15, 188.07it/s][A[ARunning chain 0:   5%|▌         | 150/3000 [00:05<00:16, 177.10it/s]
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:05<00:16, 169.73it/s][A[A[A
+Running chain 1:  10%|█         | 300/3000 [00:05<00:11, 240.43it/s][A
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:11, 236.51it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:05<00:11, 228.94it/s]
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:12, 216.87it/s][A[A[A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:06<00:09, 271.99it/s][A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:06<00:09, 265.21it/s][ARunning chain 0:  15%|█▌        | 450/3000 [00:06<00:09, 265.12it/s]
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:06<00:09, 257.35it/s][A[A[A
+Running chain 1:  20%|██        | 600/3000 [00:06<00:08, 299.15it/s][A
+
+Running chain 2:  20%|██        | 600/3000 [00:06<00:08, 288.73it/s][A[ARunning chain 0:  20%|██        | 600/3000 [00:06<00:08, 282.19it/s]
+
+
+Running chain 3:  20%|██        | 600/3000 [00:06<00:08, 285.50it/s][A[A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:07<00:07, 306.48it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:07<00:07, 306.98it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:07<00:07, 304.52it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:07<00:07, 294.56it/s]
+Running chain 1:  30%|███       | 900/3000 [00:07<00:06, 321.61it/s][A
+
+Running chain 2:  30%|███       | 900/3000 [00:07<00:06, 322.04it/s][A[A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:07<00:06, 319.75it/s][A[A[ARunning chain 0:  30%|███       | 900/3000 [00:07<00:06, 314.24it/s]
+Running chain 1:  35%|███▌      | 1050/3000 [00:07<00:05, 334.28it/s][A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:07<00:05, 335.41it/s][A[A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:07<00:05, 341.39it/s][A[A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:08<00:05, 329.61it/s]
+
+Running chain 2:  40%|████      | 1200/3000 [00:08<00:05, 357.18it/s][A[A
+Running chain 1:  40%|████      | 1200/3000 [00:08<00:05, 346.08it/s][A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:08<00:04, 372.92it/s][A[A[ARunning chain 0:  40%|████      | 1200/3000 [00:08<00:05, 336.89it/s]
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:08<00:04, 408.62it/s][A[A[A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:08<00:04, 373.79it/s][A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:08<00:04, 343.17it/s][A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:08<00:03, 427.88it/s][A[A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:08<00:05, 325.00it/s]
+
+Running chain 2:  50%|█████     | 1500/3000 [00:09<00:04, 360.97it/s][A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:09<00:04, 326.75it/s][A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:09<00:03, 411.09it/s][A[A[ARunning chain 0:  50%|█████     | 1500/3000 [00:09<00:04, 335.85it/s]
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:09<00:03, 367.18it/s][A[A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:09<00:02, 414.89it/s][A[A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:09<00:04, 322.61it/s][ARunning chain 0:  55%|█████▌    | 1650/3000 [00:09<00:04, 336.99it/s]
+
+Running chain 2:  60%|██████    | 1800/3000 [00:09<00:03, 377.03it/s][A[A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:10<00:02, 408.96it/s][A[A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:10<00:03, 326.97it/s][ARunning chain 0:  60%|██████    | 1800/3000 [00:10<00:03, 341.56it/s]
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:10<00:02, 387.28it/s][A[A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:10<00:02, 404.39it/s][A[A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:10<00:03, 331.07it/s][A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:10<00:02, 372.37it/s][A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:10<00:03, 333.51it/s]
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:10<00:01, 400.70it/s][A[A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:11<00:02, 333.27it/s][ARunning chain 0:  70%|███████   | 2100/3000 [00:11<00:02, 348.53it/s]
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:11<00:02, 362.08it/s][A[A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:11<00:01, 410.32it/s][A[A[A
+
+Running chain 2:  80%|████████  | 2400/3000 [00:11<00:01, 373.84it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:11<00:02, 343.58it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:11<00:01, 421.37it/s][A[A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:11<00:02, 351.24it/s]
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:11<00:00, 422.09it/s][A[A[A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:11<00:01, 375.32it/s][A[ARunning chain 0:  80%|████████  | 2400/3000 [00:11<00:01, 359.88it/s]
+Running chain 1:  80%|████████  | 2400/3000 [00:11<00:01, 340.98it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:12<00:00, 424.78it/s][A[A[A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:12<00:00, 367.94it/s][A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:12<00:01, 358.74it/s]
+Running chain 1:  85%|████████▌ | 2550/3000 [00:12<00:01, 329.24it/s][A
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:12<00:00, 433.16it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:12<00:00, 239.47it/s]
+
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:12<00:00, 376.38it/s][A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:12<00:00, 355.99it/s]
+Running chain 1:  90%|█████████ | 2700/3000 [00:12<00:00, 331.25it/s][A
+
+Running chain 2: 100%|██████████| 3000/3000 [00:13<00:00, 376.06it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:13<00:00, 229.32it/s]
+Running chain 0:  95%|█████████▌| 2850/3000 [00:13<00:00, 356.82it/s]
+Running chain 1:  95%|█████████▌| 2850/3000 [00:13<00:00, 338.69it/s][ARunning chain 0: 100%|██████████| 3000/3000 [00:13<00:00, 339.24it/s]Running chain 0: 100%|██████████| 3000/3000 [00:13<00:00, 219.54it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:13<00:00, 343.71it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:13<00:00, 218.78it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:05<00:10, 273.33it/s]
+
+Running chain 2:   5%|▌         | 150/3000 [00:05<00:10, 272.04it/s][A[A
+Running chain 1:   5%|▌         | 150/3000 [00:05<00:10, 262.57it/s][A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:05<00:11, 246.10it/s][A[A[ARunning chain 0:  10%|█         | 300/3000 [00:05<00:08, 334.06it/s]
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:08, 329.06it/s][A[A
+Running chain 1:  10%|█         | 300/3000 [00:05<00:08, 323.80it/s][A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:08, 327.34it/s][A[A[ARunning chain 0:  15%|█▌        | 450/3000 [00:06<00:06, 388.87it/s]
+
+Running chain 2:  15%|█▌        | 450/3000 [00:06<00:06, 387.11it/s][A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:06<00:06, 381.96it/s][A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:06<00:06, 384.78it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:06<00:05, 449.75it/s]
+
+Running chain 2:  20%|██        | 600/3000 [00:06<00:05, 448.93it/s][A[A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:06<00:05, 449.03it/s][A[A[A
+Running chain 1:  20%|██        | 600/3000 [00:06<00:05, 422.57it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:06<00:04, 506.51it/s][A[ARunning chain 0:  25%|██▌       | 750/3000 [00:06<00:04, 496.73it/s]
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:06<00:04, 494.37it/s][A[A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:06<00:04, 485.49it/s][A
+
+Running chain 2:  30%|███       | 900/3000 [00:06<00:03, 557.89it/s][A[ARunning chain 0:  30%|███       | 900/3000 [00:06<00:03, 527.36it/s]
+Running chain 1:  30%|███       | 900/3000 [00:06<00:04, 514.75it/s][A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:06<00:04, 513.17it/s][A[A[A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:07<00:03, 587.93it/s][A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:07<00:03, 561.70it/s]
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:07<00:03, 552.62it/s][A[A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:07<00:03, 552.70it/s][A
+
+Running chain 2:  40%|████      | 1200/3000 [00:07<00:02, 623.81it/s][A[ARunning chain 0:  40%|████      | 1200/3000 [00:07<00:02, 604.06it/s]
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:07<00:03, 597.46it/s][A[A[A
+Running chain 1:  40%|████      | 1200/3000 [00:07<00:03, 596.56it/s][A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:07<00:02, 650.38it/s][A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:07<00:02, 636.42it/s]
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:07<00:02, 631.70it/s][A[A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:07<00:02, 630.06it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:07<00:02, 670.02it/s][A[ARunning chain 0:  50%|█████     | 1500/3000 [00:07<00:02, 660.20it/s]
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:07<00:02, 657.70it/s][A[A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:07<00:02, 654.98it/s][A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:07<00:01, 683.94it/s][A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:07<00:01, 676.99it/s]
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:07<00:01, 676.03it/s][A[A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:07<00:02, 673.14it/s][A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:08<00:01, 693.91it/s][A[ARunning chain 0:  60%|██████    | 1800/3000 [00:08<00:01, 689.37it/s]
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:08<00:01, 689.66it/s][A[A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:08<00:01, 686.21it/s][A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:08<00:01, 701.32it/s][A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:08<00:01, 697.94it/s]
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:08<00:01, 699.78it/s][A[A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:08<00:01, 695.67it/s][A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:08<00:01, 706.33it/s][A[ARunning chain 0:  70%|███████   | 2100/3000 [00:08<00:01, 704.16it/s]
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:08<00:01, 706.19it/s][A[A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:08<00:01, 702.50it/s][A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:08<00:01, 709.75it/s][A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:08<00:01, 708.68it/s]
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:08<00:01, 710.89it/s][A[A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:08<00:01, 707.13it/s][A
+
+Running chain 2:  80%|████████  | 2400/3000 [00:08<00:00, 712.10it/s][A[ARunning chain 0:  80%|████████  | 2400/3000 [00:08<00:00, 711.24it/s]
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:09<00:00, 714.52it/s][A[A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:09<00:00, 710.21it/s][A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:09<00:00, 713.62it/s][A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:09<00:00, 714.25it/s]
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:09<00:00, 717.31it/s][A[A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:09<00:00, 712.60it/s][A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:09<00:00, 715.03it/s][A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:09<00:00, 715.74it/s]
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:09<00:00, 719.36it/s][A[A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:09<00:00, 714.18it/s][A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:09<00:00, 715.87it/s][A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:09<00:00, 716.99it/s]
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:09<00:00, 720.65it/s][A[A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:09<00:00, 715.23it/s][A
+
+Running chain 2: 100%|██████████| 3000/3000 [00:09<00:00, 716.55it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:09<00:00, 307.03it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 717.85it/s]Running chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 305.72it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 720.59it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 304.27it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 715.48it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 303.65it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:05<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:05<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:05<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:05<?, ?it/s][A[A[A
+
+Running chain 2:   5%|▌         | 150/3000 [00:06<00:17, 164.65it/s][A[A
+Running chain 1:   5%|▌         | 150/3000 [00:06<00:18, 155.90it/s][ARunning chain 0:   5%|▌         | 150/3000 [00:06<00:18, 150.37it/s]
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:06<00:18, 150.22it/s][A[A[A
+
+Running chain 2:  10%|█         | 300/3000 [00:07<00:13, 194.03it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:07<00:13, 195.42it/s]
+Running chain 1:  10%|█         | 300/3000 [00:07<00:14, 192.78it/s][A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:07<00:14, 188.85it/s][A[A[ARunning chain 0:  15%|█▌        | 450/3000 [00:07<00:11, 228.93it/s]
+Running chain 1:  15%|█▌        | 450/3000 [00:07<00:11, 227.95it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:07<00:11, 223.68it/s][A[A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:07<00:11, 215.25it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:08<00:09, 258.03it/s]
+
+Running chain 2:  20%|██        | 600/3000 [00:08<00:09, 252.53it/s][A[A
+Running chain 1:  20%|██        | 600/3000 [00:08<00:09, 251.25it/s][A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:08<00:09, 246.30it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:08<00:07, 284.79it/s]
+Running chain 1:  25%|██▌       | 750/3000 [00:08<00:07, 281.91it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:08<00:08, 275.44it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:08<00:08, 275.82it/s][A[A[ARunning chain 0:  30%|███       | 900/3000 [00:09<00:06, 312.94it/s]
+
+Running chain 2:  30%|███       | 900/3000 [00:09<00:06, 302.88it/s][A[A
+Running chain 1:  30%|███       | 900/3000 [00:09<00:07, 297.29it/s][A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:09<00:06, 300.67it/s][A[A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:09<00:05, 334.47it/s]
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:09<00:06, 315.94it/s][A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:09<00:06, 316.64it/s][A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:09<00:06, 315.17it/s][A[A[ARunning chain 0:  40%|████      | 1200/3000 [00:09<00:05, 355.32it/s]
+
+Running chain 2:  40%|████      | 1200/3000 [00:09<00:05, 333.31it/s][A[A
+Running chain 1:  40%|████      | 1200/3000 [00:09<00:05, 334.36it/s][A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:10<00:05, 338.30it/s][A[A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:10<00:04, 370.40it/s]
+Running chain 1:  45%|████▌     | 1350/3000 [00:10<00:04, 355.32it/s][A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:10<00:04, 346.07it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:10<00:04, 355.87it/s][A[A[ARunning chain 0:  50%|█████     | 1500/3000 [00:10<00:03, 381.20it/s]
+Running chain 1:  50%|█████     | 1500/3000 [00:10<00:04, 370.93it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:10<00:04, 361.15it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:10<00:04, 368.88it/s][A[A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:10<00:03, 389.29it/s]
+Running chain 1:  55%|█████▌    | 1650/3000 [00:11<00:03, 382.52it/s][A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:11<00:03, 366.07it/s][A[A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:11<00:03, 375.45it/s][A[A[ARunning chain 0:  60%|██████    | 1800/3000 [00:11<00:03, 395.11it/s]
+Running chain 1:  60%|██████    | 1800/3000 [00:11<00:03, 390.92it/s][A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:11<00:03, 373.71it/s][A[A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:11<00:03, 383.08it/s][A[A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:11<00:02, 390.47it/s]
+Running chain 1:  65%|██████▌   | 1950/3000 [00:11<00:02, 396.97it/s][A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:11<00:02, 388.84it/s][A[A[A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:11<00:02, 378.40it/s][A[ARunning chain 0:  70%|███████   | 2100/3000 [00:12<00:02, 395.84it/s]
+Running chain 1:  70%|███████   | 2100/3000 [00:12<00:02, 401.38it/s][A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:12<00:02, 392.74it/s][A[A[A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:12<00:02, 378.29it/s][A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:12<00:01, 399.60it/s]
+Running chain 1:  75%|███████▌  | 2250/3000 [00:12<00:01, 404.18it/s][A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:12<00:01, 395.64it/s][A[A[A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:12<00:01, 383.10it/s][A[ARunning chain 0:  80%|████████  | 2400/3000 [00:12<00:01, 402.43it/s]
+Running chain 1:  80%|████████  | 2400/3000 [00:12<00:01, 406.00it/s][A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:13<00:01, 396.47it/s][A[A[A
+
+Running chain 2:  80%|████████  | 2400/3000 [00:13<00:01, 383.72it/s][A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:13<00:01, 404.35it/s]
+Running chain 1:  85%|████████▌ | 2550/3000 [00:13<00:01, 407.94it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:13<00:01, 398.40it/s][A[A[A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:13<00:01, 382.06it/s][A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:13<00:00, 405.67it/s]
+Running chain 1:  90%|█████████ | 2700/3000 [00:13<00:00, 409.23it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:13<00:00, 399.52it/s][A[A[A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:13<00:00, 386.56it/s][A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:13<00:00, 406.63it/s]
+Running chain 1:  95%|█████████▌| 2850/3000 [00:13<00:00, 409.95it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:14<00:00, 400.53it/s][A[A[A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:14<00:00, 389.14it/s][A[ARunning chain 0: 100%|██████████| 3000/3000 [00:14<00:00, 407.15it/s]Running chain 0: 100%|██████████| 3000/3000 [00:14<00:00, 210.12it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:14<00:00, 410.49it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:14<00:00, 208.90it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:14<00:00, 399.76it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:14<00:00, 206.54it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:14<00:00, 385.99it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:14<00:00, 204.98it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:04<00:07, 366.40it/s]
+
+Running chain 2:   5%|▌         | 150/3000 [00:04<00:08, 355.69it/s][A[A
+Running chain 1:   5%|▌         | 150/3000 [00:04<00:08, 345.49it/s][A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:04<00:09, 302.86it/s][A[A[ARunning chain 0:  10%|█         | 300/3000 [00:04<00:06, 446.30it/s]
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:06, 435.73it/s][A[A
+Running chain 1:  10%|█         | 300/3000 [00:05<00:06, 436.29it/s][A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:06, 398.01it/s][A[A[ARunning chain 0:  15%|█▌        | 450/3000 [00:05<00:04, 516.53it/s]
+Running chain 1:  15%|█▌        | 450/3000 [00:05<00:04, 519.69it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:05<00:05, 505.21it/s][A[A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:05<00:05, 495.79it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:05<00:04, 583.61it/s]
+Running chain 1:  20%|██        | 600/3000 [00:05<00:04, 586.43it/s][A
+
+Running chain 2:  20%|██        | 600/3000 [00:05<00:04, 576.43it/s][A[A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:04, 582.62it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:05<00:03, 643.19it/s]
+
+Running chain 2:  25%|██▌       | 750/3000 [00:05<00:03, 654.77it/s][A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:05<00:03, 648.32it/s][A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:05<00:03, 654.89it/s][A[A[A
+
+Running chain 2:  30%|███       | 900/3000 [00:05<00:02, 725.74it/s][A[A
+Running chain 1:  30%|███       | 900/3000 [00:05<00:02, 716.76it/s][ARunning chain 0:  30%|███       | 900/3000 [00:05<00:03, 698.37it/s]
+
+
+Running chain 3:  30%|███       | 900/3000 [00:05<00:02, 721.82it/s][A[A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:05<00:02, 767.62it/s][ARunning chain 0:  35%|███▌      | 1050/3000 [00:05<00:02, 756.62it/s]
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:05<00:02, 762.70it/s][A[A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:06<00:02, 775.44it/s][A[A[A
+Running chain 1:  40%|████      | 1200/3000 [00:06<00:02, 811.73it/s][ARunning chain 0:  40%|████      | 1200/3000 [00:06<00:02, 804.70it/s]
+
+Running chain 2:  40%|████      | 1200/3000 [00:06<00:02, 809.41it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:06<00:02, 819.32it/s][A[A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:06<00:01, 844.41it/s][ARunning chain 0:  45%|████▌     | 1350/3000 [00:06<00:01, 841.15it/s]
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:06<00:01, 844.26it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:06<00:01, 851.30it/s][A[A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:06<00:01, 868.25it/s][ARunning chain 0:  50%|█████     | 1500/3000 [00:06<00:01, 867.72it/s]
+
+Running chain 2:  50%|█████     | 1500/3000 [00:06<00:01, 869.94it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:06<00:01, 874.46it/s][A[A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:06<00:01, 885.13it/s][ARunning chain 0:  55%|█████▌    | 1650/3000 [00:06<00:01, 886.23it/s]
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:06<00:01, 888.36it/s][A[A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:06<00:01, 891.11it/s][A[A[ARunning chain 0:  60%|██████    | 1800/3000 [00:06<00:01, 899.05it/s]
+
+Running chain 2:  60%|██████    | 1800/3000 [00:06<00:01, 900.53it/s][A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:06<00:01, 896.30it/s][A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:06<00:01, 902.77it/s][A[A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:06<00:01, 909.11it/s]
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:06<00:01, 909.46it/s][A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:06<00:01, 905.14it/s][A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:06<00:01, 911.34it/s][A[A[ARunning chain 0:  70%|███████   | 2100/3000 [00:07<00:00, 916.43it/s]
+
+Running chain 2:  70%|███████   | 2100/3000 [00:07<00:00, 916.51it/s][A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:07<00:00, 911.64it/s][A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:07<00:00, 917.20it/s][A[A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:07<00:00, 921.45it/s]
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:07<00:00, 921.45it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:07<00:00, 915.92it/s][A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:07<00:00, 921.11it/s][A[A[ARunning chain 0:  80%|████████  | 2400/3000 [00:07<00:00, 924.76it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:07<00:00, 924.77it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:07<00:00, 919.04it/s][A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:07<00:00, 924.09it/s][A[A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:07<00:00, 927.14it/s]
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:07<00:00, 926.92it/s][A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:07<00:00, 920.96it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:07<00:00, 925.92it/s][A[A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:07<00:00, 929.15it/s]
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:07<00:00, 929.07it/s][A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:07<00:00, 922.46it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:07<00:00, 927.28it/s][A[A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:07<00:00, 930.52it/s]
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:07<00:00, 930.42it/s][A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:07<00:00, 923.79it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:07<00:00, 928.21it/s][A[A[ARunning chain 0: 100%|██████████| 3000/3000 [00:08<00:00, 931.48it/s]Running chain 0: 100%|██████████| 3000/3000 [00:08<00:00, 372.03it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 931.38it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 372.01it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:08<00:00, 924.53it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:08<00:00, 371.55it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:08<00:00, 928.92it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:08<00:00, 370.38it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:05<00:12, 225.85it/s]
+
+Running chain 2:   5%|▌         | 150/3000 [00:05<00:13, 214.09it/s][A[A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:05<00:13, 211.14it/s][A[A[A
+Running chain 1:   5%|▌         | 150/3000 [00:05<00:14, 197.68it/s][ARunning chain 0:  10%|█         | 300/3000 [00:05<00:09, 277.20it/s]
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:09, 271.88it/s][A[A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:10, 264.35it/s][A[A[A
+Running chain 1:  10%|█         | 300/3000 [00:05<00:10, 253.26it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:06<00:08, 317.18it/s][A[ARunning chain 0:  15%|█▌        | 450/3000 [00:06<00:08, 310.56it/s]
+Running chain 1:  15%|█▌        | 450/3000 [00:06<00:08, 312.56it/s][A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:06<00:08, 298.43it/s][A[A[A
+
+Running chain 2:  20%|██        | 600/3000 [00:06<00:06, 360.00it/s][A[ARunning chain 0:  20%|██        | 600/3000 [00:06<00:06, 349.65it/s]
+Running chain 1:  20%|██        | 600/3000 [00:06<00:06, 359.76it/s][A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:06<00:06, 349.26it/s][A[A[A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:06<00:05, 404.66it/s][A[ARunning chain 0:  25%|██▌       | 750/3000 [00:06<00:05, 400.22it/s]
+Running chain 1:  25%|██▌       | 750/3000 [00:06<00:05, 407.68it/s][A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:06<00:05, 397.43it/s][A[A[A
+
+Running chain 2:  30%|███       | 900/3000 [00:07<00:04, 437.41it/s][A[ARunning chain 0:  30%|███       | 900/3000 [00:07<00:04, 423.08it/s]
+Running chain 1:  30%|███       | 900/3000 [00:07<00:04, 437.04it/s][A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:07<00:05, 403.44it/s][A[A[A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:07<00:04, 463.81it/s][A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:07<00:04, 461.88it/s][ARunning chain 0:  35%|███▌      | 1050/3000 [00:07<00:04, 446.68it/s]
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:07<00:04, 437.76it/s][A[A[A
+
+Running chain 2:  40%|████      | 1200/3000 [00:07<00:03, 491.64it/s][A[A
+Running chain 1:  40%|████      | 1200/3000 [00:07<00:03, 489.70it/s][ARunning chain 0:  40%|████      | 1200/3000 [00:07<00:03, 476.56it/s]
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:07<00:03, 470.94it/s][A[A[A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:07<00:03, 512.19it/s][A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:07<00:03, 510.23it/s][ARunning chain 0:  45%|████▌     | 1350/3000 [00:08<00:03, 498.36it/s]
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:08<00:03, 496.13it/s][A[A[A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:08<00:02, 527.16it/s][A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:08<00:02, 525.38it/s][ARunning chain 0:  50%|█████     | 1500/3000 [00:08<00:02, 515.06it/s]
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:08<00:02, 514.84it/s][A[A[A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:08<00:02, 537.89it/s][A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:08<00:02, 535.98it/s][ARunning chain 0:  55%|█████▌    | 1650/3000 [00:08<00:02, 526.72it/s]
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:08<00:02, 528.24it/s][A[A[A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:08<00:02, 545.34it/s][A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:08<00:02, 543.51it/s][ARunning chain 0:  60%|██████    | 1800/3000 [00:08<00:02, 526.24it/s]
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:08<00:02, 537.77it/s][A[A[A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:09<00:01, 550.74it/s][A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:09<00:01, 549.11it/s][ARunning chain 0:  65%|██████▌   | 1950/3000 [00:09<00:02, 524.16it/s]
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:09<00:01, 544.93it/s][A[A[A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:09<00:01, 554.62it/s][A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:09<00:01, 553.35it/s][ARunning chain 0:  70%|███████   | 2100/3000 [00:09<00:01, 523.87it/s]
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:09<00:01, 549.90it/s][A[A[A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:09<00:01, 557.33it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:09<00:01, 556.26it/s][A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:09<00:01, 553.48it/s][A[A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:09<00:01, 523.89it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:09<00:01, 558.43it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:09<00:01, 558.12it/s][A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:09<00:01, 556.03it/s][A[A[ARunning chain 0:  80%|████████  | 2400/3000 [00:09<00:01, 521.54it/s]
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:10<00:00, 560.41it/s][A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:10<00:00, 559.30it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:10<00:00, 557.30it/s][A[A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:10<00:00, 521.10it/s]
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:10<00:00, 561.62it/s][A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:10<00:00, 560.02it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:10<00:00, 558.49it/s][A[A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:10<00:00, 520.44it/s]
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:10<00:00, 562.28it/s][A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:10<00:00, 560.57it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:10<00:00, 559.53it/s][A[A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:10<00:00, 518.32it/s]
+
+Running chain 2: 100%|██████████| 3000/3000 [00:10<00:00, 562.50it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:10<00:00, 276.00it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:10<00:00, 560.77it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:10<00:00, 274.63it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:11<00:00, 558.51it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:11<00:00, 272.16it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:11<00:00, 518.17it/s]Running chain 0: 100%|██████████| 3000/3000 [00:11<00:00, 269.34it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:03<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:03<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:03<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:03<?, ?it/s][A[A[A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:04<00:08, 347.18it/s][A[A[A
+Running chain 1:   5%|▌         | 150/3000 [00:04<00:08, 330.18it/s][ARunning chain 0:   5%|▌         | 150/3000 [00:04<00:08, 323.62it/s]
+
+Running chain 2:   5%|▌         | 150/3000 [00:04<00:09, 293.23it/s][A[A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:04<00:05, 471.44it/s][A[A[A
+Running chain 1:  10%|█         | 300/3000 [00:04<00:06, 442.80it/s][ARunning chain 0:  10%|█         | 300/3000 [00:04<00:06, 441.81it/s]
+
+Running chain 2:  10%|█         | 300/3000 [00:04<00:06, 418.62it/s][A[A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:04<00:04, 573.74it/s][A[A[ARunning chain 0:  15%|█▌        | 450/3000 [00:04<00:04, 545.25it/s]
+Running chain 1:  15%|█▌        | 450/3000 [00:04<00:04, 537.47it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:04<00:04, 515.49it/s][A[A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:03, 623.17it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:05<00:03, 621.91it/s]
+Running chain 1:  20%|██        | 600/3000 [00:05<00:03, 609.74it/s][A
+
+Running chain 2:  20%|██        | 600/3000 [00:05<00:04, 576.47it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:05<00:03, 668.20it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:05<00:03, 664.21it/s]
+Running chain 1:  25%|██▌       | 750/3000 [00:05<00:03, 653.11it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:05<00:03, 619.44it/s][A[A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:05<00:03, 697.79it/s][A[A[ARunning chain 0:  30%|███       | 900/3000 [00:05<00:03, 689.91it/s]
+Running chain 1:  30%|███       | 900/3000 [00:05<00:03, 680.24it/s][A
+
+Running chain 2:  30%|███       | 900/3000 [00:05<00:03, 649.37it/s][A[A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:05<00:02, 714.17it/s][A[A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:05<00:02, 714.37it/s]
+Running chain 1:  35%|███▌      | 1050/3000 [00:05<00:02, 698.14it/s][A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:05<00:02, 665.73it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:05<00:02, 727.85it/s][A[A[ARunning chain 0:  40%|████      | 1200/3000 [00:05<00:02, 727.22it/s]
+Running chain 1:  40%|████      | 1200/3000 [00:05<00:02, 710.67it/s][A
+
+Running chain 2:  40%|████      | 1200/3000 [00:05<00:02, 681.21it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:06<00:02, 737.38it/s][A[A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:06<00:02, 736.03it/s]
+Running chain 1:  45%|████▌     | 1350/3000 [00:06<00:02, 719.85it/s][A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:06<00:02, 692.04it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:06<00:02, 744.07it/s][A[A[ARunning chain 0:  50%|█████     | 1500/3000 [00:06<00:02, 742.27it/s]
+Running chain 1:  50%|█████     | 1500/3000 [00:06<00:02, 726.20it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:06<00:02, 699.65it/s][A[A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:06<00:01, 748.81it/s][A[A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:06<00:01, 746.63it/s]
+Running chain 1:  55%|█████▌    | 1650/3000 [00:06<00:01, 730.07it/s][A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:06<00:01, 752.07it/s][A[A[A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:06<00:01, 705.20it/s][A[ARunning chain 0:  60%|██████    | 1800/3000 [00:06<00:01, 750.06it/s]
+Running chain 1:  60%|██████    | 1800/3000 [00:06<00:01, 734.16it/s][A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:06<00:01, 754.31it/s][A[A[A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:06<00:01, 708.81it/s][A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:06<00:01, 751.89it/s]
+Running chain 1:  65%|██████▌   | 1950/3000 [00:06<00:01, 735.24it/s][A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:07<00:01, 755.88it/s][A[A[A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:07<00:01, 711.37it/s][A[ARunning chain 0:  70%|███████   | 2100/3000 [00:07<00:01, 753.32it/s]
+Running chain 1:  70%|███████   | 2100/3000 [00:07<00:01, 736.62it/s][A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:07<00:00, 756.82it/s][A[A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:07<00:00, 754.06it/s]
+
+Running chain 2:  70%|███████   | 2100/3000 [00:07<00:01, 712.62it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:07<00:01, 737.05it/s][A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:07<00:00, 757.65it/s][A[A[ARunning chain 0:  80%|████████  | 2400/3000 [00:07<00:00, 754.84it/s]
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:07<00:01, 714.08it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:07<00:00, 737.86it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:07<00:00, 758.14it/s][A[A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:07<00:00, 755.47it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:07<00:00, 714.76it/s][A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:07<00:00, 738.62it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:07<00:00, 758.66it/s][A[A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:07<00:00, 755.89it/s]
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:07<00:00, 715.36it/s][A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:07<00:00, 739.24it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:08<00:00, 758.81it/s][A[A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:08<00:00, 756.22it/s]
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:08<00:00, 715.94it/s][A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:08<00:00, 739.72it/s][A
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:08<00:00, 758.75it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:08<00:00, 365.69it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:08<00:00, 756.28it/s]Running chain 0: 100%|██████████| 3000/3000 [00:08<00:00, 363.87it/s]
+
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:08<00:00, 715.60it/s][A[A
+Running chain 1: 100%|██████████| 3000/3000 [00:08<00:00, 739.42it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:08<00:00, 360.27it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 716.85it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 352.59it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:04<00:11, 256.52it/s]
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:04<00:12, 235.49it/s][A[A[A
+Running chain 1:   5%|▌         | 150/3000 [00:04<00:13, 214.35it/s][A
+
+Running chain 2:   5%|▌         | 150/3000 [00:04<00:14, 192.33it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:05<00:08, 313.39it/s]
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:08, 302.92it/s][A[A[A
+Running chain 1:  10%|█         | 300/3000 [00:05<00:09, 284.87it/s][A
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:09, 274.05it/s][A[A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:05<00:07, 363.36it/s][A[A[ARunning chain 0:  15%|█▌        | 450/3000 [00:05<00:07, 341.42it/s]
+Running chain 1:  15%|█▌        | 450/3000 [00:05<00:07, 340.97it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:05<00:07, 330.94it/s][A[A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:05, 405.95it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:05<00:06, 376.89it/s]
+Running chain 1:  20%|██        | 600/3000 [00:05<00:06, 374.12it/s][A
+
+Running chain 2:  20%|██        | 600/3000 [00:05<00:06, 367.42it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:06<00:05, 428.98it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:06<00:05, 399.79it/s]
+Running chain 1:  25%|██▌       | 750/3000 [00:06<00:05, 387.25it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:06<00:05, 398.28it/s][A[A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:06<00:04, 442.55it/s][A[A[ARunning chain 0:  30%|███       | 900/3000 [00:06<00:05, 418.02it/s]
+Running chain 1:  30%|███       | 900/3000 [00:06<00:05, 409.79it/s][A
+
+Running chain 2:  30%|███       | 900/3000 [00:06<00:05, 403.04it/s][A[A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:06<00:04, 451.63it/s][A[A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:06<00:04, 430.55it/s]
+Running chain 1:  35%|███▌      | 1050/3000 [00:06<00:04, 421.55it/s][A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:06<00:04, 426.49it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:07<00:03, 457.92it/s][A[A[ARunning chain 0:  40%|████      | 1200/3000 [00:07<00:04, 440.13it/s]
+Running chain 1:  40%|████      | 1200/3000 [00:07<00:04, 434.57it/s][A
+
+Running chain 2:  40%|████      | 1200/3000 [00:07<00:04, 439.92it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:07<00:03, 462.23it/s][A[A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:07<00:03, 446.78it/s]
+Running chain 1:  45%|████▌     | 1350/3000 [00:07<00:03, 443.64it/s][A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:07<00:03, 448.87it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:07<00:03, 465.14it/s][A[A[ARunning chain 0:  50%|█████     | 1500/3000 [00:07<00:03, 451.41it/s]
+
+Running chain 2:  50%|█████     | 1500/3000 [00:07<00:03, 455.50it/s][A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:07<00:03, 436.03it/s][A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:08<00:02, 466.55it/s][A[A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:08<00:02, 454.54it/s]
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:08<00:02, 460.19it/s][A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:08<00:03, 444.04it/s][A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:08<00:02, 468.01it/s][A[A[ARunning chain 0:  60%|██████    | 1800/3000 [00:08<00:02, 456.85it/s]
+
+Running chain 2:  60%|██████    | 1800/3000 [00:08<00:02, 462.05it/s][A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:08<00:02, 440.91it/s][A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:08<00:02, 468.93it/s][A[A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:08<00:02, 458.36it/s]
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:08<00:02, 464.31it/s][A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:08<00:02, 437.46it/s][A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:08<00:01, 469.54it/s][A[A[ARunning chain 0:  70%|███████   | 2100/3000 [00:09<00:01, 456.22it/s]
+
+Running chain 2:  70%|███████   | 2100/3000 [00:09<00:01, 466.32it/s][A[A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:09<00:01, 469.96it/s][A[A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:09<00:02, 445.41it/s][ARunning chain 0:  75%|███████▌  | 2250/3000 [00:09<00:01, 457.92it/s]
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:09<00:01, 467.03it/s][A[A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:09<00:01, 470.30it/s][A[A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:09<00:01, 450.78it/s][ARunning chain 0:  80%|████████  | 2400/3000 [00:09<00:01, 459.16it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:09<00:01, 467.73it/s][A[A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:09<00:00, 470.73it/s][A[A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:09<00:01, 455.52it/s][ARunning chain 0:  85%|████████▌ | 2550/3000 [00:10<00:00, 460.02it/s]
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:10<00:00, 468.34it/s][A[A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:10<00:00, 470.96it/s][A[A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:10<00:00, 458.39it/s][ARunning chain 0:  90%|█████████ | 2700/3000 [00:10<00:00, 460.62it/s]
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:10<00:00, 468.82it/s][A[A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:10<00:00, 471.09it/s][A[A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:10<00:00, 459.90it/s][ARunning chain 0:  95%|█████████▌| 2850/3000 [00:10<00:00, 461.00it/s]
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:10<00:00, 469.20it/s][A[A
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:10<00:00, 471.20it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:10<00:00, 276.06it/s]
+
+Running chain 1:  95%|█████████▌| 2850/3000 [00:10<00:00, 461.05it/s][ARunning chain 0: 100%|██████████| 3000/3000 [00:11<00:00, 461.34it/s]Running chain 0: 100%|██████████| 3000/3000 [00:11<00:00, 271.22it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:11<00:00, 468.95it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:11<00:00, 269.83it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:11<00:00, 459.37it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:11<00:00, 267.35it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:04<00:09, 300.45it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:04<00:10, 273.53it/s]
+
+Running chain 2:   5%|▌         | 150/3000 [00:04<00:10, 261.09it/s][A[A
+Running chain 1:   5%|▌         | 150/3000 [00:04<00:11, 244.49it/s][A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:04<00:06, 400.82it/s][A[A[ARunning chain 0:  10%|█         | 300/3000 [00:04<00:07, 374.49it/s]
+
+Running chain 2:  10%|█         | 300/3000 [00:04<00:07, 366.07it/s][A[A
+Running chain 1:  10%|█         | 300/3000 [00:04<00:07, 350.64it/s][A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:05<00:05, 455.95it/s][A[A[ARunning chain 0:  15%|█▌        | 450/3000 [00:05<00:05, 441.95it/s]
+
+Running chain 2:  15%|█▌        | 450/3000 [00:05<00:05, 427.38it/s][A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:05<00:05, 426.21it/s][A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:04, 492.84it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:05<00:04, 488.65it/s]
+
+Running chain 2:  20%|██        | 600/3000 [00:05<00:04, 482.85it/s][A[A
+Running chain 1:  20%|██        | 600/3000 [00:05<00:05, 473.61it/s][A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:05<00:04, 506.28it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:05<00:04, 506.55it/s]
+
+Running chain 2:  25%|██▌       | 750/3000 [00:05<00:04, 520.96it/s][A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:05<00:04, 492.71it/s][A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:05<00:04, 514.91it/s][A[A[A
+
+Running chain 2:  30%|███       | 900/3000 [00:05<00:03, 536.36it/s][A[ARunning chain 0:  30%|███       | 900/3000 [00:05<00:04, 523.37it/s]
+Running chain 1:  30%|███       | 900/3000 [00:05<00:04, 513.53it/s][A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:06<00:03, 563.13it/s][A[A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:06<00:03, 526.87it/s][A[A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:06<00:03, 541.81it/s]
+Running chain 1:  35%|███▌      | 1050/3000 [00:06<00:03, 519.76it/s][A
+
+Running chain 2:  40%|████      | 1200/3000 [00:06<00:02, 605.15it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:06<00:03, 528.79it/s][A[A[ARunning chain 0:  40%|████      | 1200/3000 [00:06<00:03, 541.40it/s]
+Running chain 1:  40%|████      | 1200/3000 [00:06<00:03, 524.92it/s][A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:06<00:02, 624.15it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:06<00:03, 530.11it/s][A[A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:06<00:03, 540.55it/s]
+Running chain 1:  45%|████▌     | 1350/3000 [00:06<00:03, 528.91it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:06<00:02, 618.69it/s][A[ARunning chain 0:  50%|█████     | 1500/3000 [00:06<00:02, 545.10it/s]
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:07<00:02, 531.57it/s][A[A[A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:07<00:02, 640.99it/s][A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:07<00:02, 531.80it/s][A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:07<00:01, 654.74it/s][A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:07<00:02, 544.76it/s]
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:07<00:02, 532.05it/s][A[A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:07<00:02, 533.33it/s][A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:07<00:01, 662.89it/s][A[ARunning chain 0:  60%|██████    | 1800/3000 [00:07<00:02, 543.97it/s]
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:07<00:02, 532.92it/s][A[A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:07<00:02, 535.52it/s][A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:07<00:01, 670.62it/s][A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:07<00:01, 542.29it/s]
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:07<00:01, 533.00it/s][A[A[A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:07<00:01, 675.97it/s][A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:07<00:01, 536.49it/s][ARunning chain 0:  70%|███████   | 2100/3000 [00:08<00:01, 542.81it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:08<00:00, 689.73it/s][A[A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:08<00:01, 532.96it/s][A[A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:08<00:01, 536.59it/s][A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:08<00:00, 692.25it/s][A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:08<00:01, 545.58it/s]
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:08<00:01, 533.00it/s][A[A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:08<00:01, 536.68it/s][A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:08<00:00, 707.00it/s][A[ARunning chain 0:  80%|████████  | 2400/3000 [00:08<00:01, 545.25it/s]
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:08<00:01, 533.02it/s][A[A[A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:08<00:00, 702.36it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:08<00:01, 536.66it/s][ARunning chain 0:  85%|████████▌ | 2550/3000 [00:08<00:00, 543.72it/s]
+
+Running chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 702.94it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 334.35it/s]
+
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:08<00:00, 533.55it/s][A[A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:09<00:00, 536.64it/s][ARunning chain 0:  90%|█████████ | 2700/3000 [00:09<00:00, 543.10it/s]
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:09<00:00, 534.32it/s][A[A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:09<00:00, 536.42it/s][ARunning chain 0:  95%|█████████▌| 2850/3000 [00:09<00:00, 542.15it/s]
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:09<00:00, 534.30it/s][A[A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:09<00:00, 536.87it/s][ARunning chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 541.86it/s]Running chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 307.27it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 533.31it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 305.52it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 538.06it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 303.11it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[A
+
+Running chain 2:   5%|▌         | 150/3000 [00:05<00:16, 172.62it/s][A[ARunning chain 0:   5%|▌         | 150/3000 [00:05<00:17, 163.69it/s]
+Running chain 1:   5%|▌         | 150/3000 [00:05<00:17, 160.63it/s][A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:05<00:18, 155.39it/s][A[A[A
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:11, 225.02it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:05<00:12, 220.97it/s]
+Running chain 1:  10%|█         | 300/3000 [00:05<00:12, 215.78it/s][A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:12, 210.38it/s][A[A[A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:06<00:09, 261.75it/s][A[ARunning chain 0:  15%|█▌        | 450/3000 [00:06<00:09, 261.27it/s]
+Running chain 1:  15%|█▌        | 450/3000 [00:06<00:09, 256.74it/s][A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:06<00:10, 251.51it/s][A[A[A
+
+Running chain 2:  20%|██        | 600/3000 [00:06<00:08, 284.33it/s][A[ARunning chain 0:  20%|██        | 600/3000 [00:06<00:08, 286.70it/s]
+Running chain 1:  20%|██        | 600/3000 [00:06<00:08, 273.05it/s][A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:06<00:08, 277.89it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:06<00:07, 304.36it/s]
+
+Running chain 2:  25%|██▌       | 750/3000 [00:06<00:07, 300.39it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:07<00:07, 294.23it/s][A[A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:07<00:07, 289.36it/s][A
+
+Running chain 2:  30%|███       | 900/3000 [00:07<00:06, 308.79it/s][A[ARunning chain 0:  30%|███       | 900/3000 [00:07<00:06, 311.37it/s]
+
+
+Running chain 3:  30%|███       | 900/3000 [00:07<00:06, 304.07it/s][A[A[A
+Running chain 1:  30%|███       | 900/3000 [00:07<00:06, 300.77it/s][ARunning chain 0:  35%|███▌      | 1050/3000 [00:07<00:06, 305.70it/s]
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:07<00:06, 301.16it/s][A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:07<00:06, 307.97it/s][A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:07<00:06, 307.44it/s][A[A[A
+
+Running chain 2:  40%|████      | 1200/3000 [00:08<00:05, 308.29it/s][A[ARunning chain 0:  40%|████      | 1200/3000 [00:08<00:06, 299.87it/s]
+Running chain 1:  40%|████      | 1200/3000 [00:08<00:05, 312.88it/s][A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:08<00:05, 313.03it/s][A[A[A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:08<00:05, 313.23it/s][A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:08<00:05, 307.48it/s]
+Running chain 1:  45%|████▌     | 1350/3000 [00:08<00:05, 316.27it/s][A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:08<00:05, 304.74it/s][A[A[A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:09<00:04, 316.73it/s][A[ARunning chain 0:  50%|█████     | 1500/3000 [00:09<00:04, 312.83it/s]
+Running chain 1:  50%|█████     | 1500/3000 [00:09<00:04, 306.49it/s][A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:09<00:04, 310.92it/s][A[A[A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:09<00:04, 319.10it/s][A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:09<00:04, 316.64it/s]
+Running chain 1:  55%|█████▌    | 1650/3000 [00:09<00:04, 311.64it/s][A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:09<00:04, 315.27it/s][A[A[A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:10<00:03, 320.80it/s][A[ARunning chain 0:  60%|██████    | 1800/3000 [00:10<00:03, 319.30it/s]
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:10<00:03, 318.36it/s][A[A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:10<00:03, 315.30it/s][A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:10<00:03, 321.94it/s][A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:10<00:03, 309.06it/s]
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:10<00:03, 320.49it/s][A[A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:10<00:03, 317.91it/s][A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:11<00:02, 322.79it/s][A[ARunning chain 0:  70%|███████   | 2100/3000 [00:11<00:02, 313.97it/s]
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:11<00:02, 322.16it/s][A[A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:11<00:02, 319.82it/s][A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:11<00:02, 323.48it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:11<00:02, 321.17it/s][ARunning chain 0:  75%|███████▌  | 2250/3000 [00:11<00:02, 307.04it/s]
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:11<00:02, 311.18it/s][A[A[A
+
+Running chain 2:  80%|████████  | 2400/3000 [00:12<00:01, 323.97it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:12<00:01, 322.09it/s][ARunning chain 0:  80%|████████  | 2400/3000 [00:12<00:01, 312.44it/s]
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:12<00:01, 303.93it/s][A[A[A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:12<00:01, 312.09it/s][A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:12<00:01, 322.79it/s][ARunning chain 0:  85%|████████▌ | 2550/3000 [00:12<00:01, 316.35it/s]
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:12<00:01, 299.24it/s][A[A[A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:13<00:00, 315.84it/s][A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:13<00:00, 323.22it/s][ARunning chain 0:  90%|█████████ | 2700/3000 [00:13<00:00, 319.13it/s]
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:13<00:01, 295.85it/s][A[A[A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:13<00:00, 318.56it/s][A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:13<00:00, 321.14it/s]
+Running chain 1:  95%|█████████▌| 2850/3000 [00:13<00:00, 311.35it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:13<00:00, 293.62it/s][A[A[A
+
+Running chain 2: 100%|██████████| 3000/3000 [00:13<00:00, 320.46it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:13<00:00, 214.48it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:14<00:00, 322.45it/s]Running chain 0: 100%|██████████| 3000/3000 [00:14<00:00, 213.20it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:14<00:00, 314.97it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:14<00:00, 212.57it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:14<00:00, 302.86it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:14<00:00, 209.35it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:05<00:07, 371.16it/s]
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:05<00:07, 363.96it/s][A[A[A
+Running chain 1:   5%|▌         | 150/3000 [00:05<00:08, 343.82it/s][A
+
+Running chain 2:   5%|▌         | 150/3000 [00:05<00:08, 336.98it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:05<00:05, 515.89it/s]
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:05, 498.48it/s][A[A[A
+Running chain 1:  10%|█         | 300/3000 [00:05<00:05, 484.99it/s][A
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:05, 475.76it/s][A[ARunning chain 0:  15%|█▌        | 450/3000 [00:05<00:04, 594.78it/s]
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:05<00:04, 587.59it/s][A[A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:05<00:04, 572.50it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:05<00:04, 566.64it/s][A[ARunning chain 0:  20%|██        | 600/3000 [00:05<00:03, 651.18it/s]
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:03, 638.37it/s][A[A[A
+Running chain 1:  20%|██        | 600/3000 [00:05<00:03, 633.14it/s][A
+
+Running chain 2:  20%|██        | 600/3000 [00:05<00:03, 631.75it/s][A[ARunning chain 0:  25%|██▌       | 750/3000 [00:06<00:03, 678.96it/s]
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:06<00:03, 669.65it/s][A[A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:06<00:03, 666.58it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:06<00:03, 669.77it/s][A[ARunning chain 0:  30%|███       | 900/3000 [00:06<00:03, 691.97it/s]
+
+
+Running chain 3:  30%|███       | 900/3000 [00:06<00:03, 686.17it/s][A[A[A
+
+Running chain 2:  30%|███       | 900/3000 [00:06<00:03, 693.74it/s][A[A
+Running chain 1:  30%|███       | 900/3000 [00:06<00:03, 683.09it/s][ARunning chain 0:  35%|███▌      | 1050/3000 [00:06<00:02, 701.21it/s]
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:06<00:02, 696.09it/s][A[A[A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:06<00:02, 703.24it/s][A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:06<00:02, 697.14it/s][ARunning chain 0:  40%|████      | 1200/3000 [00:06<00:02, 702.29it/s]
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:06<00:02, 701.53it/s][A[A[A
+
+Running chain 2:  40%|████      | 1200/3000 [00:06<00:02, 707.40it/s][A[A
+Running chain 1:  40%|████      | 1200/3000 [00:06<00:02, 703.05it/s][ARunning chain 0:  45%|████▌     | 1350/3000 [00:06<00:02, 702.96it/s]
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:06<00:02, 705.20it/s][A[A[A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:06<00:02, 709.92it/s][A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:06<00:02, 706.83it/s][ARunning chain 0:  50%|█████     | 1500/3000 [00:07<00:02, 703.06it/s]
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:07<00:02, 707.59it/s][A[A[A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:07<00:02, 711.68it/s][A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:07<00:02, 709.45it/s][ARunning chain 0:  55%|█████▌    | 1650/3000 [00:07<00:01, 703.13it/s]
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:07<00:01, 709.39it/s][A[A[A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:07<00:01, 712.87it/s][A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:07<00:01, 711.02it/s][ARunning chain 0:  60%|██████    | 1800/3000 [00:07<00:01, 703.14it/s]
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:07<00:01, 710.13it/s][A[A[A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:07<00:01, 713.48it/s][A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:07<00:01, 712.03it/s][ARunning chain 0:  65%|██████▌   | 1950/3000 [00:07<00:01, 703.95it/s]
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:07<00:01, 710.83it/s][A[A[A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:07<00:01, 714.00it/s][A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:07<00:01, 712.86it/s][ARunning chain 0:  70%|███████   | 2100/3000 [00:07<00:01, 703.85it/s]
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:07<00:01, 711.43it/s][A[A[A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:08<00:01, 714.38it/s][A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:08<00:01, 713.38it/s][ARunning chain 0:  75%|███████▌  | 2250/3000 [00:08<00:01, 703.98it/s]
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:08<00:01, 711.77it/s][A[A[A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:08<00:01, 714.59it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:08<00:01, 713.92it/s][A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:08<00:00, 712.25it/s][A[A[ARunning chain 0:  80%|████████  | 2400/3000 [00:08<00:00, 704.20it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:08<00:00, 714.99it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:08<00:00, 714.31it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:08<00:00, 712.05it/s][A[A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:08<00:00, 704.43it/s]
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:08<00:00, 715.50it/s][A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:08<00:00, 714.67it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:08<00:00, 712.25it/s][A[A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:08<00:00, 704.47it/s]
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:08<00:00, 715.57it/s][A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:08<00:00, 715.12it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:09<00:00, 712.67it/s][A[A[A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:09<00:00, 715.69it/s][A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:09<00:00, 705.32it/s]
+Running chain 1:  95%|█████████▌| 2850/3000 [00:09<00:00, 715.39it/s][A
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 712.89it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:09<00:00, 323.92it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:09<00:00, 715.57it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:09<00:00, 323.71it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 715.42it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:09<00:00, 323.61it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 705.21it/s]Running chain 0: 100%|██████████| 3000/3000 [00:09<00:00, 323.57it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:05<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:05<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:05<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:05<?, ?it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:06<00:12, 224.41it/s]
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:06<00:13, 210.73it/s][A[A[A
+Running chain 1:   5%|▌         | 150/3000 [00:06<00:13, 204.37it/s][A
+
+Running chain 2:   5%|▌         | 150/3000 [00:06<00:14, 201.48it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:06<00:09, 291.01it/s]
+
+
+Running chain 3:  10%|█         | 300/3000 [00:06<00:09, 291.99it/s][A[A[A
+Running chain 1:  10%|█         | 300/3000 [00:06<00:09, 280.43it/s][A
+
+Running chain 2:  10%|█         | 300/3000 [00:06<00:09, 279.60it/s][A[ARunning chain 0:  15%|█▌        | 450/3000 [00:06<00:07, 337.45it/s]
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:06<00:07, 337.88it/s][A[A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:06<00:07, 326.24it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:06<00:07, 323.76it/s][A[A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:07<00:06, 367.16it/s][A[A[ARunning chain 0:  20%|██        | 600/3000 [00:07<00:06, 362.11it/s]
+Running chain 1:  20%|██        | 600/3000 [00:07<00:06, 359.88it/s][A
+
+Running chain 2:  20%|██        | 600/3000 [00:07<00:06, 353.90it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:07<00:05, 382.86it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:07<00:05, 378.12it/s]
+Running chain 1:  25%|██▌       | 750/3000 [00:07<00:05, 377.90it/s][A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:07<00:06, 374.09it/s][A[A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:07<00:05, 392.02it/s][A[A[ARunning chain 0:  30%|███       | 900/3000 [00:07<00:05, 388.79it/s]
+Running chain 1:  30%|███       | 900/3000 [00:08<00:05, 389.68it/s][A
+
+Running chain 2:  30%|███       | 900/3000 [00:08<00:05, 384.83it/s][A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:08<00:04, 395.10it/s]
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:08<00:04, 395.13it/s][A[A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:08<00:04, 393.99it/s][A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:08<00:04, 392.09it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:08<00:04, 400.48it/s][A[A[ARunning chain 0:  40%|████      | 1200/3000 [00:08<00:04, 398.99it/s]
+Running chain 1:  40%|████      | 1200/3000 [00:08<00:04, 398.43it/s][A
+
+Running chain 2:  40%|████      | 1200/3000 [00:08<00:04, 396.78it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:09<00:04, 404.05it/s][A[A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:09<00:04, 401.92it/s]
+Running chain 1:  45%|████▌     | 1350/3000 [00:09<00:04, 401.81it/s][A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:09<00:04, 400.62it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:09<00:03, 406.36it/s][A[A[ARunning chain 0:  50%|█████     | 1500/3000 [00:09<00:03, 403.72it/s]
+Running chain 1:  50%|█████     | 1500/3000 [00:09<00:03, 403.95it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:09<00:03, 402.99it/s][A[A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:09<00:03, 408.06it/s][A[A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:09<00:03, 405.20it/s]
+Running chain 1:  55%|█████▌    | 1650/3000 [00:09<00:03, 404.98it/s][A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:09<00:03, 404.66it/s][A[A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:10<00:02, 409.29it/s][A[A[ARunning chain 0:  60%|██████    | 1800/3000 [00:10<00:02, 406.21it/s]
+Running chain 1:  60%|██████    | 1800/3000 [00:10<00:02, 406.30it/s][A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:10<00:02, 405.98it/s][A[A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:10<00:02, 409.67it/s][A[A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:10<00:02, 407.09it/s]
+Running chain 1:  65%|██████▌   | 1950/3000 [00:10<00:02, 407.29it/s][A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:10<00:02, 406.89it/s][A[A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:10<00:02, 410.39it/s][A[A[ARunning chain 0:  70%|███████   | 2100/3000 [00:10<00:02, 407.29it/s]
+Running chain 1:  70%|███████   | 2100/3000 [00:10<00:02, 408.03it/s][A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:10<00:02, 407.44it/s][A[A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:11<00:01, 410.85it/s][A[A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:11<00:01, 407.68it/s]
+Running chain 1:  75%|███████▌  | 2250/3000 [00:11<00:01, 408.51it/s][A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:11<00:01, 407.88it/s][A[A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:11<00:01, 411.32it/s][A[A[ARunning chain 0:  80%|████████  | 2400/3000 [00:11<00:01, 407.84it/s]
+Running chain 1:  80%|████████  | 2400/3000 [00:11<00:01, 408.83it/s][A
+
+Running chain 2:  80%|████████  | 2400/3000 [00:11<00:01, 408.25it/s][A[A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:11<00:01, 411.31it/s][A[A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:12<00:01, 407.86it/s]
+Running chain 1:  85%|████████▌ | 2550/3000 [00:12<00:01, 408.93it/s][A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:12<00:01, 408.47it/s][A[A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:12<00:00, 411.48it/s][A[A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:12<00:00, 407.98it/s]
+Running chain 1:  90%|█████████ | 2700/3000 [00:12<00:00, 409.18it/s][A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:12<00:00, 408.69it/s][A[A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:12<00:00, 411.66it/s][A[A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:12<00:00, 408.05it/s]
+Running chain 1:  95%|█████████▌| 2850/3000 [00:12<00:00, 409.41it/s][A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:12<00:00, 408.73it/s][A[A
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:13<00:00, 411.86it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:13<00:00, 229.37it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:13<00:00, 408.24it/s]Running chain 0: 100%|██████████| 3000/3000 [00:13<00:00, 228.67it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:13<00:00, 409.56it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:13<00:00, 228.09it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:13<00:00, 408.72it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:13<00:00, 227.55it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[ARunning chain 0:   5%|▌         | 150/3000 [00:04<00:05, 507.47it/s]
+Running chain 1:   5%|▌         | 150/3000 [00:04<00:05, 475.72it/s][A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:04<00:06, 429.94it/s][A[A[A
+
+Running chain 2:   5%|▌         | 150/3000 [00:04<00:06, 407.47it/s][A[A
+Running chain 1:  10%|█         | 300/3000 [00:04<00:03, 704.11it/s][ARunning chain 0:  10%|█         | 300/3000 [00:04<00:03, 682.94it/s]
+
+
+Running chain 3:  10%|█         | 300/3000 [00:04<00:04, 656.27it/s][A[A[A
+
+Running chain 2:  10%|█         | 300/3000 [00:04<00:04, 626.07it/s][A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:04<00:03, 817.95it/s][ARunning chain 0:  15%|█▌        | 450/3000 [00:04<00:03, 792.15it/s]
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:05<00:03, 786.93it/s][A[A[A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:05<00:03, 756.01it/s][A[A
+Running chain 1:  20%|██        | 600/3000 [00:05<00:02, 921.53it/s][ARunning chain 0:  20%|██        | 600/3000 [00:05<00:02, 873.43it/s]
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:02, 880.99it/s][A[A[A
+
+Running chain 2:  20%|██        | 600/3000 [00:05<00:02, 853.78it/s][A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:05<00:02, 938.54it/s][A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:05<00:02, 952.68it/s][A[A[ARunning chain 0:  25%|██▌       | 750/3000 [00:05<00:02, 906.86it/s]
+
+Running chain 2:  25%|██▌       | 750/3000 [00:05<00:02, 895.72it/s][A[A
+Running chain 1:  30%|███       | 900/3000 [00:05<00:02, 954.49it/s][ARunning chain 0:  30%|███       | 900/3000 [00:05<00:02, 949.81it/s]
+
+
+Running chain 3:  30%|███       | 900/3000 [00:05<00:02, 972.32it/s][A[A[A
+
+Running chain 2:  30%|███       | 900/3000 [00:05<00:02, 943.19it/s][A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:05<00:02, 962.97it/s][A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:05<00:01, 1002.57it/s][A[A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:05<00:02, 963.21it/s]
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:05<00:02, 962.85it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:05<00:01, 996.26it/s] [A[A[A
+Running chain 1:  40%|████      | 1200/3000 [00:05<00:01, 956.45it/s][ARunning chain 0:  40%|████      | 1200/3000 [00:05<00:01, 967.39it/s]
+
+Running chain 2:  40%|████      | 1200/3000 [00:05<00:01, 974.89it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:05<00:01, 999.62it/s][A[A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:05<00:01, 952.35it/s][ARunning chain 0:  45%|████▌     | 1350/3000 [00:05<00:01, 970.92it/s]
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:05<00:01, 980.35it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:06<00:01, 991.92it/s][A[A[ARunning chain 0:  50%|█████     | 1500/3000 [00:06<00:01, 976.17it/s]
+Running chain 1:  50%|█████     | 1500/3000 [00:06<00:01, 949.27it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:06<00:01, 981.26it/s][A[A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:06<00:01, 995.48it/s][A[A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:06<00:01, 975.70it/s]
+Running chain 1:  55%|█████▌    | 1650/3000 [00:06<00:01, 946.78it/s][A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:06<00:01, 979.60it/s][A[A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:06<00:01, 998.88it/s][A[A[ARunning chain 0:  60%|██████    | 1800/3000 [00:06<00:01, 969.23it/s]
+Running chain 1:  60%|██████    | 1800/3000 [00:06<00:01, 945.26it/s][A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:06<00:01, 976.41it/s][A[A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:06<00:01, 997.50it/s][A[A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:06<00:01, 967.77it/s]
+Running chain 1:  65%|██████▌   | 1950/3000 [00:06<00:01, 944.45it/s][A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:06<00:01, 984.57it/s][A[A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:06<00:00, 1000.28it/s][A[A[ARunning chain 0:  70%|███████   | 2100/3000 [00:06<00:00, 975.81it/s]
+Running chain 1:  70%|███████   | 2100/3000 [00:06<00:00, 943.59it/s][A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:06<00:00, 983.18it/s][A[A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:06<00:00, 998.22it/s] [A[A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:06<00:00, 974.75it/s]
+Running chain 1:  75%|███████▌  | 2250/3000 [00:06<00:00, 943.32it/s][A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:06<00:00, 980.42it/s][A[A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:06<00:00, 994.74it/s][A[A[ARunning chain 0:  80%|████████  | 2400/3000 [00:06<00:00, 972.89it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:07<00:00, 986.86it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:07<00:00, 943.42it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:07<00:00, 998.67it/s][A[A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:07<00:00, 969.65it/s]
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:07<00:00, 985.51it/s][A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:07<00:00, 943.08it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:07<00:00, 994.78it/s][A[A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:07<00:00, 973.34it/s]
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:07<00:00, 991.08it/s][A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:07<00:00, 943.16it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:07<00:00, 993.85it/s][A[A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:07<00:00, 974.67it/s]
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:07<00:00, 991.70it/s][A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:07<00:00, 942.69it/s][A
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:07<00:00, 989.01it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:07<00:00, 397.51it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:07<00:00, 970.52it/s]Running chain 0: 100%|██████████| 3000/3000 [00:07<00:00, 394.97it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:07<00:00, 989.60it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:07<00:00, 394.21it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:07<00:00, 942.73it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:07<00:00, 392.24it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:05<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:05<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:05<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:05<?, ?it/s][A[A[A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:06<00:10, 278.64it/s][A[A[A
+
+Running chain 2:   5%|▌         | 150/3000 [00:06<00:11, 258.32it/s][A[A
+Running chain 1:   5%|▌         | 150/3000 [00:06<00:12, 236.04it/s][ARunning chain 0:   5%|▌         | 150/3000 [00:06<00:15, 187.81it/s]
+
+
+Running chain 3:  10%|█         | 300/3000 [00:06<00:06, 385.97it/s][A[A[A
+
+Running chain 2:  10%|█         | 300/3000 [00:06<00:07, 372.41it/s][A[A
+Running chain 1:  10%|█         | 300/3000 [00:06<00:07, 350.76it/s][A
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:06<00:05, 453.97it/s][A[A[A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:06<00:05, 437.31it/s][A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:06<00:05, 427.93it/s][ARunning chain 0:  10%|█         | 300/3000 [00:06<00:09, 270.12it/s]
+
+
+Running chain 3:  20%|██        | 600/3000 [00:06<00:04, 499.73it/s][A[A[A
+
+Running chain 2:  20%|██        | 600/3000 [00:06<00:04, 483.68it/s][A[A
+Running chain 1:  20%|██        | 600/3000 [00:06<00:05, 477.49it/s][ARunning chain 0:  15%|█▌        | 450/3000 [00:07<00:07, 323.30it/s]
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:07<00:04, 526.95it/s][A[A[A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:07<00:04, 516.00it/s][A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:07<00:04, 504.07it/s][A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:07<00:03, 542.17it/s][A[A[A
+
+Running chain 2:  30%|███       | 900/3000 [00:07<00:03, 531.83it/s][A[ARunning chain 0:  20%|██        | 600/3000 [00:07<00:06, 345.03it/s]
+Running chain 1:  30%|███       | 900/3000 [00:07<00:03, 527.69it/s][A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:07<00:03, 538.98it/s][A[A[A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:07<00:03, 549.85it/s][A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:07<00:03, 548.68it/s][ARunning chain 0:  25%|██▌       | 750/3000 [00:07<00:05, 375.21it/s]
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:07<00:03, 546.67it/s][A[A[A
+
+Running chain 2:  40%|████      | 1200/3000 [00:07<00:03, 553.54it/s][A[A
+Running chain 1:  40%|████      | 1200/3000 [00:07<00:03, 553.12it/s][ARunning chain 0:  30%|███       | 900/3000 [00:08<00:05, 387.69it/s]
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:08<00:02, 551.72it/s][A[A[A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:08<00:02, 556.23it/s][A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:08<00:02, 555.19it/s][A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:08<00:02, 555.16it/s][A[A[A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:08<00:02, 557.92it/s][A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:08<00:04, 392.19it/s]
+Running chain 1:  50%|█████     | 1500/3000 [00:08<00:02, 557.67it/s][A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:08<00:02, 557.60it/s][A[A[A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:08<00:02, 559.21it/s][A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:08<00:02, 560.32it/s][ARunning chain 0:  40%|████      | 1200/3000 [00:08<00:04, 396.05it/s]
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:08<00:02, 559.35it/s][A[A[A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:08<00:02, 560.05it/s][A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:09<00:02, 561.14it/s][A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:09<00:01, 560.54it/s][A[A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:09<00:04, 398.70it/s]
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:09<00:01, 560.66it/s][A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:09<00:01, 562.71it/s][A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:09<00:01, 561.49it/s][A[A[A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:09<00:01, 561.22it/s][A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:09<00:01, 562.74it/s][ARunning chain 0:  50%|█████     | 1500/3000 [00:09<00:03, 400.58it/s]
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:09<00:01, 561.96it/s][A[A[A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:09<00:01, 561.51it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:09<00:01, 564.57it/s][ARunning chain 0:  55%|█████▌    | 1650/3000 [00:09<00:03, 401.85it/s]
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:10<00:01, 562.58it/s][A[A[A
+
+Running chain 2:  80%|████████  | 2400/3000 [00:10<00:01, 561.43it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:10<00:01, 564.85it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:10<00:00, 562.62it/s][A[A[A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:10<00:00, 561.46it/s][A[ARunning chain 0:  60%|██████    | 1800/3000 [00:10<00:02, 402.64it/s]
+Running chain 1:  85%|████████▌ | 2550/3000 [00:10<00:00, 564.83it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:10<00:00, 562.60it/s][A[A[A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:10<00:00, 561.51it/s][A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:10<00:00, 563.90it/s][ARunning chain 0:  65%|██████▌   | 1950/3000 [00:10<00:02, 403.11it/s]
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:10<00:00, 562.72it/s][A[A[A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:10<00:00, 561.59it/s][A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:10<00:00, 565.10it/s][ARunning chain 0:  70%|███████   | 2100/3000 [00:11<00:02, 403.46it/s]
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:11<00:00, 562.98it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:11<00:00, 270.36it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:11<00:00, 561.71it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:11<00:00, 269.45it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:11<00:00, 563.84it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:11<00:00, 268.68it/s]
+Running chain 0:  75%|███████▌  | 2250/3000 [00:11<00:01, 404.40it/s]Running chain 0:  80%|████████  | 2400/3000 [00:11<00:01, 405.38it/s]Running chain 0:  85%|████████▌ | 2550/3000 [00:12<00:01, 406.05it/s]Running chain 0:  90%|█████████ | 2700/3000 [00:12<00:00, 406.57it/s]Running chain 0:  95%|█████████▌| 2850/3000 [00:12<00:00, 406.92it/s]Running chain 0: 100%|██████████| 3000/3000 [00:13<00:00, 407.16it/s]Running chain 0: 100%|██████████| 3000/3000 [00:13<00:00, 225.53it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:03<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:03<?, ?it/s][A
+
+
+Running chain 3:   0%|          | 0/3000 [00:03<?, ?it/s][A[A[A
+
+Running chain 2:   0%|          | 0/3000 [00:03<?, ?it/s][A[A
+Running chain 1:   5%|▌         | 150/3000 [00:04<00:07, 398.96it/s][A
+
+Running chain 2:   5%|▌         | 150/3000 [00:04<00:07, 395.97it/s][A[ARunning chain 0:   5%|▌         | 150/3000 [00:04<00:07, 385.62it/s]
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:04<00:07, 380.49it/s][A[A[A
+Running chain 1:  10%|█         | 300/3000 [00:04<00:04, 560.15it/s][A
+
+Running chain 2:  10%|█         | 300/3000 [00:04<00:04, 548.46it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:04<00:04, 550.73it/s]
+
+
+Running chain 3:  10%|█         | 300/3000 [00:04<00:05, 513.93it/s][A[A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:04<00:03, 647.66it/s][A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:04<00:04, 625.93it/s][A[ARunning chain 0:  15%|█▌        | 450/3000 [00:04<00:04, 626.17it/s]
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:04<00:04, 595.66it/s][A[A[A
+Running chain 1:  20%|██        | 600/3000 [00:04<00:03, 679.78it/s][ARunning chain 0:  20%|██        | 600/3000 [00:04<00:03, 676.26it/s]
+
+Running chain 2:  20%|██        | 600/3000 [00:04<00:03, 653.20it/s][A[A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:05<00:03, 638.15it/s][A[A[A
+Running chain 1:  25%|██▌       | 750/3000 [00:05<00:03, 709.88it/s][ARunning chain 0:  25%|██▌       | 750/3000 [00:05<00:03, 697.30it/s]
+
+Running chain 2:  25%|██▌       | 750/3000 [00:05<00:03, 685.57it/s][A[A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:05<00:03, 663.72it/s][A[A[A
+Running chain 1:  30%|███       | 900/3000 [00:05<00:02, 721.38it/s][ARunning chain 0:  30%|███       | 900/3000 [00:05<00:02, 714.23it/s]
+
+Running chain 2:  30%|███       | 900/3000 [00:05<00:02, 706.48it/s][A[A
+
+
+Running chain 3:  30%|███       | 900/3000 [00:05<00:03, 682.36it/s][A[A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:05<00:02, 729.72it/s][ARunning chain 0:  35%|███▌      | 1050/3000 [00:05<00:02, 724.06it/s]
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:05<00:02, 719.32it/s][A[A
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:05<00:02, 692.25it/s][A[A[A
+Running chain 1:  40%|████      | 1200/3000 [00:05<00:02, 736.08it/s][ARunning chain 0:  40%|████      | 1200/3000 [00:05<00:02, 732.40it/s]
+
+Running chain 2:  40%|████      | 1200/3000 [00:05<00:02, 730.25it/s][A[A
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:05<00:02, 694.91it/s][A[A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:05<00:02, 740.83it/s][ARunning chain 0:  45%|████▌     | 1350/3000 [00:05<00:02, 738.13it/s]
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:05<00:02, 736.87it/s][A[A
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:06<00:02, 695.74it/s][A[A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:06<00:02, 744.11it/s][ARunning chain 0:  50%|█████     | 1500/3000 [00:06<00:02, 742.22it/s]
+
+Running chain 2:  50%|█████     | 1500/3000 [00:06<00:02, 741.61it/s][A[A
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:06<00:02, 697.45it/s][A[A[A
+Running chain 1:  55%|█████▌    | 1650/3000 [00:06<00:01, 746.30it/s][ARunning chain 0:  55%|█████▌    | 1650/3000 [00:06<00:01, 745.01it/s]
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:06<00:01, 744.87it/s][A[A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:06<00:01, 699.36it/s][A[A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:06<00:01, 747.91it/s][ARunning chain 0:  60%|██████    | 1800/3000 [00:06<00:01, 746.72it/s]
+
+Running chain 2:  60%|██████    | 1800/3000 [00:06<00:01, 747.33it/s][A[A
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:06<00:01, 699.10it/s][A[A[A
+Running chain 1:  65%|██████▌   | 1950/3000 [00:06<00:01, 748.95it/s][ARunning chain 0:  65%|██████▌   | 1950/3000 [00:06<00:01, 747.93it/s]
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:06<00:01, 748.93it/s][A[A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:06<00:01, 699.90it/s][A[A[A
+Running chain 1:  70%|███████   | 2100/3000 [00:06<00:01, 750.05it/s][ARunning chain 0:  70%|███████   | 2100/3000 [00:06<00:01, 749.11it/s]
+
+Running chain 2:  70%|███████   | 2100/3000 [00:06<00:01, 750.41it/s][A[A
+Running chain 1:  75%|███████▌  | 2250/3000 [00:07<00:00, 750.60it/s][A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:07<00:01, 698.91it/s][A[A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:07<00:01, 749.77it/s]
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:07<00:00, 751.09it/s][A[A
+Running chain 1:  80%|████████  | 2400/3000 [00:07<00:00, 750.85it/s][A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:07<00:01, 698.92it/s][A[A[ARunning chain 0:  80%|████████  | 2400/3000 [00:07<00:00, 750.29it/s]
+
+Running chain 2:  80%|████████  | 2400/3000 [00:07<00:00, 751.73it/s][A[A
+Running chain 1:  85%|████████▌ | 2550/3000 [00:07<00:00, 751.09it/s][ARunning chain 0:  85%|████████▌ | 2550/3000 [00:07<00:00, 750.64it/s]
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:07<00:00, 751.84it/s][A[A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:07<00:00, 699.35it/s][A[A[A
+Running chain 1:  90%|█████████ | 2700/3000 [00:07<00:00, 751.27it/s][ARunning chain 0:  90%|█████████ | 2700/3000 [00:07<00:00, 751.09it/s]
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:07<00:00, 752.80it/s][A[A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:07<00:00, 698.62it/s][A[A[A
+Running chain 1:  95%|█████████▌| 2850/3000 [00:07<00:00, 751.30it/s][ARunning chain 0:  95%|█████████▌| 2850/3000 [00:07<00:00, 751.25it/s]
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:07<00:00, 753.40it/s][A[A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:07<00:00, 700.01it/s][A[A[A
+Running chain 1: 100%|██████████| 3000/3000 [00:08<00:00, 751.29it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:08<00:00, 369.05it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:08<00:00, 751.02it/s]Running chain 0: 100%|██████████| 3000/3000 [00:08<00:00, 368.02it/s]
+
+
+Running chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 753.04it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:08<00:00, 367.73it/s]
+
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:08<00:00, 699.89it/s][A[A[A
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:08<00:00, 708.07it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:08<00:00, 356.65it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s]Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s]
+  0%|          | 0/3000 [00:00<?, ?it/s][A
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A
+
+
+  0%|          | 0/3000 [00:00<?, ?it/s][A[A[A
+
+
+Compiling.. :   0%|          | 0/3000 [00:00<?, ?it/s][A[A[ARunning chain 0:   0%|          | 0/3000 [00:04<?, ?it/s]
+Running chain 1:   0%|          | 0/3000 [00:04<?, ?it/s][A
+
+Running chain 2:   0%|          | 0/3000 [00:04<?, ?it/s][A[A
+
+
+Running chain 3:   0%|          | 0/3000 [00:04<?, ?it/s][A[A[A
+
+Running chain 2:   5%|▌         | 150/3000 [00:05<00:09, 311.60it/s][A[ARunning chain 0:   5%|▌         | 150/3000 [00:05<00:10, 277.97it/s]
+Running chain 1:   5%|▌         | 150/3000 [00:05<00:11, 255.02it/s][A
+
+
+Running chain 3:   5%|▌         | 150/3000 [00:05<00:11, 241.39it/s][A[A[A
+
+Running chain 2:  10%|█         | 300/3000 [00:05<00:07, 364.28it/s][A[ARunning chain 0:  10%|█         | 300/3000 [00:05<00:07, 351.87it/s]
+Running chain 1:  10%|█         | 300/3000 [00:05<00:08, 336.51it/s][A
+
+
+Running chain 3:  10%|█         | 300/3000 [00:05<00:08, 329.09it/s][A[A[A
+
+Running chain 2:  15%|█▌        | 450/3000 [00:05<00:06, 405.97it/s][A[ARunning chain 0:  15%|█▌        | 450/3000 [00:06<00:06, 401.05it/s]
+
+
+Running chain 3:  15%|█▌        | 450/3000 [00:06<00:06, 380.06it/s][A[A[A
+Running chain 1:  15%|█▌        | 450/3000 [00:06<00:06, 367.96it/s][A
+
+Running chain 2:  20%|██        | 600/3000 [00:06<00:05, 420.15it/s][A[ARunning chain 0:  20%|██        | 600/3000 [00:06<00:05, 420.88it/s]
+Running chain 1:  20%|██        | 600/3000 [00:06<00:05, 404.72it/s][A
+
+
+Running chain 3:  20%|██        | 600/3000 [00:06<00:06, 397.73it/s][A[A[A
+
+Running chain 2:  25%|██▌       | 750/3000 [00:06<00:05, 433.08it/s][A[ARunning chain 0:  25%|██▌       | 750/3000 [00:06<00:05, 436.45it/s]
+Running chain 1:  25%|██▌       | 750/3000 [00:06<00:05, 424.32it/s][A
+
+
+Running chain 3:  25%|██▌       | 750/3000 [00:06<00:05, 421.22it/s][A[A[A
+
+Running chain 2:  30%|███       | 900/3000 [00:06<00:04, 446.53it/s][A[ARunning chain 0:  30%|███       | 900/3000 [00:07<00:04, 446.25it/s]
+
+
+Running chain 3:  30%|███       | 900/3000 [00:07<00:04, 437.95it/s][A[A[A
+Running chain 1:  30%|███       | 900/3000 [00:07<00:04, 421.02it/s][A
+
+Running chain 2:  35%|███▌      | 1050/3000 [00:07<00:04, 450.11it/s][A[ARunning chain 0:  35%|███▌      | 1050/3000 [00:07<00:04, 446.39it/s]
+
+
+Running chain 3:  35%|███▌      | 1050/3000 [00:07<00:04, 447.34it/s][A[A[A
+Running chain 1:  35%|███▌      | 1050/3000 [00:07<00:04, 435.01it/s][A
+
+Running chain 2:  40%|████      | 1200/3000 [00:07<00:03, 454.06it/s][A[ARunning chain 0:  40%|████      | 1200/3000 [00:07<00:03, 452.23it/s]
+
+
+Running chain 3:  40%|████      | 1200/3000 [00:07<00:03, 452.90it/s][A[A[A
+Running chain 1:  40%|████      | 1200/3000 [00:07<00:04, 443.33it/s][A
+
+Running chain 2:  45%|████▌     | 1350/3000 [00:07<00:03, 456.66it/s][A[ARunning chain 0:  45%|████▌     | 1350/3000 [00:07<00:03, 456.17it/s]
+
+
+Running chain 3:  45%|████▌     | 1350/3000 [00:08<00:03, 456.23it/s][A[A[A
+Running chain 1:  45%|████▌     | 1350/3000 [00:08<00:03, 449.05it/s][A
+
+Running chain 2:  50%|█████     | 1500/3000 [00:08<00:03, 458.49it/s][A[ARunning chain 0:  50%|█████     | 1500/3000 [00:08<00:03, 459.03it/s]
+
+
+Running chain 3:  50%|█████     | 1500/3000 [00:08<00:03, 458.99it/s][A[A[A
+Running chain 1:  50%|█████     | 1500/3000 [00:08<00:03, 453.14it/s][A
+
+Running chain 2:  55%|█████▌    | 1650/3000 [00:08<00:02, 459.66it/s][A[ARunning chain 0:  55%|█████▌    | 1650/3000 [00:08<00:02, 460.87it/s]
+Running chain 1:  55%|█████▌    | 1650/3000 [00:08<00:02, 455.82it/s][A
+
+
+Running chain 3:  55%|█████▌    | 1650/3000 [00:08<00:03, 446.21it/s][A[A[A
+
+Running chain 2:  60%|██████    | 1800/3000 [00:08<00:02, 460.47it/s][A[ARunning chain 0:  60%|██████    | 1800/3000 [00:08<00:02, 462.12it/s]
+
+
+Running chain 3:  60%|██████    | 1800/3000 [00:09<00:02, 451.36it/s][A[A[A
+Running chain 1:  60%|██████    | 1800/3000 [00:09<00:02, 457.76it/s][A
+
+Running chain 2:  65%|██████▌   | 1950/3000 [00:09<00:02, 461.06it/s][A[ARunning chain 0:  65%|██████▌   | 1950/3000 [00:09<00:02, 463.11it/s]
+Running chain 1:  65%|██████▌   | 1950/3000 [00:09<00:02, 459.03it/s][A
+
+
+Running chain 3:  65%|██████▌   | 1950/3000 [00:09<00:02, 453.45it/s][A[A[A
+
+Running chain 2:  70%|███████   | 2100/3000 [00:09<00:01, 461.50it/s][A[ARunning chain 0:  70%|███████   | 2100/3000 [00:09<00:01, 463.70it/s]
+Running chain 1:  70%|███████   | 2100/3000 [00:09<00:01, 460.04it/s][A
+
+
+Running chain 3:  70%|███████   | 2100/3000 [00:09<00:02, 440.58it/s][A[A[A
+
+Running chain 2:  75%|███████▌  | 2250/3000 [00:09<00:01, 461.89it/s][A[ARunning chain 0:  75%|███████▌  | 2250/3000 [00:09<00:01, 464.12it/s]
+Running chain 1:  75%|███████▌  | 2250/3000 [00:10<00:01, 460.73it/s][A
+
+
+Running chain 3:  75%|███████▌  | 2250/3000 [00:10<00:01, 447.67it/s][A[A[A
+
+Running chain 2:  80%|████████  | 2400/3000 [00:10<00:01, 462.00it/s][A[ARunning chain 0:  80%|████████  | 2400/3000 [00:10<00:01, 464.37it/s]
+Running chain 1:  80%|████████  | 2400/3000 [00:10<00:01, 461.16it/s][A
+
+
+Running chain 3:  80%|████████  | 2400/3000 [00:10<00:01, 452.78it/s][A[A[A
+
+Running chain 2:  85%|████████▌ | 2550/3000 [00:10<00:00, 462.20it/s][A[ARunning chain 0:  85%|████████▌ | 2550/3000 [00:10<00:00, 464.63it/s]
+Running chain 1:  85%|████████▌ | 2550/3000 [00:10<00:00, 461.58it/s][A
+
+
+Running chain 3:  85%|████████▌ | 2550/3000 [00:10<00:00, 456.33it/s][A[A[A
+
+Running chain 2:  90%|█████████ | 2700/3000 [00:10<00:00, 462.20it/s][A[ARunning chain 0:  90%|█████████ | 2700/3000 [00:10<00:00, 464.76it/s]
+Running chain 1:  90%|█████████ | 2700/3000 [00:11<00:00, 461.85it/s][A
+
+
+Running chain 3:  90%|█████████ | 2700/3000 [00:11<00:00, 459.08it/s][A[A[A
+
+Running chain 2:  95%|█████████▌| 2850/3000 [00:11<00:00, 462.29it/s][A[ARunning chain 0:  95%|█████████▌| 2850/3000 [00:11<00:00, 464.87it/s]
+Running chain 1:  95%|█████████▌| 2850/3000 [00:11<00:00, 458.88it/s][A
+
+
+Running chain 3:  95%|█████████▌| 2850/3000 [00:11<00:00, 461.38it/s][A[A[A
+
+Running chain 2: 100%|██████████| 3000/3000 [00:11<00:00, 462.40it/s][A[ARunning chain 2: 100%|██████████| 3000/3000 [00:11<00:00, 260.34it/s]
+Running chain 0: 100%|██████████| 3000/3000 [00:11<00:00, 464.87it/s]Running chain 0: 100%|██████████| 3000/3000 [00:11<00:00, 260.12it/s]
+
+Running chain 1: 100%|██████████| 3000/3000 [00:11<00:00, 458.99it/s][ARunning chain 1: 100%|██████████| 3000/3000 [00:11<00:00, 256.87it/s]
+
+
+
+Running chain 3: 100%|██████████| 3000/3000 [00:11<00:00, 461.96it/s][A[A[ARunning chain 3: 100%|██████████| 3000/3000 [00:11<00:00, 256.46it/s]

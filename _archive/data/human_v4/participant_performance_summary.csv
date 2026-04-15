@@ -1,0 +1,6 @@
+participant,abs_error_from_physics_mean,abs_error_from_physics_std,abs_error_from_physics_median,abs_error_from_physics_count,error_from_physics_mean,error_from_physics_std,slider.response_mean,slider.response_std,total_pdi_score_first,total_spq_score_first,total_caps_score_first
+55ac3198fdf99b6de3b68b23,1.5281,2.4535,0.3558,59,0.0163,2.8974,3.9941,0.9553,2,46.0,0
+5d951ede9b6f880018f63b6e,1.8015,3.3467,0.4311,57,-0.0487,3.808,4.4472,1.3383,0,12.0,0
+6130c7f7d0112fa23b17079c,2.161,5.6017,0.5391,57,0.1401,6.0094,3.6605,1.5167,8,81.0,18
+6671e82cc1fa43aced1c799a,1.411,1.9682,0.4086,57,0.244,2.4166,3.5259,0.5325,2,41.0,4
+67ba079d0b40d4569474bca3,1.3833,2.1432,0.3574,56,0.3217,2.537,4.2186,1.4339,6,59.0,3

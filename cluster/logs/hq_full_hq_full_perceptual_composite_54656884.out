@@ -1,0 +1,1589 @@
+============================================================
+HQ Full Suite: perceptual_composite
+============================================================
+Job ID: 54656884
+Node: m3k028
+CPUs: 4
+Variant: perceptual_composite
+Start: Thu Apr  9 03:02:12 AM AEST 2026
+============================================================
+Environment OK
+
+=== Step 1: S06_01 - Bayesian GLMM ===
+Started: Thu Apr  9 03:03:29 AM AEST 2026
+2026-04-09 03:03:32,887 __main__ INFO S06_01 BAYESIAN GLMM: HQ x Level -> ERROR (Normal likelihood)
+2026-04-09 03:03:32,887 __main__ INFO + HQ-DEPENDENT VARIANCE MODEL
+2026-04-09 03:03:32,887 __main__ INFO + TRIAL-LEVEL COVARIATES (ball speed; trajectory dummies for egress)
+2026-04-09 03:03:32,887 __main__ INFO HQ VARIANT: perceptual_composite (sensitivity analysis)
+2026-04-09 03:03:32,888 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-09 03:03:32,888 __main__ INFO Loading data...
+2026-04-09 03:03:34,230 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-09 03:03:34,230 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - ERROR (Normal likelihood)
+2026-04-09 03:03:34,231 __main__ INFO Preparing data...
+2026-04-09 03:03:34,268 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:03:34,274 __main__ INFO Trials: 1794, Participants: 120, Levels: 3
+2026-04-09 03:03:34,275 __main__ INFO Covariates enabled: ['ball_B_speed_z', 'tc_opposing', 'tc_concordant']
+2026-04-09 03:03:34,275 __main__ INFO Observed variance structure (error):
+2026-04-09 03:03:34,277 __main__ INFO |4.5|: Mean = 0.0060, SD = 0.0554, N = 683
+2026-04-09 03:03:34,278 __main__ INFO |7.5|: Mean = 0.0072, SD = 0.0716, N = 668
+2026-04-09 03:03:34,279 __main__ INFO |15|: Mean = 0.0023, SD = 0.0773, N = 443
+2026-04-09 03:03:34,279 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-09 03:03:34,363 __main__ INFO Sampling posterior...
+2026-04-09 03:03:59,965 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:03:59,966 __main__ INFO Overall: PASS
+2026-04-09 03:03:59,966 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:03:59,966 __main__ INFO ESS bulk (min)      :  1292.35  (target: > 400)  [PASS]
+2026-04-09 03:03:59,966 __main__ INFO ESS tail (min)      :  1377.97  (target: > 400)  [PASS]
+2026-04-09 03:03:59,967 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:03:59,973 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-09 03:03:59,973 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:03:59,974 __main__ INFO |4.5|           +0.0011     [-0.0038, +0.0061]   66.3%
+2026-04-09 03:03:59,974 __main__ INFO |7.5|           +0.0007     [-0.0051, +0.0066]   59.4%
+2026-04-09 03:03:59,974 __main__ INFO |15|            +0.0056     [-0.0023, +0.0135]   91.9%
+2026-04-09 03:03:59,976 __main__ INFO COVARIATE EFFECTS (Error)
+2026-04-09 03:03:59,977 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:03:59,977 __main__ INFO ball_B_speed_z            -0.0202 [-0.0275, -0.0126] 0.0% *
+2026-04-09 03:03:59,977 __main__ INFO tc_opposing               +0.0048 [-0.0043, +0.0137] 85.7%
+2026-04-09 03:03:59,977 __main__ INFO tc_concordant             -0.0142 [-0.0243, -0.0040] 0.3% *
+2026-04-09 03:04:00,004 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_egress_magnitude.csv
+2026-04-09 03:04:00,004 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:04:00,004 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:04:00,005 __main__ INFO |4.5|                  0.328          66.3%          Yes
+2026-04-09 03:04:00,005 __main__ INFO |7.5|                  0.868          59.4%          Yes
+2026-04-09 03:04:00,005 __main__ INFO |15|                  0.012*          91.9%           NO
+2026-04-09 03:04:00,024 __main__ INFO Saved error results for egress_magnitude
+2026-04-09 03:04:01,743 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/bayesian_summary.png
+2026-04-09 03:04:02,336 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_error_scatter.png
+2026-04-09 03:04:02,629 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/bayesian_regression_panel.png
+2026-04-09 03:04:02,630 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Egress Magnitude (combined +/-)
+2026-04-09 03:04:02,630 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:04:02,671 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:04:20,196 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:04:20,196 __main__ INFO Overall: PASS
+2026-04-09 03:04:20,196 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-09 03:04:20,196 __main__ INFO ESS bulk (min)      :   985.65  (target: > 400)  [PASS]
+2026-04-09 03:04:20,196 __main__ INFO ESS tail (min)      :  1012.89  (target: > 400)  [PASS]
+2026-04-09 03:04:20,196 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:04:20,204 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:04:20,204 __main__ INFO beta_sigma_hq = +0.0982
+2026-04-09 03:04:20,204 __main__ INFO 95% CI: [+0.0677, +0.1295]
+2026-04-09 03:04:20,204 __main__ INFO P(beta > 0) = 100.0%
+2026-04-09 03:04:20,204 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-09 03:04:20,204 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-09 03:04:20,204 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:04:20,204 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:04:20,205 __main__ INFO |4.5|           0.047           0.057                1.22x   100.0% *
+2026-04-09 03:04:20,205 __main__ INFO |7.5|           0.063           0.077                1.22x   100.0% *
+2026-04-09 03:04:20,205 __main__ INFO |15|            0.070           0.085                1.22x   100.0% *
+2026-04-09 03:04:20,212 __main__ INFO Saved HQ-variance results for egress_magnitude
+2026-04-09 03:04:20,541 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:04:20,763 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:04:22,832 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:04:22,841 __main__ INFO CONDITION: Temporal Delay (frames) - ERROR (Normal likelihood)
+2026-04-09 03:04:22,842 __main__ INFO Preparing data...
+2026-04-09 03:04:22,874 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:04:22,879 __main__ INFO Trials: 1133, Participants: 120, Levels: 5
+2026-04-09 03:04:22,880 __main__ INFO Covariates enabled: ['ball_B_speed_z']
+2026-04-09 03:04:22,880 __main__ INFO Observed variance structure (error):
+2026-04-09 03:04:22,881 __main__ INFO 1 frame: Mean = 0.0453, SD = 0.0599, N = 221
+2026-04-09 03:04:22,882 __main__ INFO 2 frames: Mean = 0.0437, SD = 0.0456, N = 229
+2026-04-09 03:04:22,883 __main__ INFO 3 frames: Mean = 0.0367, SD = 0.0371, N = 228
+2026-04-09 03:04:22,884 __main__ INFO 4 frames: Mean = 0.0343, SD = 0.0383, N = 229
+2026-04-09 03:04:22,885 __main__ INFO 5 frames: Mean = 0.0532, SD = 0.0625, N = 226
+2026-04-09 03:04:22,885 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-09 03:04:22,937 __main__ INFO Sampling posterior...
+2026-04-09 03:04:38,479 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:04:38,480 __main__ INFO Overall: PASS
+2026-04-09 03:04:38,480 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:04:38,480 __main__ INFO ESS bulk (min)      :  1727.65  (target: > 400)  [PASS]
+2026-04-09 03:04:38,480 __main__ INFO ESS tail (min)      :  3017.55  (target: > 400)  [PASS]
+2026-04-09 03:04:38,480 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:04:38,486 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-09 03:04:38,486 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:04:38,487 __main__ INFO 1 frame         +0.0101     [+0.0021, +0.0182]   99.4% *
+2026-04-09 03:04:38,487 __main__ INFO 2 frames        +0.0113     [+0.0040, +0.0185]   99.9% *
+2026-04-09 03:04:38,487 __main__ INFO 3 frames        +0.0101     [+0.0028, +0.0174]   99.6% *
+2026-04-09 03:04:38,487 __main__ INFO 4 frames        +0.0053     [-0.0011, +0.0116]   94.5%
+2026-04-09 03:04:38,487 __main__ INFO 5 frames        +0.0152     [+0.0070, +0.0231]   100.0% *
+2026-04-09 03:04:38,488 __main__ INFO COVARIATE EFFECTS (Error)
+2026-04-09 03:04:38,489 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:04:38,489 __main__ INFO ball_B_speed_z            +0.0010 [-0.0051, +0.0071] 62.7%
+2026-04-09 03:04:38,492 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_temporal.csv
+2026-04-09 03:04:38,492 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:04:38,492 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:04:38,492 __main__ INFO 1 frame                0.051          99.4%           NO
+2026-04-09 03:04:38,493 __main__ INFO 2 frames              0.005*          99.9%          Yes
+2026-04-09 03:04:38,493 __main__ INFO 3 frames              0.001*          99.6%          Yes
+2026-04-09 03:04:38,493 __main__ INFO 4 frames               0.216          94.5%          Yes
+2026-04-09 03:04:38,493 __main__ INFO 5 frames              0.010*         100.0%          Yes
+2026-04-09 03:04:38,506 __main__ INFO Saved error results for temporal
+2026-04-09 03:04:39,896 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/bayesian_summary.png
+2026-04-09 03:04:40,929 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_error_scatter.png
+2026-04-09 03:04:41,252 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/bayesian_regression_panel.png
+2026-04-09 03:04:41,252 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Temporal Delay (frames)
+2026-04-09 03:04:41,252 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:04:41,302 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:04:59,875 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:04:59,875 __main__ INFO Overall: PASS
+2026-04-09 03:04:59,875 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-09 03:04:59,875 __main__ INFO ESS bulk (min)      :  1593.82  (target: > 400)  [PASS]
+2026-04-09 03:04:59,875 __main__ INFO ESS tail (min)      :  2628.78  (target: > 400)  [PASS]
+2026-04-09 03:04:59,875 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:04:59,888 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:04:59,888 __main__ INFO beta_sigma_hq = +0.1722
+2026-04-09 03:04:59,888 __main__ INFO 95% CI: [+0.1276, +0.2180]
+2026-04-09 03:04:59,888 __main__ INFO P(beta > 0) = 100.0%
+2026-04-09 03:04:59,888 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-09 03:04:59,888 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-09 03:04:59,888 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:04:59,888 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:04:59,889 __main__ INFO 1 frame         0.037           0.053                1.41x   100.0% *
+2026-04-09 03:04:59,889 __main__ INFO 2 frames        0.029           0.041                1.41x   100.0% *
+2026-04-09 03:04:59,889 __main__ INFO 3 frames        0.030           0.042                1.41x   100.0% *
+2026-04-09 03:04:59,889 __main__ INFO 4 frames        0.022           0.031                1.41x   100.0% *
+2026-04-09 03:04:59,889 __main__ INFO 5 frames        0.036           0.051                1.41x   100.0% *
+2026-04-09 03:04:59,897 __main__ INFO Saved HQ-variance results for temporal
+2026-04-09 03:05:00,223 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:05:00,482 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:05:02,405 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:05:02,407 __main__ INFO CONDITION: Overlap Ratio - ERROR (Normal likelihood)
+2026-04-09 03:05:02,407 __main__ INFO Preparing data...
+2026-04-09 03:05:02,419 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.956
+2026-04-09 03:05:02,424 __main__ INFO Trials: 897, Participants: 120, Levels: 4
+2026-04-09 03:05:02,424 __main__ INFO Covariates enabled: ['ball_B_speed_z']
+2026-04-09 03:05:02,424 __main__ INFO Observed variance structure (error):
+2026-04-09 03:05:02,425 __main__ INFO 0.75: Mean = 0.0350, SD = 0.0519, N = 223
+2026-04-09 03:05:02,426 __main__ INFO 0.90: Mean = 0.0430, SD = 0.0431, N = 218
+2026-04-09 03:05:02,427 __main__ INFO 1.10: Mean = 0.0353, SD = 0.0366, N = 227
+2026-04-09 03:05:02,428 __main__ INFO 1.25: Mean = 0.0355, SD = 0.0431, N = 229
+2026-04-09 03:05:02,428 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-09 03:05:02,471 __main__ INFO Sampling posterior...
+2026-04-09 03:05:15,357 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:05:15,358 __main__ INFO Overall: PASS
+2026-04-09 03:05:15,358 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:05:15,358 __main__ INFO ESS bulk (min)      :  1929.52  (target: > 400)  [PASS]
+2026-04-09 03:05:15,358 __main__ INFO ESS tail (min)      :  3573.15  (target: > 400)  [PASS]
+2026-04-09 03:05:15,358 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:05:15,363 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-09 03:05:15,363 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:05:15,363 __main__ INFO 0.75            +0.0032     [-0.0044, +0.0107]   79.5%
+2026-04-09 03:05:15,364 __main__ INFO 0.90            +0.0065     [-0.0006, +0.0136]   96.3% *
+2026-04-09 03:05:15,364 __main__ INFO 1.10            +0.0071     [+0.0011, +0.0133]   99.0% *
+2026-04-09 03:05:15,364 __main__ INFO 1.25            +0.0074     [+0.0009, +0.0140]   98.7% *
+2026-04-09 03:05:15,365 __main__ INFO COVARIATE EFFECTS (Error)
+2026-04-09 03:05:15,365 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:05:15,365 __main__ INFO ball_B_speed_z            +0.0178 [+0.0122, +0.0234] 100.0% *
+2026-04-09 03:05:15,368 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_overlap.csv
+2026-04-09 03:05:15,368 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:05:15,368 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:05:15,369 __main__ INFO 0.75                   0.300          79.5%          Yes
+2026-04-09 03:05:15,369 __main__ INFO 0.90                  0.034*          96.3%          Yes
+2026-04-09 03:05:15,369 __main__ INFO 1.10                  0.018*          99.0%          Yes
+2026-04-09 03:05:15,369 __main__ INFO 1.25                  0.020*          98.7%          Yes
+2026-04-09 03:05:15,381 __main__ INFO Saved error results for overlap
+2026-04-09 03:05:16,996 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/bayesian_summary.png
+2026-04-09 03:05:17,846 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_error_scatter.png
+2026-04-09 03:05:18,140 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/bayesian_regression_panel.png
+2026-04-09 03:05:18,140 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Overlap Ratio
+2026-04-09 03:05:18,140 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:05:18,191 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:05:33,772 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:05:33,772 __main__ INFO Overall: PASS
+2026-04-09 03:05:33,772 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-09 03:05:33,773 __main__ INFO ESS bulk (min)      :  1674.46  (target: > 400)  [PASS]
+2026-04-09 03:05:33,773 __main__ INFO ESS tail (min)      :  3336.97  (target: > 400)  [PASS]
+2026-04-09 03:05:33,773 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:05:33,782 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:05:33,782 __main__ INFO beta_sigma_hq = +0.0862
+2026-04-09 03:05:33,782 __main__ INFO 95% CI: [+0.0425, +0.1317]
+2026-04-09 03:05:33,783 __main__ INFO P(beta > 0) = 100.0%
+2026-04-09 03:05:33,783 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-09 03:05:33,783 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-09 03:05:33,783 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:05:33,783 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:05:33,783 __main__ INFO 0.75            0.040           0.048                1.19x   100.0% *
+2026-04-09 03:05:33,783 __main__ INFO 0.90            0.033           0.039                1.19x   100.0% *
+2026-04-09 03:05:33,783 __main__ INFO 1.10            0.023           0.027                1.19x   100.0% *
+2026-04-09 03:05:33,784 __main__ INFO 1.25            0.029           0.035                1.19x   100.0% *
+2026-04-09 03:05:33,790 __main__ INFO Saved HQ-variance results for overlap
+2026-04-09 03:05:34,133 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:05:34,373 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:05:35,910 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:05:35,915 __main__ INFO CONDITION: Mass Ratio - ERROR (Normal likelihood)
+2026-04-09 03:05:35,915 __main__ INFO Preparing data...
+2026-04-09 03:05:35,950 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.960
+2026-04-09 03:05:35,956 __main__ INFO Trials: 1240, Participants: 119, Levels: 3
+2026-04-09 03:05:35,956 __main__ INFO Covariates enabled: ['ball_B_speed_z']
+2026-04-09 03:05:35,956 __main__ INFO Observed variance structure (error):
+2026-04-09 03:05:35,957 __main__ INFO Light (0.6): Mean = 0.0532, SD = 0.1007, N = 336
+2026-04-09 03:05:35,958 __main__ INFO Balanced (1.0): Mean = -0.0134, SD = 0.1217, N = 457
+2026-04-09 03:05:35,959 __main__ INFO Heavy (1.4): Mean = -0.0678, SD = 0.1378, N = 447
+2026-04-09 03:05:35,959 __main__ INFO Building heteroscedastic Normal model (error)...
+2026-04-09 03:05:35,998 __main__ INFO Sampling posterior...
+2026-04-09 03:05:48,879 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:05:48,879 __main__ INFO Overall: ISSUES DETECTED
+2026-04-09 03:05:48,879 __main__ INFO R-hat (max)         :     1.01  (target: < 1.01)  [FAIL]
+2026-04-09 03:05:48,879 __main__ INFO ESS bulk (min)      :   836.89  (target: > 400)  [PASS]
+2026-04-09 03:05:48,879 __main__ INFO ESS tail (min)      :  2087.36  (target: > 400)  [PASS]
+2026-04-09 03:05:48,879 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:05:48,879 __main__ WARNING Some diagnostics failed.
+2026-04-09 03:05:48,883 __main__ INFO SIMPLE SLOPES: HQ Effect on Error at Each Level (Normal)
+2026-04-09 03:05:48,884 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:05:48,884 __main__ INFO Light (0.6)     -0.0086     [-0.0280, +0.0101]   18.6%
+2026-04-09 03:05:48,884 __main__ INFO Balanced (1.0)  -0.0085     [-0.0269, +0.0102]   18.5%
+2026-04-09 03:05:48,885 __main__ INFO Heavy (1.4)     -0.0206     [-0.0394, -0.0017]   1.7% *
+2026-04-09 03:05:48,886 __main__ INFO COVARIATE EFFECTS (Error)
+2026-04-09 03:05:48,886 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:05:48,887 __main__ INFO ball_B_speed_z            +0.0138 [+0.0061, +0.0214] 100.0% *
+2026-04-09 03:05:48,890 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_mass_size.csv
+2026-04-09 03:05:48,890 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:05:48,890 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:05:48,890 __main__ INFO Light (0.6)            0.614          18.6%          Yes
+2026-04-09 03:05:48,891 __main__ INFO Balanced (1.0)        0.011*          18.5%           NO
+2026-04-09 03:05:48,891 __main__ INFO Heavy (1.4)            0.094           1.7%          Yes
+2026-04-09 03:05:48,906 __main__ INFO Saved error results for mass_size
+2026-04-09 03:05:50,490 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/bayesian_summary.png
+2026-04-09 03:05:51,080 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_error_scatter.png
+2026-04-09 03:05:51,350 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/bayesian_regression_panel.png
+2026-04-09 03:05:51,350 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Mass Ratio
+2026-04-09 03:05:51,351 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:05:51,389 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:06:05,941 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:06:05,941 __main__ INFO Overall: PASS
+2026-04-09 03:06:05,941 __main__ INFO R-hat (max)         :     1.01  (target: < 1.05)  [PASS]
+2026-04-09 03:06:05,941 __main__ INFO ESS bulk (min)      :  1175.58  (target: > 400)  [PASS]
+2026-04-09 03:06:05,941 __main__ INFO ESS tail (min)      :  2144.84  (target: > 400)  [PASS]
+2026-04-09 03:06:05,941 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:06:05,949 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:06:05,949 __main__ INFO beta_sigma_hq = +0.0756
+2026-04-09 03:06:05,949 __main__ INFO 95% CI: [+0.0354, +0.1163]
+2026-04-09 03:06:05,949 __main__ INFO P(beta > 0) = 100.0%
+2026-04-09 03:06:05,949 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-09 03:06:05,949 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-09 03:06:05,949 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:06:05,949 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:06:05,950 __main__ INFO Light (0.6)     0.073           0.085                1.16x   100.0% *
+2026-04-09 03:06:05,950 __main__ INFO Balanced (1.0)  0.072           0.084                1.16x   100.0% *
+2026-04-09 03:06:05,950 __main__ INFO Heavy (1.4)     0.080           0.093                1.16x   100.0% *
+2026-04-09 03:06:05,957 __main__ INFO Saved HQ-variance results for mass_size
+2026-04-09 03:06:06,302 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:06:06,532 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:06:08,037 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:06:08,043 __main__ INFO FINAL SUMMARY: ALL CONDITIONS - ERROR (Normal)
+2026-04-09 03:06:08,045 __main__ INFO Condition            Level                OLS p    Bayes P(b>0)    Agree
+2026-04-09 03:06:08,046 __main__ INFO egress_magnitude     |4.5|                0.328           66.3%      Yes
+2026-04-09 03:06:08,046 __main__ INFO egress_magnitude     |7.5|                0.868           59.4%      Yes
+2026-04-09 03:06:08,046 __main__ INFO egress_magnitude     |15|                0.012*           91.9%     DIFF
+2026-04-09 03:06:08,046 __main__ INFO temporal             1 frame              0.051          99.4%*     DIFF
+2026-04-09 03:06:08,046 __main__ INFO temporal             2 frames            0.005*          99.9%*      Yes
+2026-04-09 03:06:08,046 __main__ INFO temporal             3 frames            0.001*          99.6%*      Yes
+2026-04-09 03:06:08,046 __main__ INFO temporal             4 frames             0.216           94.5%      Yes
+2026-04-09 03:06:08,047 __main__ INFO temporal             5 frames            0.010*         100.0%*      Yes
+2026-04-09 03:06:08,047 __main__ INFO overlap              0.75                 0.300           79.5%      Yes
+2026-04-09 03:06:08,047 __main__ INFO overlap              0.90                0.034*          96.3%*      Yes
+2026-04-09 03:06:08,047 __main__ INFO overlap              1.10                0.018*          99.0%*      Yes
+2026-04-09 03:06:08,047 __main__ INFO overlap              1.25                0.020*          98.7%*      Yes
+2026-04-09 03:06:08,047 __main__ INFO mass_size            Light (0.6)          0.614           18.6%      Yes
+2026-04-09 03:06:08,047 __main__ INFO mass_size            Balanced (1.0)      0.011*           18.5%     DIFF
+2026-04-09 03:06:08,047 __main__ INFO mass_size            Heavy (1.4)          0.094            1.7%      Yes
+2026-04-09 03:06:08,050 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_all_conditions_summary.csv
+2026-04-09 03:06:08,050 __main__ INFO HQ-DEPENDENT VARIANCE SUMMARY
+2026-04-09 03:06:08,050 __main__ INFO Condition              beta_sigma_hq                    95% CI      P(>0)   Credible
+2026-04-09 03:06:08,050 __main__ INFO egress_magnitude     +0.0982 [+0.068, +0.129]     100.0%        YES
+2026-04-09 03:06:08,050 __main__ INFO temporal             +0.1722 [+0.128, +0.218]     100.0%        YES
+2026-04-09 03:06:08,050 __main__ INFO overlap              +0.0862 [+0.043, +0.132]     100.0%        YES
+2026-04-09 03:06:08,050 __main__ INFO mass_size            +0.0756 [+0.035, +0.116]     100.0%        YES
+2026-04-09 03:06:08,050 __main__ INFO INTERPRETATION
+2026-04-09 03:06:08,050 __main__ INFO 4/4 conditions show CREDIBLE positive HQ-variance relationship
+2026-04-09 03:06:08,050 __main__ INFO -> High-HQ individuals have MORE variable responses (confirms frequentist r=+.28)
+2026-04-09 03:06:08,050 __main__ INFO Done!
+2026-04-09 03:06:08,076 __main__ INFO S06_01 BAYESIAN GLMM: HQ x Level -> CONFIDENCE (Normal likelihood)
+2026-04-09 03:06:08,076 __main__ INFO + HQ-DEPENDENT VARIANCE MODEL
+2026-04-09 03:06:08,076 __main__ INFO + TRIAL-LEVEL COVARIATES (ball speed; trajectory dummies for egress)
+2026-04-09 03:06:08,076 __main__ INFO HQ VARIANT: perceptual_composite (sensitivity analysis)
+2026-04-09 03:06:08,076 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-09 03:06:08,076 __main__ INFO Loading data...
+2026-04-09 03:06:09,211 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-09 03:06:09,211 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - CONFIDENCE (Normal likelihood)
+2026-04-09 03:06:09,212 __main__ INFO Preparing data...
+2026-04-09 03:06:09,267 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:06:09,273 __main__ INFO Trials: 1794, Participants: 120, Levels: 3
+2026-04-09 03:06:09,274 __main__ INFO Covariates enabled: ['ball_B_speed_z', 'tc_opposing', 'tc_concordant']
+2026-04-09 03:06:09,274 __main__ INFO Observed variance structure (confidence):
+2026-04-09 03:06:09,275 __main__ INFO |4.5|: Mean = 0.8936, SD = 0.1920, N = 683
+2026-04-09 03:06:09,277 __main__ INFO |7.5|: Mean = 0.8751, SD = 0.2126, N = 668
+2026-04-09 03:06:09,278 __main__ INFO |15|: Mean = 0.8549, SD = 0.2397, N = 443
+2026-04-09 03:06:09,278 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-09 03:06:09,322 __main__ INFO Sampling posterior...
+2026-04-09 03:06:25,073 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:06:25,073 __main__ INFO Overall: PASS
+2026-04-09 03:06:25,073 __main__ INFO R-hat (max)         :     1.01  (target: < 1.01)  [PASS]
+2026-04-09 03:06:25,073 __main__ INFO ESS bulk (min)      :  1043.83  (target: > 400)  [PASS]
+2026-04-09 03:06:25,073 __main__ INFO ESS tail (min)      :  2270.21  (target: > 400)  [PASS]
+2026-04-09 03:06:25,073 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:06:25,078 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-09 03:06:25,078 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:06:25,079 __main__ INFO |4.5|           +0.0188     [-0.0068, +0.0448]   92.3%
+2026-04-09 03:06:25,079 __main__ INFO |7.5|           +0.0291     [+0.0030, +0.0554]   98.6% *
+2026-04-09 03:06:25,079 __main__ INFO |15|            +0.0160     [-0.0151, +0.0468]   84.6%
+2026-04-09 03:06:25,082 __main__ INFO COVARIATE EFFECTS (Confidence)
+2026-04-09 03:06:25,082 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:06:25,082 __main__ INFO ball_B_speed_z            +0.0105 [-0.0062, +0.0271] 88.9%
+2026-04-09 03:06:25,082 __main__ INFO tc_opposing               +0.0144 [-0.0078, +0.0368] 90.3%
+2026-04-09 03:06:25,082 __main__ INFO tc_concordant             +0.0180 [-0.0054, +0.0416] 92.8%
+2026-04-09 03:06:25,086 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_egress_magnitude.csv
+2026-04-09 03:06:25,086 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:06:25,086 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:06:25,086 __main__ INFO |4.5|                 0.044*          92.3%           NO
+2026-04-09 03:06:25,086 __main__ INFO |7.5|                 0.020*          98.6%          Yes
+2026-04-09 03:06:25,086 __main__ INFO |15|                   0.168          84.6%          Yes
+2026-04-09 03:06:25,099 __main__ INFO Saved confidence results for egress_magnitude
+2026-04-09 03:06:26,199 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/bayesian_confidence_summary.png
+2026-04-09 03:06:26,827 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_confidence_scatter.png
+2026-04-09 03:06:27,103 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/bayesian_confidence_regression_panel.png
+2026-04-09 03:06:27,103 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Egress Magnitude (combined +/-)
+2026-04-09 03:06:27,103 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:06:27,142 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:06:45,341 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:06:45,341 __main__ INFO Overall: PASS
+2026-04-09 03:06:45,341 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-09 03:06:45,342 __main__ INFO ESS bulk (min)      :   960.63  (target: > 400)  [PASS]
+2026-04-09 03:06:45,342 __main__ INFO ESS tail (min)      :  1765.28  (target: > 400)  [PASS]
+2026-04-09 03:06:45,342 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:06:45,349 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:06:45,349 __main__ INFO beta_sigma_hq = -0.1183
+2026-04-09 03:06:45,349 __main__ INFO 95% CI: [-0.1630, -0.0742]
+2026-04-09 03:06:45,349 __main__ INFO P(beta > 0) = 0.0%
+2026-04-09 03:06:45,350 __main__ INFO Interpretation: Higher-HQ individuals have LESS variable responses
+2026-04-09 03:06:45,350 __main__ INFO Evidence: CREDIBLE negative effect (challenges frequentist r=+.28)
+2026-04-09 03:06:45,350 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:06:45,350 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:06:45,350 __main__ INFO |4.5|           0.155           0.123                0.79x       0.0%
+2026-04-09 03:06:45,350 __main__ INFO |7.5|           0.162           0.128                0.79x       0.0%
+2026-04-09 03:06:45,350 __main__ INFO |15|            0.226           0.178                0.79x       0.0%
+2026-04-09 03:06:45,357 __main__ INFO Saved HQ-variance results for egress_magnitude
+2026-04-09 03:06:45,705 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:06:45,935 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:06:47,327 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:06:47,330 __main__ INFO CONDITION: Temporal Delay (frames) - CONFIDENCE (Normal likelihood)
+2026-04-09 03:06:47,331 __main__ INFO Preparing data...
+2026-04-09 03:06:47,394 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:06:47,401 __main__ INFO Trials: 1133, Participants: 120, Levels: 5
+2026-04-09 03:06:47,402 __main__ INFO Covariates enabled: ['ball_B_speed_z']
+2026-04-09 03:06:47,402 __main__ INFO Observed variance structure (confidence):
+2026-04-09 03:06:47,403 __main__ INFO 1 frame: Mean = 0.8763, SD = 0.2172, N = 221
+2026-04-09 03:06:47,404 __main__ INFO 2 frames: Mean = 0.8995, SD = 0.1660, N = 229
+2026-04-09 03:06:47,405 __main__ INFO 3 frames: Mean = 0.8870, SD = 0.2063, N = 228
+2026-04-09 03:06:47,406 __main__ INFO 4 frames: Mean = 0.8283, SD = 0.2854, N = 229
+2026-04-09 03:06:47,407 __main__ INFO 5 frames: Mean = 0.8403, SD = 0.2573, N = 226
+2026-04-09 03:06:47,407 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-09 03:06:47,459 __main__ INFO Sampling posterior...
+2026-04-09 03:07:01,822 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:07:01,823 __main__ INFO Overall: PASS
+2026-04-09 03:07:01,823 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:07:01,823 __main__ INFO ESS bulk (min)      :  1985.12  (target: > 400)  [PASS]
+2026-04-09 03:07:01,823 __main__ INFO ESS tail (min)      :  3332.24  (target: > 400)  [PASS]
+2026-04-09 03:07:01,823 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:07:01,829 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-09 03:07:01,830 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:07:01,830 __main__ INFO 1 frame         +0.0251     [-0.0082, +0.0577]   93.1%
+2026-04-09 03:07:01,830 __main__ INFO 2 frames        +0.0186     [-0.0111, +0.0477]   89.6%
+2026-04-09 03:07:01,830 __main__ INFO 3 frames        +0.0214     [-0.0100, +0.0529]   90.4%
+2026-04-09 03:07:01,830 __main__ INFO 4 frames        +0.0444     [+0.0081, +0.0812]   99.1% *
+2026-04-09 03:07:01,831 __main__ INFO 5 frames        +0.0308     [-0.0051, +0.0654]   95.6% *
+2026-04-09 03:07:01,832 __main__ INFO COVARIATE EFFECTS (Confidence)
+2026-04-09 03:07:01,832 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:07:01,832 __main__ INFO ball_B_speed_z            -0.0001 [-0.0249, +0.0243] 49.2%
+2026-04-09 03:07:01,835 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_temporal.csv
+2026-04-09 03:07:01,835 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:07:01,835 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:07:01,835 __main__ INFO 1 frame                0.100          93.1%          Yes
+2026-04-09 03:07:01,835 __main__ INFO 2 frames               0.150          89.6%          Yes
+2026-04-09 03:07:01,835 __main__ INFO 3 frames               0.080          90.4%          Yes
+2026-04-09 03:07:01,835 __main__ INFO 4 frames               0.120          99.1%           NO
+2026-04-09 03:07:01,836 __main__ INFO 5 frames               0.090          95.6%           NO
+2026-04-09 03:07:01,849 __main__ INFO Saved confidence results for temporal
+2026-04-09 03:07:03,229 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/bayesian_confidence_summary.png
+2026-04-09 03:07:04,252 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_confidence_scatter.png
+2026-04-09 03:07:04,560 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/bayesian_confidence_regression_panel.png
+2026-04-09 03:07:04,560 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Temporal Delay (frames)
+2026-04-09 03:07:04,561 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:07:04,611 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:07:22,838 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:07:22,839 __main__ INFO Overall: PASS
+2026-04-09 03:07:22,839 __main__ INFO R-hat (max)         :     1.01  (target: < 1.05)  [PASS]
+2026-04-09 03:07:22,839 __main__ INFO ESS bulk (min)      :  1705.85  (target: > 400)  [PASS]
+2026-04-09 03:07:22,839 __main__ INFO ESS tail (min)      :  2953.46  (target: > 400)  [PASS]
+2026-04-09 03:07:22,839 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:07:22,850 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:07:22,851 __main__ INFO beta_sigma_hq = -0.1367
+2026-04-09 03:07:22,851 __main__ INFO 95% CI: [-0.1872, -0.0857]
+2026-04-09 03:07:22,851 __main__ INFO P(beta > 0) = 0.0%
+2026-04-09 03:07:22,851 __main__ INFO Interpretation: Higher-HQ individuals have LESS variable responses
+2026-04-09 03:07:22,851 __main__ INFO Evidence: CREDIBLE negative effect (challenges frequentist r=+.28)
+2026-04-09 03:07:22,851 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:07:22,851 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:07:22,851 __main__ INFO 1 frame         0.201           0.153                0.76x       0.0%
+2026-04-09 03:07:22,851 __main__ INFO 2 frames        0.133           0.101                0.76x       0.0%
+2026-04-09 03:07:22,851 __main__ INFO 3 frames        0.172           0.131                0.76x       0.0%
+2026-04-09 03:07:22,852 __main__ INFO 4 frames        0.237           0.180                0.76x       0.0%
+2026-04-09 03:07:22,852 __main__ INFO 5 frames        0.208           0.158                0.76x       0.0%
+2026-04-09 03:07:22,859 __main__ INFO Saved HQ-variance results for temporal
+2026-04-09 03:07:23,195 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:07:23,447 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:07:25,022 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:07:25,026 __main__ INFO CONDITION: Overlap Ratio - CONFIDENCE (Normal likelihood)
+2026-04-09 03:07:25,026 __main__ INFO Preparing data...
+2026-04-09 03:07:25,092 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.956
+2026-04-09 03:07:25,098 __main__ INFO Trials: 897, Participants: 120, Levels: 4
+2026-04-09 03:07:25,098 __main__ INFO Covariates enabled: ['ball_B_speed_z']
+2026-04-09 03:07:25,099 __main__ INFO Observed variance structure (confidence):
+2026-04-09 03:07:25,100 __main__ INFO 0.75: Mean = 0.9002, SD = 0.1914, N = 223
+2026-04-09 03:07:25,100 __main__ INFO 0.90: Mean = 0.8863, SD = 0.2081, N = 218
+2026-04-09 03:07:25,101 __main__ INFO 1.10: Mean = 0.8725, SD = 0.2269, N = 227
+2026-04-09 03:07:25,102 __main__ INFO 1.25: Mean = 0.8964, SD = 0.1931, N = 229
+2026-04-09 03:07:25,102 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-09 03:07:25,147 __main__ INFO Sampling posterior...
+2026-04-09 03:07:36,961 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:07:36,961 __main__ INFO Overall: PASS
+2026-04-09 03:07:36,962 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:07:36,962 __main__ INFO ESS bulk (min)      :  2941.31  (target: > 400)  [PASS]
+2026-04-09 03:07:36,962 __main__ INFO ESS tail (min)      :  4667.36  (target: > 400)  [PASS]
+2026-04-09 03:07:36,962 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:07:36,967 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-09 03:07:36,967 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:07:36,967 __main__ INFO 0.75            +0.0102     [-0.0191, +0.0405]   74.7%
+2026-04-09 03:07:36,967 __main__ INFO 0.90            +0.0352     [+0.0038, +0.0668]   98.5% *
+2026-04-09 03:07:36,968 __main__ INFO 1.10            +0.0192     [-0.0123, +0.0513]   87.9%
+2026-04-09 03:07:36,968 __main__ INFO 1.25            +0.0244     [-0.0043, +0.0527]   95.2% *
+2026-04-09 03:07:36,969 __main__ INFO COVARIATE EFFECTS (Confidence)
+2026-04-09 03:07:36,969 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:07:36,969 __main__ INFO ball_B_speed_z            -0.0055 [-0.0318, +0.0211] 33.4%
+2026-04-09 03:07:36,972 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_overlap.csv
+2026-04-09 03:07:36,972 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:07:36,972 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:07:36,972 __main__ INFO 0.75                   0.200          74.7%          Yes
+2026-04-09 03:07:36,972 __main__ INFO 0.90                  0.034*          98.5%          Yes
+2026-04-09 03:07:36,972 __main__ INFO 1.10                   0.150          87.9%          Yes
+2026-04-09 03:07:36,972 __main__ INFO 1.25                   0.100          95.2%           NO
+2026-04-09 03:07:36,986 __main__ INFO Saved confidence results for overlap
+2026-04-09 03:07:38,229 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/bayesian_confidence_summary.png
+2026-04-09 03:07:39,041 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_confidence_scatter.png
+2026-04-09 03:07:39,331 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/bayesian_confidence_regression_panel.png
+2026-04-09 03:07:39,331 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Overlap Ratio
+2026-04-09 03:07:39,331 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:07:39,376 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:07:54,315 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:07:54,315 __main__ INFO Overall: PASS
+2026-04-09 03:07:54,315 __main__ INFO R-hat (max)         :     1.00  (target: < 1.05)  [PASS]
+2026-04-09 03:07:54,315 __main__ INFO ESS bulk (min)      :  2159.17  (target: > 400)  [PASS]
+2026-04-09 03:07:54,315 __main__ INFO ESS tail (min)      :  3776.48  (target: > 400)  [PASS]
+2026-04-09 03:07:54,315 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:07:54,324 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:07:54,324 __main__ INFO beta_sigma_hq = -0.1356
+2026-04-09 03:07:54,325 __main__ INFO 95% CI: [-0.1919, -0.0789]
+2026-04-09 03:07:54,325 __main__ INFO P(beta > 0) = 0.0%
+2026-04-09 03:07:54,325 __main__ INFO Interpretation: Higher-HQ individuals have LESS variable responses
+2026-04-09 03:07:54,325 __main__ INFO Evidence: CREDIBLE negative effect (challenges frequentist r=+.28)
+2026-04-09 03:07:54,325 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:07:54,325 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:07:54,325 __main__ INFO 0.75            0.169           0.129                0.76x       0.0%
+2026-04-09 03:07:54,325 __main__ INFO 0.90            0.177           0.135                0.76x       0.0%
+2026-04-09 03:07:54,325 __main__ INFO 1.10            0.200           0.153                0.76x       0.0%
+2026-04-09 03:07:54,325 __main__ INFO 1.25            0.138           0.105                0.76x       0.0%
+2026-04-09 03:07:54,332 __main__ INFO Saved HQ-variance results for overlap
+2026-04-09 03:07:54,662 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:07:54,891 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:07:56,460 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:07:56,461 __main__ INFO CONDITION: Mass Ratio - CONFIDENCE (Normal likelihood)
+2026-04-09 03:07:56,462 __main__ INFO Preparing data...
+2026-04-09 03:07:56,516 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.960
+2026-04-09 03:07:56,523 __main__ INFO Trials: 1240, Participants: 119, Levels: 3
+2026-04-09 03:07:56,523 __main__ INFO Covariates enabled: ['ball_B_speed_z']
+2026-04-09 03:07:56,523 __main__ INFO Observed variance structure (confidence):
+2026-04-09 03:07:56,525 __main__ INFO Light (0.6): Mean = 0.5042, SD = 0.4025, N = 336
+2026-04-09 03:07:56,527 __main__ INFO Balanced (1.0): Mean = 0.5813, SD = 0.3937, N = 457
+2026-04-09 03:07:56,528 __main__ INFO Heavy (1.4): Mean = 0.5625, SD = 0.3959, N = 447
+2026-04-09 03:07:56,528 __main__ INFO Building heteroscedastic Normal model (confidence)...
+2026-04-09 03:07:56,571 __main__ INFO Sampling posterior...
+2026-04-09 03:08:09,546 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:08:09,546 __main__ INFO Overall: ISSUES DETECTED
+2026-04-09 03:08:09,546 __main__ INFO R-hat (max)         :     1.01  (target: < 1.01)  [FAIL]
+2026-04-09 03:08:09,546 __main__ INFO ESS bulk (min)      :  1093.02  (target: > 400)  [PASS]
+2026-04-09 03:08:09,546 __main__ INFO ESS tail (min)      :  2131.92  (target: > 400)  [PASS]
+2026-04-09 03:08:09,546 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:08:09,546 __main__ WARNING Some diagnostics failed.
+2026-04-09 03:08:09,551 __main__ INFO SIMPLE SLOPES: HQ Effect on Confidence at Each Level (Normal)
+2026-04-09 03:08:09,551 __main__ INFO Level                 Mean                    95% CI     P(b>0)
+2026-04-09 03:08:09,552 __main__ INFO Light (0.6)     -0.0277     [-0.0858, +0.0289]   16.9%
+2026-04-09 03:08:09,552 __main__ INFO Balanced (1.0)  -0.0301     [-0.0886, +0.0284]   15.4%
+2026-04-09 03:08:09,552 __main__ INFO Heavy (1.4)     -0.0057     [-0.0627, +0.0503]   42.3%
+2026-04-09 03:08:09,553 __main__ INFO COVARIATE EFFECTS (Confidence)
+2026-04-09 03:08:09,553 __main__ INFO Covariate                       Mean                    95% CI     P(b>0)
+2026-04-09 03:08:09,553 __main__ INFO ball_B_speed_z            +0.0027 [-0.0203, +0.0252] 59.4%
+2026-04-09 03:08:09,563 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_covariates_mass_size.csv
+2026-04-09 03:08:09,563 __main__ INFO COMPARISON WITH OLS
+2026-04-09 03:08:09,564 __main__ INFO Level                  OLS p    Bayes P(b>0)     Agree?
+2026-04-09 03:08:09,564 __main__ INFO Light (0.6)            0.500          16.9%          Yes
+2026-04-09 03:08:09,564 __main__ INFO Balanced (1.0)         0.300          15.4%          Yes
+2026-04-09 03:08:09,564 __main__ INFO Heavy (1.4)            0.400          42.3%          Yes
+2026-04-09 03:08:09,580 __main__ INFO Saved confidence results for mass_size
+2026-04-09 03:08:10,701 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/bayesian_confidence_summary.png
+2026-04-09 03:08:11,289 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_confidence_scatter.png
+2026-04-09 03:08:11,563 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/bayesian_confidence_regression_panel.png
+2026-04-09 03:08:11,563 __main__ INFO HQ-DEPENDENT VARIANCE MODEL: Mass Ratio
+2026-04-09 03:08:11,563 __main__ INFO Building HQ-dependent variance model...
+2026-04-09 03:08:11,600 __main__ INFO Sampling posterior (attempt 1)...
+2026-04-09 03:08:26,182 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:08:26,183 __main__ INFO Overall: PASS
+2026-04-09 03:08:26,183 __main__ INFO R-hat (max)         :     1.01  (target: < 1.05)  [PASS]
+2026-04-09 03:08:26,183 __main__ INFO ESS bulk (min)      :   925.78  (target: > 400)  [PASS]
+2026-04-09 03:08:26,183 __main__ INFO ESS tail (min)      :  1694.68  (target: > 400)  [PASS]
+2026-04-09 03:08:26,183 __main__ INFO Divergences         :     0.00  (target: <= 10)  [PASS]
+2026-04-09 03:08:26,190 __main__ INFO KEY RESULT: HQ Effect on Response VARIANCE
+2026-04-09 03:08:26,190 __main__ INFO beta_sigma_hq = +0.0422
+2026-04-09 03:08:26,190 __main__ INFO 95% CI: [+0.0047, +0.0803]
+2026-04-09 03:08:26,190 __main__ INFO P(beta > 0) = 98.7%
+2026-04-09 03:08:26,190 __main__ INFO Interpretation: Higher-HQ individuals have MORE variable responses
+2026-04-09 03:08:26,190 __main__ INFO Evidence: CREDIBLE positive effect (confirms frequentist r=+.28)
+2026-04-09 03:08:26,191 __main__ INFO SIGMA AT LOW vs HIGH HQ BY LEVEL
+2026-04-09 03:08:26,191 __main__ INFO Level           HQ -1 SD        HQ +1 SD             Ratio      P(>1)
+2026-04-09 03:08:26,191 __main__ INFO Light (0.6)     0.224           0.244                1.09x    98.7% *
+2026-04-09 03:08:26,191 __main__ INFO Balanced (1.0)  0.267           0.291                1.09x    98.7% *
+2026-04-09 03:08:26,191 __main__ INFO Heavy (1.4)     0.209           0.228                1.09x    98.7% *
+2026-04-09 03:08:26,200 __main__ INFO Saved HQ-variance results for mass_size
+2026-04-09 03:08:26,539 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_variance_posterior.png
+2026-04-09 03:08:26,777 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_variance_sigma_by_hq.png
+2026-04-09 03:08:28,259 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hq_variance_trace.png
+2026-04-09 03:08:28,263 __main__ INFO FINAL SUMMARY: ALL CONDITIONS - CONFIDENCE (Normal)
+2026-04-09 03:08:28,266 __main__ INFO Condition            Level                OLS p    Bayes P(b>0)    Agree
+2026-04-09 03:08:28,266 __main__ INFO egress_magnitude     |4.5|               0.044*           92.3%     DIFF
+2026-04-09 03:08:28,266 __main__ INFO egress_magnitude     |7.5|               0.020*          98.6%*      Yes
+2026-04-09 03:08:28,266 __main__ INFO egress_magnitude     |15|                 0.168           84.6%      Yes
+2026-04-09 03:08:28,266 __main__ INFO temporal             1 frame              0.100           93.1%      Yes
+2026-04-09 03:08:28,267 __main__ INFO temporal             2 frames             0.150           89.6%      Yes
+2026-04-09 03:08:28,267 __main__ INFO temporal             3 frames             0.080           90.4%      Yes
+2026-04-09 03:08:28,267 __main__ INFO temporal             4 frames             0.120          99.1%*     DIFF
+2026-04-09 03:08:28,267 __main__ INFO temporal             5 frames             0.090          95.6%*     DIFF
+2026-04-09 03:08:28,267 __main__ INFO overlap              0.75                 0.200           74.7%      Yes
+2026-04-09 03:08:28,267 __main__ INFO overlap              0.90                0.034*          98.5%*      Yes
+2026-04-09 03:08:28,267 __main__ INFO overlap              1.10                 0.150           87.9%      Yes
+2026-04-09 03:08:28,268 __main__ INFO overlap              1.25                 0.100          95.2%*     DIFF
+2026-04-09 03:08:28,268 __main__ INFO mass_size            Light (0.6)          0.500           16.9%      Yes
+2026-04-09 03:08:28,268 __main__ INFO mass_size            Balanced (1.0)       0.300           15.4%      Yes
+2026-04-09 03:08:28,268 __main__ INFO mass_size            Heavy (1.4)          0.400           42.3%      Yes
+2026-04-09 03:08:28,271 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_confidence_all_conditions_summary.csv
+2026-04-09 03:08:28,271 __main__ INFO HQ-DEPENDENT VARIANCE SUMMARY
+2026-04-09 03:08:28,271 __main__ INFO Condition              beta_sigma_hq                    95% CI      P(>0)   Credible
+2026-04-09 03:08:28,271 __main__ INFO egress_magnitude     -0.1183 [-0.163, -0.074]       0.0%        YES
+2026-04-09 03:08:28,271 __main__ INFO temporal             -0.1367 [-0.187, -0.086]       0.0%        YES
+2026-04-09 03:08:28,271 __main__ INFO overlap              -0.1356 [-0.192, -0.079]       0.0%        YES
+2026-04-09 03:08:28,271 __main__ INFO mass_size            +0.0422 [+0.005, +0.080]      98.7%        YES
+2026-04-09 03:08:28,271 __main__ INFO INTERPRETATION
+2026-04-09 03:08:28,271 __main__ INFO 1/4 conditions show CREDIBLE positive HQ-variance relationship
+2026-04-09 03:08:28,271 __main__ INFO -> High-HQ individuals have MORE variable responses (confirms frequentist r=+.28)
+2026-04-09 03:08:28,271 __main__ INFO Done!
+2026-04-09 03:08:28,292 __main__ INFO CROSS-CONDITION FOREST PLOT
+Forest plot data loaded:
+  HQ->Error: 23 rows
+  HQ->Confidence: 23 rows
+  Error x HQ->Confidence: 15 rows
+Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/bayesian_forest_plot_all_analyses.png
+Completed: Thu Apr  9 03:08:35 AM AEST 2026
+
+=== Step 2: S06_02 - Bayesian Metacognition ===
+Started: Thu Apr  9 03:08:35 AM AEST 2026
+2026-04-09 03:08:38,449 __main__ INFO 12.6 BAYESIAN METACOGNITION (Hierarchical Mode)
+2026-04-09 03:08:38,449 __main__ INFO Model: confidence ~ error_z * HQ_z + (level-specific offsets) + (1|participant)
+2026-04-09 03:08:38,449 __main__ INFO Key innovation: Partial pooling across levels via hierarchical priors
+2026-04-09 03:08:38,449 __main__ INFO HQ VARIANT: perceptual_composite (sensitivity analysis)
+2026-04-09 03:08:38,449 __main__ INFO Sampling: 2000 draws, 2000 tune, 4 chains
+2026-04-09 03:08:38,449 __main__ INFO Loading data...
+2026-04-09 03:08:39,634 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-09 03:08:39,635 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - HIERARCHICAL METACOGNITION
+2026-04-09 03:08:39,635 __main__ INFO Model: confidence ~ error_z * HQ_z + (level-specific offsets) + (1|participant)
+2026-04-09 03:08:39,635 __main__ INFO Preparing data...
+2026-04-09 03:08:39,689 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:08:39,698 __main__ INFO Total trials: 1794, Participants: 120, Levels: 3
+2026-04-09 03:08:39,698 __main__ INFO Observed data structure per level:
+2026-04-09 03:08:39,699 __main__ INFO |4.5|: N=683, n_part=120, error_SD=0.0554, conf_mean=0.8936, conf_SD=0.1920
+2026-04-09 03:08:39,701 __main__ INFO |7.5|: N=668, n_part=120, error_SD=0.0716, conf_mean=0.8751, conf_SD=0.2126
+2026-04-09 03:08:39,702 __main__ INFO |15|: N=443, n_part=119, error_SD=0.0773, conf_mean=0.8549, conf_SD=0.2397
+2026-04-09 03:08:39,702 __main__ INFO Building hierarchical metacognition model...
+2026-04-09 03:08:39,785 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:10:03,297 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:10:03,298 __main__ INFO Overall: ISSUES DETECTED
+2026-04-09 03:10:03,298 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:10:03,298 __main__ INFO ESS bulk (min)      :  1352.15  (target: > 400)  [PASS]
+2026-04-09 03:10:03,298 __main__ INFO ESS tail (min)      :  2245.02  (target: > 400)  [PASS]
+2026-04-09 03:10:03,298 __main__ INFO Divergences         :     2.00  (target: = 0)  [FAIL]
+2026-04-09 03:10:03,311 __main__ INFO GLOBAL PARAMETER ESTIMATES
+2026-04-09 03:10:03,311 __main__ INFO beta_error               : mean=-0.0076, 95% CI=[-0.0286, +0.0131], P(b>0)=13.7%
+2026-04-09 03:10:03,311 __main__ INFO beta_hq                  : mean=+0.0221, 95% CI=[-0.0130, +0.0555], P(b>0)=91.6%
+2026-04-09 03:10:03,311 __main__ INFO beta_error_hq            : mean=+0.0038, 95% CI=[-0.0126, +0.0204], P(b>0)=77.8%
+2026-04-09 03:10:03,311 __main__ INFO sigma_level_error_hq     : mean=+0.0091, 95% CI=[+0.0002, +0.0429], P(b>0)=100.0%
+2026-04-09 03:10:03,311 __main__ INFO sigma_level_error        : mean=+0.0119, 95% CI=[+0.0003, +0.0497], P(b>0)=100.0%
+2026-04-09 03:10:03,311 __main__ INFO LEVEL-SPECIFIC Error x HQ INTERACTION (Total = global + offset)
+2026-04-09 03:10:03,311 __main__ INFO Level             Total Mean                         95% CI        P(>0)   Credible
+2026-04-09 03:10:03,311 __main__ INFO |4.5|           +0.0048 [-0.0028, +0.0129]        88.9%         no
+2026-04-09 03:10:03,311 __main__ INFO |7.5|           +0.0035 [-0.0044, +0.0113]        81.4%         no
+2026-04-09 03:10:03,311 __main__ INFO |15|            +0.0025 [-0.0094, +0.0131]        70.2%         no
+2026-04-09 03:10:03,311 __main__ INFO LEVEL-SPECIFIC ERROR -> CONFIDENCE SLOPE (Total = beta_error + beta_error_level[j])
+2026-04-09 03:10:03,311 __main__ INFO Level             Total Mean                         95% CI        P(<0)   Credible
+2026-04-09 03:10:03,311 __main__ INFO |4.5|           -0.0085 [-0.0191, +0.0016]      95.4% *        YES
+2026-04-09 03:10:03,311 __main__ INFO |7.5|           -0.0050 [-0.0148, +0.0058]        82.8%         no
+2026-04-09 03:10:03,311 __main__ INFO |15|            -0.0104 [-0.0269, +0.0033]        93.3%         no
+2026-04-09 03:10:03,312 __main__ INFO [INFO] Per-level estimates not found - skipping shrinkage comparison
+2026-04-09 03:10:03,312 __main__ INFO Run with --per-level first to enable shrinkage comparison.
+2026-04-09 03:10:03,328 __main__ INFO Saved error slopes: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_hierarchical_metacog_error_slopes_egress_magnitude.csv
+2026-04-09 03:10:03,337 __main__ INFO Saved hierarchical results for egress_magnitude
+2026-04-09 03:10:03,567 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hierarchical_metacog_forest.png
+2026-04-09 03:10:04,757 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hierarchical_metacog_trace.png
+2026-04-09 03:10:05,571 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/hierarchical_metacog_regression_panel.png
+2026-04-09 03:10:05,572 __main__ INFO CONDITION: Temporal Delay (frames) - HIERARCHICAL METACOGNITION
+2026-04-09 03:10:05,572 __main__ INFO Model: confidence ~ error_z * HQ_z + (level-specific offsets) + (1|participant)
+2026-04-09 03:10:05,572 __main__ INFO Preparing data...
+2026-04-09 03:10:05,645 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:10:05,654 __main__ INFO Total trials: 1133, Participants: 120, Levels: 5
+2026-04-09 03:10:05,655 __main__ INFO Observed data structure per level:
+2026-04-09 03:10:05,656 __main__ INFO 1 frame: N=221, n_part=119, error_SD=0.0599, conf_mean=0.8763, conf_SD=0.2172
+2026-04-09 03:10:05,657 __main__ INFO 2 frames: N=229, n_part=118, error_SD=0.0456, conf_mean=0.8995, conf_SD=0.1660
+2026-04-09 03:10:05,658 __main__ INFO 3 frames: N=228, n_part=118, error_SD=0.0371, conf_mean=0.8870, conf_SD=0.2063
+2026-04-09 03:10:05,659 __main__ INFO 4 frames: N=229, n_part=116, error_SD=0.0383, conf_mean=0.8283, conf_SD=0.2854
+2026-04-09 03:10:05,660 __main__ INFO 5 frames: N=226, n_part=118, error_SD=0.0625, conf_mean=0.8403, conf_SD=0.2573
+2026-04-09 03:10:05,661 __main__ INFO Building hierarchical metacognition model...
+2026-04-09 03:10:05,736 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:10:55,034 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:10:55,034 __main__ INFO Overall: PASS
+2026-04-09 03:10:55,034 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:10:55,034 __main__ INFO ESS bulk (min)      :  1581.86  (target: > 400)  [PASS]
+2026-04-09 03:10:55,034 __main__ INFO ESS tail (min)      :  2185.00  (target: > 400)  [PASS]
+2026-04-09 03:10:55,034 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:10:55,051 __main__ INFO GLOBAL PARAMETER ESTIMATES
+2026-04-09 03:10:55,052 __main__ INFO beta_error               : mean=-0.0059, 95% CI=[-0.0348, +0.0224], P(b>0)=31.4%
+2026-04-09 03:10:55,052 __main__ INFO beta_hq                  : mean=+0.0267, 95% CI=[-0.0026, +0.0559], P(b>0)=96.5%
+2026-04-09 03:10:55,052 __main__ INFO beta_error_hq            : mean=-0.0005, 95% CI=[-0.0132, +0.0128], P(b>0)=45.8%
+2026-04-09 03:10:55,052 __main__ INFO sigma_level_error_hq     : mean=+0.0079, 95% CI=[+0.0002, +0.0284], P(b>0)=100.0%
+2026-04-09 03:10:55,052 __main__ INFO sigma_level_error        : mean=+0.0243, 95% CI=[+0.0050, +0.0587], P(b>0)=100.0%
+2026-04-09 03:10:55,052 __main__ INFO LEVEL-SPECIFIC Error x HQ INTERACTION (Total = global + offset)
+2026-04-09 03:10:55,052 __main__ INFO Level             Total Mean                         95% CI        P(>0)   Credible
+2026-04-09 03:10:55,052 __main__ INFO 1 frame         +0.0045 [-0.0100, +0.0253]        66.2%         no
+2026-04-09 03:10:55,052 __main__ INFO 2 frames        -0.0009 [-0.0125, +0.0106]        44.4%         no
+2026-04-09 03:10:55,052 __main__ INFO 3 frames        -0.0004 [-0.0124, +0.0123]        46.6%         no
+2026-04-09 03:10:55,052 __main__ INFO 4 frames        -0.0029 [-0.0195, +0.0110]        35.8%         no
+2026-04-09 03:10:55,052 __main__ INFO 5 frames        -0.0022 [-0.0177, +0.0115]        38.4%         no
+2026-04-09 03:10:55,052 __main__ INFO LEVEL-SPECIFIC ERROR -> CONFIDENCE SLOPE (Total = beta_error + beta_error_level[j])
+2026-04-09 03:10:55,052 __main__ INFO Level             Total Mean                         95% CI        P(<0)   Credible
+2026-04-09 03:10:55,052 __main__ INFO 1 frame         -0.0309 [-0.0582, -0.0038]      98.8% *        YES
+2026-04-09 03:10:55,052 __main__ INFO 2 frames        -0.0028 [-0.0205, +0.0155]        62.1%         no
+2026-04-09 03:10:55,052 __main__ INFO 3 frames        +0.0130 [-0.0094, +0.0358]        13.3%         no
+2026-04-09 03:10:55,052 __main__ INFO 4 frames        -0.0050 [-0.0314, +0.0214]        65.5%         no
+2026-04-09 03:10:55,052 __main__ INFO 5 frames        -0.0031 [-0.0261, +0.0206]        60.8%         no
+2026-04-09 03:10:55,053 __main__ INFO [INFO] Per-level estimates not found - skipping shrinkage comparison
+2026-04-09 03:10:55,053 __main__ INFO Run with --per-level first to enable shrinkage comparison.
+2026-04-09 03:10:55,062 __main__ INFO Saved error slopes: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_hierarchical_metacog_error_slopes_temporal.csv
+2026-04-09 03:10:55,071 __main__ INFO Saved hierarchical results for temporal
+2026-04-09 03:10:55,285 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hierarchical_metacog_forest.png
+2026-04-09 03:10:56,321 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hierarchical_metacog_trace.png
+2026-04-09 03:10:57,444 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/hierarchical_metacog_regression_panel.png
+2026-04-09 03:10:57,445 __main__ INFO CONDITION: Overlap Ratio - HIERARCHICAL METACOGNITION
+2026-04-09 03:10:57,446 __main__ INFO Model: confidence ~ error_z * HQ_z + (level-specific offsets) + (1|participant)
+2026-04-09 03:10:57,446 __main__ INFO Preparing data...
+2026-04-09 03:10:57,525 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.956
+2026-04-09 03:10:57,534 __main__ INFO Total trials: 897, Participants: 120, Levels: 4
+2026-04-09 03:10:57,535 __main__ INFO Observed data structure per level:
+2026-04-09 03:10:57,536 __main__ INFO 0.75: N=223, n_part=118, error_SD=0.0519, conf_mean=0.9002, conf_SD=0.1914
+2026-04-09 03:10:57,537 __main__ INFO 0.90: N=218, n_part=119, error_SD=0.0431, conf_mean=0.8863, conf_SD=0.2081
+2026-04-09 03:10:57,538 __main__ INFO 1.10: N=227, n_part=118, error_SD=0.0366, conf_mean=0.8725, conf_SD=0.2269
+2026-04-09 03:10:57,539 __main__ INFO 1.25: N=229, n_part=120, error_SD=0.0431, conf_mean=0.8964, conf_SD=0.1931
+2026-04-09 03:10:57,539 __main__ INFO Building hierarchical metacognition model...
+2026-04-09 03:10:57,893 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:11:35,684 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:11:35,684 __main__ INFO Overall: ISSUES DETECTED
+2026-04-09 03:11:35,684 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:11:35,684 __main__ INFO ESS bulk (min)      :  1327.78  (target: > 400)  [PASS]
+2026-04-09 03:11:35,684 __main__ INFO ESS tail (min)      :  1954.90  (target: > 400)  [PASS]
+2026-04-09 03:11:35,684 __main__ INFO Divergences         :     5.00  (target: = 0)  [FAIL]
+2026-04-09 03:11:35,698 __main__ INFO GLOBAL PARAMETER ESTIMATES
+2026-04-09 03:11:35,698 __main__ INFO beta_error               : mean=-0.0007, 95% CI=[-0.0250, +0.0234], P(b>0)=47.8%
+2026-04-09 03:11:35,698 __main__ INFO beta_hq                  : mean=+0.0243, 95% CI=[-0.0065, +0.0544], P(b>0)=94.1%
+2026-04-09 03:11:35,698 __main__ INFO beta_error_hq            : mean=-0.0052, 95% CI=[-0.0213, +0.0104], P(b>0)=21.9%
+2026-04-09 03:11:35,699 __main__ INFO sigma_level_error_hq     : mean=+0.0092, 95% CI=[+0.0002, +0.0367], P(b>0)=100.0%
+2026-04-09 03:11:35,699 __main__ INFO sigma_level_error        : mean=+0.0154, 95% CI=[+0.0006, +0.0501], P(b>0)=100.0%
+2026-04-09 03:11:35,699 __main__ INFO LEVEL-SPECIFIC Error x HQ INTERACTION (Total = global + offset)
+2026-04-09 03:11:35,699 __main__ INFO Level             Total Mean                         95% CI        P(>0)   Credible
+2026-04-09 03:11:35,699 __main__ INFO 0.75            -0.0059 [-0.0204, +0.0077]        19.3%         no
+2026-04-09 03:11:35,699 __main__ INFO 0.90            -0.0051 [-0.0207, +0.0103]        23.3%         no
+2026-04-09 03:11:35,699 __main__ INFO 1.10            -0.0014 [-0.0145, +0.0140]        40.0%         no
+2026-04-09 03:11:35,699 __main__ INFO 1.25            -0.0075 [-0.0198, +0.0040]        10.5%         no
+2026-04-09 03:11:35,699 __main__ INFO LEVEL-SPECIFIC ERROR -> CONFIDENCE SLOPE (Total = beta_error + beta_error_level[j])
+2026-04-09 03:11:35,699 __main__ INFO Level             Total Mean                         95% CI        P(<0)   Credible
+2026-04-09 03:11:35,699 __main__ INFO 0.75            -0.0045 [-0.0242, +0.0135]        67.0%         no
+2026-04-09 03:11:35,699 __main__ INFO 0.90            -0.0025 [-0.0221, +0.0159]        59.5%         no
+2026-04-09 03:11:35,699 __main__ INFO 1.10            -0.0053 [-0.0276, +0.0138]        68.5%         no
+2026-04-09 03:11:35,699 __main__ INFO 1.25            +0.0088 [-0.0091, +0.0287]        18.4%         no
+2026-04-09 03:11:35,700 __main__ INFO [INFO] Per-level estimates not found - skipping shrinkage comparison
+2026-04-09 03:11:35,700 __main__ INFO Run with --per-level first to enable shrinkage comparison.
+2026-04-09 03:11:35,707 __main__ INFO Saved error slopes: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_hierarchical_metacog_error_slopes_overlap.csv
+2026-04-09 03:11:35,719 __main__ INFO Saved hierarchical results for overlap
+2026-04-09 03:11:35,930 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hierarchical_metacog_forest.png
+2026-04-09 03:11:36,933 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hierarchical_metacog_trace.png
+2026-04-09 03:11:37,897 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/hierarchical_metacog_regression_panel.png
+2026-04-09 03:11:37,898 __main__ INFO CONDITION: Mass Ratio - HIERARCHICAL METACOGNITION
+2026-04-09 03:11:37,898 __main__ INFO Model: confidence ~ error_z * HQ_z + (level-specific offsets) + (1|participant)
+2026-04-09 03:11:37,898 __main__ INFO Preparing data...
+2026-04-09 03:11:37,975 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.960
+2026-04-09 03:11:37,983 __main__ INFO Total trials: 1240, Participants: 119, Levels: 3
+2026-04-09 03:11:37,983 __main__ INFO Observed data structure per level:
+2026-04-09 03:11:37,985 __main__ INFO Light (0.6): N=336, n_part=118, error_SD=0.1007, conf_mean=0.5042, conf_SD=0.4025
+2026-04-09 03:11:37,986 __main__ INFO Balanced (1.0): N=457, n_part=119, error_SD=0.1217, conf_mean=0.5813, conf_SD=0.3937
+2026-04-09 03:11:37,987 __main__ INFO Heavy (1.4): N=447, n_part=118, error_SD=0.1378, conf_mean=0.5625, conf_SD=0.3959
+2026-04-09 03:11:37,987 __main__ INFO Building hierarchical metacognition model...
+2026-04-09 03:11:38,053 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:12:33,574 __main__ INFO MCMC DIAGNOSTICS
+2026-04-09 03:12:33,575 __main__ INFO Overall: PASS
+2026-04-09 03:12:33,575 __main__ INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:12:33,575 __main__ INFO ESS bulk (min)      :  1496.67  (target: > 400)  [PASS]
+2026-04-09 03:12:33,575 __main__ INFO ESS tail (min)      :  2912.32  (target: > 400)  [PASS]
+2026-04-09 03:12:33,575 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:12:33,587 __main__ INFO GLOBAL PARAMETER ESTIMATES
+2026-04-09 03:12:33,588 __main__ INFO beta_error               : mean=+0.0079, 95% CI=[-0.0271, +0.0410], P(b>0)=72.2%
+2026-04-09 03:12:33,588 __main__ INFO beta_hq                  : mean=-0.0202, 95% CI=[-0.0782, +0.0383], P(b>0)=24.8%
+2026-04-09 03:12:33,588 __main__ INFO beta_error_hq            : mean=-0.0022, 95% CI=[-0.0490, +0.0459], P(b>0)=45.3%
+2026-04-09 03:12:33,588 __main__ INFO sigma_level_error_hq     : mean=+0.0331, 95% CI=[+0.0073, +0.0829], P(b>0)=100.0%
+2026-04-09 03:12:33,588 __main__ INFO sigma_level_error        : mean=+0.0171, 95% CI=[+0.0005, +0.0646], P(b>0)=100.0%
+2026-04-09 03:12:33,588 __main__ INFO LEVEL-SPECIFIC Error x HQ INTERACTION (Total = global + offset)
+2026-04-09 03:12:33,588 __main__ INFO Level             Total Mean                         95% CI        P(>0)   Credible
+2026-04-09 03:12:33,588 __main__ INFO Light (0.6)     +0.0207 [-0.0037, +0.0450]      95.2% *        YES
+2026-04-09 03:12:33,588 __main__ INFO Balanced (1.0)  -0.0087 [-0.0354, +0.0167]        25.8%         no
+2026-04-09 03:12:33,588 __main__ INFO Heavy (1.4)     -0.0181 [-0.0415, +0.0053]         6.7%         no
+2026-04-09 03:12:33,588 __main__ INFO LEVEL-SPECIFIC ERROR -> CONFIDENCE SLOPE (Total = beta_error + beta_error_level[j])
+2026-04-09 03:12:33,588 __main__ INFO Level             Total Mean                         95% CI        P(<0)   Credible
+2026-04-09 03:12:33,588 __main__ INFO Light (0.6)     +0.0033 [-0.0243, +0.0292]        39.2%         no
+2026-04-09 03:12:33,588 __main__ INFO Balanced (1.0)  +0.0109 [-0.0145, +0.0375]        20.4%         no
+2026-04-09 03:12:33,588 __main__ INFO Heavy (1.4)     +0.0106 [-0.0129, +0.0345]        19.1%         no
+2026-04-09 03:12:33,589 __main__ INFO [INFO] Per-level estimates not found - skipping shrinkage comparison
+2026-04-09 03:12:33,589 __main__ INFO Run with --per-level first to enable shrinkage comparison.
+2026-04-09 03:12:33,596 __main__ INFO Saved error slopes: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_hierarchical_metacog_error_slopes_mass_size.csv
+2026-04-09 03:12:33,606 __main__ INFO Saved hierarchical results for mass_size
+2026-04-09 03:12:33,795 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hierarchical_metacog_forest.png
+2026-04-09 03:12:34,850 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hierarchical_metacog_trace.png
+2026-04-09 03:12:35,845 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/hierarchical_metacog_regression_panel.png
+2026-04-09 03:12:35,847 __main__ INFO FINAL SUMMARY: ALL CONDITIONS - HIERARCHICAL METACOGNITION
+2026-04-09 03:12:35,847 __main__ INFO Focal parameter: Total Error x HQ interaction per level
+2026-04-09 03:12:35,847 __main__ INFO egress_magnitude:
+2026-04-09 03:12:35,847 __main__ INFO Global Error x HQ: +0.0038 (P=77.8%)
+2026-04-09 03:12:35,847 __main__ INFO sigma_level_error_hq: 0.0091
+2026-04-09 03:12:35,847 __main__ INFO |4.5|: +0.0048 [P=88.9%] no
+2026-04-09 03:12:35,848 __main__ INFO |7.5|: +0.0035 [P=81.4%] no
+2026-04-09 03:12:35,848 __main__ INFO |15|: +0.0025 [P=70.2%] no
+2026-04-09 03:12:35,848 __main__ INFO temporal:
+2026-04-09 03:12:35,848 __main__ INFO Global Error x HQ: -0.0005 (P=45.8%)
+2026-04-09 03:12:35,848 __main__ INFO sigma_level_error_hq: 0.0079
+2026-04-09 03:12:35,848 __main__ INFO 1 frame: +0.0045 [P=66.2%] no
+2026-04-09 03:12:35,848 __main__ INFO 2 frames: -0.0009 [P=44.4%] no
+2026-04-09 03:12:35,848 __main__ INFO 3 frames: -0.0004 [P=46.6%] no
+2026-04-09 03:12:35,848 __main__ INFO 4 frames: -0.0029 [P=35.8%] no
+2026-04-09 03:12:35,848 __main__ INFO 5 frames: -0.0022 [P=38.4%] no
+2026-04-09 03:12:35,848 __main__ INFO overlap:
+2026-04-09 03:12:35,848 __main__ INFO Global Error x HQ: -0.0052 (P=21.9%)
+2026-04-09 03:12:35,848 __main__ INFO sigma_level_error_hq: 0.0092
+2026-04-09 03:12:35,848 __main__ INFO 0.75: -0.0059 [P=19.3%] no
+2026-04-09 03:12:35,848 __main__ INFO 0.90: -0.0051 [P=23.3%] no
+2026-04-09 03:12:35,848 __main__ INFO 1.10: -0.0014 [P=40.0%] no
+2026-04-09 03:12:35,848 __main__ INFO 1.25: -0.0075 [P=10.5%] no
+2026-04-09 03:12:35,848 __main__ INFO mass_size:
+2026-04-09 03:12:35,848 __main__ INFO Global Error x HQ: -0.0022 (P=45.3%)
+2026-04-09 03:12:35,848 __main__ INFO sigma_level_error_hq: 0.0331
+2026-04-09 03:12:35,848 __main__ INFO Light (0.6): +0.0207 [P=95.2%] YES
+2026-04-09 03:12:35,848 __main__ INFO Balanced (1.0): -0.0087 [P=25.8%] no
+2026-04-09 03:12:35,848 __main__ INFO Heavy (1.4): -0.0181 [P=6.7%] no
+2026-04-09 03:12:35,852 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_hierarchical_metacog_all_conditions_summary.csv
+2026-04-09 03:12:35,852 __main__ INFO Done!
+Completed: Thu Apr  9 03:12:37 AM AEST 2026
+
+=== Step 3: S06_03 - Bayesian Bivariate ===
+Started: Thu Apr  9 03:12:37 AM AEST 2026
+2026-04-09 03:12:40,782 __main__ INFO 12.7 BAYESIAN BIVARIATE: Joint Error-Confidence Model
+2026-04-09 03:12:40,782 __main__ INFO Model: [error_z, conf_norm] ~ MvNormal with correlation rho
+2026-04-09 03:12:40,782 __main__ INFO HQ VARIANT: perceptual_composite (sensitivity analysis)
+2026-04-09 03:12:40,783 __main__ INFO Sampling: 1000 draws, 1000 tune, 4 chains
+2026-04-09 03:12:40,783 __main__ INFO Loading data...
+2026-04-09 03:12:41,950 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-09 03:12:41,951 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - BIVARIATE (Error-Confidence Correlation)
+2026-04-09 03:12:41,951 __main__ INFO Preparing data...
+2026-04-09 03:12:42,005 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:12:42,013 __main__ INFO Total trials: 1794, Participants: 120, Levels: 3
+2026-04-09 03:12:42,013 __main__ INFO Observed data structure per level:
+2026-04-09 03:12:42,015 __main__ INFO |4.5|: N=683, n_part=120, error_SD=0.0554, conf_mean=0.8936, emp_corr=-0.046
+2026-04-09 03:12:42,017 __main__ INFO |7.5|: N=668, n_part=120, error_SD=0.0716, conf_mean=0.8751, emp_corr=-0.004
+2026-04-09 03:12:42,018 __main__ INFO |15|: N=443, n_part=119, error_SD=0.0773, conf_mean=0.8549, emp_corr=-0.015
+2026-04-09 03:12:42,018 __main__ INFO ============================================================
+2026-04-09 03:12:42,018 __main__ INFO Level 1/3: |4.5|
+2026-04-09 03:12:42,020 __main__ INFO Trials: 683, Participants: 120
+2026-04-09 03:12:42,021 __main__ INFO Empirical error-confidence correlation: -0.046
+2026-04-09 03:12:42,021 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:12:42,116 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:13:48,653 __main__ INFO [|4.5|] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:13:48,653 __main__ INFO R-hat (max)         :     1.14  (target: < 1.01)  [FAIL]
+2026-04-09 03:13:48,653 __main__ INFO ESS bulk (min)      :    27.52  (target: > 400)  [FAIL]
+2026-04-09 03:13:48,653 __main__ INFO ESS tail (min)      :    26.92  (target: > 400)  [FAIL]
+2026-04-09 03:13:48,653 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:13:48,653 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:15:54,214 __main__ INFO [|4.5|] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:15:54,215 __main__ INFO R-hat (max)         :     1.12  (target: < 1.01)  [FAIL]
+2026-04-09 03:15:54,215 __main__ INFO ESS bulk (min)      :    27.24  (target: > 400)  [FAIL]
+2026-04-09 03:15:54,215 __main__ INFO ESS tail (min)      :    15.93  (target: > 400)  [FAIL]
+2026-04-09 03:15:54,215 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:15:54,218 __main__ INFO Results for |4.5|:
+2026-04-09 03:15:54,218 __main__ INFO rho (error-conf corr): mean=-0.0141, 95% CI=[-0.0970, +0.0681], P(rho<0)=62.9%
+2026-04-09 03:15:54,218 __main__ INFO beta_e_hq      : mean=+0.0092, 95% CI=[-0.0702, +0.0876], P(b>0)=59.6%
+2026-04-09 03:15:54,218 __main__ INFO beta_c_hq      : mean=+0.0175, 95% CI=[-0.0090, +0.0433], P(b>0)=91.0%
+2026-04-09 03:15:54,218 __main__ INFO ============================================================
+2026-04-09 03:15:54,218 __main__ INFO Level 2/3: |7.5|
+2026-04-09 03:15:54,225 __main__ INFO Trials: 668, Participants: 120
+2026-04-09 03:15:54,225 __main__ INFO Empirical error-confidence correlation: -0.004
+2026-04-09 03:15:54,225 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:15:54,294 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:17:24,045 __main__ INFO [|7.5|] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:17:24,045 __main__ INFO R-hat (max)         :     1.27  (target: < 1.01)  [FAIL]
+2026-04-09 03:17:24,045 __main__ INFO ESS bulk (min)      :    11.56  (target: > 400)  [FAIL]
+2026-04-09 03:17:24,046 __main__ INFO ESS tail (min)      :    50.57  (target: > 400)  [FAIL]
+2026-04-09 03:17:24,046 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:17:24,046 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:19:47,516 __main__ INFO [|7.5|] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:19:47,516 __main__ INFO R-hat (max)         :     1.12  (target: < 1.01)  [FAIL]
+2026-04-09 03:19:47,516 __main__ INFO ESS bulk (min)      :    41.72  (target: > 400)  [FAIL]
+2026-04-09 03:19:47,516 __main__ INFO ESS tail (min)      :   106.37  (target: > 400)  [FAIL]
+2026-04-09 03:19:47,516 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:19:47,519 __main__ INFO Results for |7.5|:
+2026-04-09 03:19:47,519 __main__ INFO rho (error-conf corr): mean=-0.0159, 95% CI=[-0.0999, +0.0664], P(rho<0)=65.0%
+2026-04-09 03:19:47,519 __main__ INFO beta_e_hq      : mean=+0.0030, 95% CI=[-0.0724, +0.0767], P(b>0)=53.8%
+2026-04-09 03:19:47,519 __main__ INFO beta_c_hq      : mean=+0.0299, 95% CI=[-0.0008, +0.0594], P(b>0)=97.2% *
+2026-04-09 03:19:47,519 __main__ INFO ============================================================
+2026-04-09 03:19:47,519 __main__ INFO Level 3/3: |15|
+2026-04-09 03:19:47,524 __main__ INFO Trials: 443, Participants: 119
+2026-04-09 03:19:47,525 __main__ INFO Empirical error-confidence correlation: -0.015
+2026-04-09 03:19:47,525 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:19:47,599 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:20:34,199 __main__ INFO [|15|] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:20:34,200 __main__ INFO R-hat (max)         :     1.40  (target: < 1.01)  [FAIL]
+2026-04-09 03:20:34,200 __main__ INFO ESS bulk (min)      :     9.23  (target: > 400)  [FAIL]
+2026-04-09 03:20:34,200 __main__ INFO ESS tail (min)      :    11.47  (target: > 400)  [FAIL]
+2026-04-09 03:20:34,200 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:20:34,200 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:21:38,718 __main__ INFO [|15|] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:21:38,718 __main__ INFO R-hat (max)         :     1.43  (target: < 1.01)  [FAIL]
+2026-04-09 03:21:38,718 __main__ INFO ESS bulk (min)      :     8.48  (target: > 400)  [FAIL]
+2026-04-09 03:21:38,718 __main__ INFO ESS tail (min)      :    13.70  (target: > 400)  [FAIL]
+2026-04-09 03:21:38,718 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:21:38,721 __main__ INFO Results for |15|:
+2026-04-09 03:21:38,721 __main__ INFO rho (error-conf corr): mean=-0.0267, 95% CI=[-0.1270, +0.0757], P(rho<0)=69.9%
+2026-04-09 03:21:38,722 __main__ INFO beta_e_hq      : mean=+0.0615, 95% CI=[-0.0332, +0.1545], P(b>0)=89.8%
+2026-04-09 03:21:38,722 __main__ INFO beta_c_hq      : mean=+0.0154, 95% CI=[-0.0156, +0.0460], P(b>0)=84.1%
+2026-04-09 03:21:38,722 __main__ INFO BIVARIATE SUMMARY: Egress Magnitude (combined +/-)
+2026-04-09 03:21:38,722 __main__ INFO Focal parameter: rho (error-confidence residual correlation)
+2026-04-09 03:21:38,722 __main__ INFO Level                  rho                    95% CI     P(rho<0)     Emp. r
+2026-04-09 03:21:38,722 __main__ INFO |4.5|           -0.0141 [-0.0970, +0.0681]        62.9%     -0.046
+2026-04-09 03:21:38,722 __main__ INFO |7.5|           -0.0159 [-0.0999, +0.0664]        65.0%     -0.004
+2026-04-09 03:21:38,722 __main__ INFO |15|            -0.0267 [-0.1270, +0.0757]        69.9%     -0.015
+2026-04-09 03:21:38,732 __main__ INFO Saved bivariate results for egress_magnitude
+2026-04-09 03:21:38,994 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/bivariate_correlation_forest.png
+2026-04-09 03:21:39,610 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/bivariate_scatter.png
+2026-04-09 03:21:39,615 __main__ INFO CONDITION: Temporal Delay (frames) - BIVARIATE (Error-Confidence Correlation)
+2026-04-09 03:21:39,615 __main__ INFO Preparing data...
+2026-04-09 03:21:39,688 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:21:39,699 __main__ INFO Total trials: 1133, Participants: 120, Levels: 5
+2026-04-09 03:21:39,699 __main__ INFO Observed data structure per level:
+2026-04-09 03:21:39,701 __main__ INFO 1 frame: N=221, n_part=119, error_SD=0.0599, conf_mean=0.8763, emp_corr=-0.249
+2026-04-09 03:21:39,703 __main__ INFO 2 frames: N=229, n_part=118, error_SD=0.0456, conf_mean=0.8995, emp_corr=-0.056
+2026-04-09 03:21:39,705 __main__ INFO 3 frames: N=228, n_part=118, error_SD=0.0371, conf_mean=0.8870, emp_corr=+0.119
+2026-04-09 03:21:39,707 __main__ INFO 4 frames: N=229, n_part=116, error_SD=0.0383, conf_mean=0.8283, emp_corr=-0.032
+2026-04-09 03:21:39,708 __main__ INFO 5 frames: N=226, n_part=118, error_SD=0.0625, conf_mean=0.8403, emp_corr=-0.013
+2026-04-09 03:21:39,708 __main__ INFO ============================================================
+2026-04-09 03:21:39,709 __main__ INFO Level 1/5: 1 frame
+2026-04-09 03:21:39,711 __main__ INFO Trials: 221, Participants: 119
+2026-04-09 03:21:39,711 __main__ INFO Empirical error-confidence correlation: -0.249
+2026-04-09 03:21:39,711 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:21:39,781 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:22:05,513 __main__ INFO [1 frame] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:22:05,513 __main__ INFO R-hat (max)         :     1.12  (target: < 1.01)  [FAIL]
+2026-04-09 03:22:05,513 __main__ INFO ESS bulk (min)      :    31.95  (target: > 400)  [FAIL]
+2026-04-09 03:22:05,513 __main__ INFO ESS tail (min)      :    71.13  (target: > 400)  [FAIL]
+2026-04-09 03:22:05,513 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:22:05,513 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:23:39,963 __main__ INFO [1 frame] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:23:39,963 __main__ INFO R-hat (max)         :     1.37  (target: < 1.01)  [FAIL]
+2026-04-09 03:23:39,963 __main__ INFO ESS bulk (min)      :     9.15  (target: > 400)  [FAIL]
+2026-04-09 03:23:39,963 __main__ INFO ESS tail (min)      :    12.52  (target: > 400)  [FAIL]
+2026-04-09 03:23:39,963 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:23:39,966 __main__ INFO Results for 1 frame:
+2026-04-09 03:23:39,967 __main__ INFO rho (error-conf corr): mean=-0.2408, 95% CI=[-0.3894, -0.0586], P(rho<0)=99.5% *
+2026-04-09 03:23:39,967 __main__ INFO beta_e_hq      : mean=+0.1219, 95% CI=[-0.0021, +0.2432], P(b>0)=97.3% *
+2026-04-09 03:23:39,967 __main__ INFO beta_c_hq      : mean=+0.0295, 95% CI=[-0.0041, +0.0638], P(b>0)=95.4% *
+2026-04-09 03:23:39,967 __main__ INFO ============================================================
+2026-04-09 03:23:39,967 __main__ INFO Level 2/5: 2 frames
+2026-04-09 03:23:39,970 __main__ INFO Trials: 229, Participants: 118
+2026-04-09 03:23:39,971 __main__ INFO Empirical error-confidence correlation: -0.056
+2026-04-09 03:23:39,971 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:23:40,046 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:25:11,016 __main__ INFO [2 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:25:11,017 __main__ INFO R-hat (max)         :     1.71  (target: < 1.01)  [FAIL]
+2026-04-09 03:25:11,017 __main__ INFO ESS bulk (min)      :     6.34  (target: > 400)  [FAIL]
+2026-04-09 03:25:11,017 __main__ INFO ESS tail (min)      :    15.48  (target: > 400)  [FAIL]
+2026-04-09 03:25:11,017 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:25:11,017 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:26:33,168 __main__ INFO [2 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:26:33,169 __main__ INFO R-hat (max)         :     1.18  (target: < 1.01)  [FAIL]
+2026-04-09 03:26:33,169 __main__ INFO ESS bulk (min)      :    17.09  (target: > 400)  [FAIL]
+2026-04-09 03:26:33,169 __main__ INFO ESS tail (min)      :    35.64  (target: > 400)  [FAIL]
+2026-04-09 03:26:33,169 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:26:33,172 __main__ INFO Results for 2 frames:
+2026-04-09 03:26:33,172 __main__ INFO rho (error-conf corr): mean=-0.0418, 95% CI=[-0.2203, +0.1417], P(rho<0)=67.4%
+2026-04-09 03:26:33,172 __main__ INFO beta_e_hq      : mean=+0.2113, 95% CI=[+0.0893, +0.3307], P(b>0)=100.0% *
+2026-04-09 03:26:33,172 __main__ INFO beta_c_hq      : mean=+0.0150, 95% CI=[-0.0114, +0.0410], P(b>0)=86.8%
+2026-04-09 03:26:33,172 __main__ INFO ============================================================
+2026-04-09 03:26:33,172 __main__ INFO Level 3/5: 3 frames
+2026-04-09 03:26:33,176 __main__ INFO Trials: 228, Participants: 118
+2026-04-09 03:26:33,177 __main__ INFO Empirical error-confidence correlation: +0.119
+2026-04-09 03:26:33,177 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:26:33,246 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:27:07,573 __main__ INFO [3 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:27:07,573 __main__ INFO R-hat (max)         :     1.60  (target: < 1.01)  [FAIL]
+2026-04-09 03:27:07,573 __main__ INFO ESS bulk (min)      :     7.02  (target: > 400)  [FAIL]
+2026-04-09 03:27:07,573 __main__ INFO ESS tail (min)      :    50.69  (target: > 400)  [FAIL]
+2026-04-09 03:27:07,573 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:27:07,573 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:28:00,974 __main__ INFO [3 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:28:00,974 __main__ INFO R-hat (max)         :     1.23  (target: < 1.01)  [FAIL]
+2026-04-09 03:28:00,974 __main__ INFO ESS bulk (min)      :    13.74  (target: > 400)  [FAIL]
+2026-04-09 03:28:00,975 __main__ INFO ESS tail (min)      :    36.73  (target: > 400)  [FAIL]
+2026-04-09 03:28:00,975 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:28:00,978 __main__ INFO Results for 3 frames:
+2026-04-09 03:28:00,978 __main__ INFO rho (error-conf corr): mean=+0.0835, 95% CI=[-0.0621, +0.2286], P(rho<0)=14.1%
+2026-04-09 03:28:00,978 __main__ INFO beta_e_hq      : mean=+0.2659, 95% CI=[+0.1510, +0.3825], P(b>0)=100.0% *
+2026-04-09 03:28:00,978 __main__ INFO beta_c_hq      : mean=+0.0179, 95% CI=[-0.0119, +0.0467], P(b>0)=88.1%
+2026-04-09 03:28:00,978 __main__ INFO ============================================================
+2026-04-09 03:28:00,978 __main__ INFO Level 4/5: 4 frames
+2026-04-09 03:28:00,982 __main__ INFO Trials: 229, Participants: 116
+2026-04-09 03:28:00,982 __main__ INFO Empirical error-confidence correlation: -0.032
+2026-04-09 03:28:00,982 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:28:01,054 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:28:25,806 __main__ INFO [4 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:28:25,806 __main__ INFO R-hat (max)         :     1.23  (target: < 1.01)  [FAIL]
+2026-04-09 03:28:25,806 __main__ INFO ESS bulk (min)      :    13.69  (target: > 400)  [FAIL]
+2026-04-09 03:28:25,806 __main__ INFO ESS tail (min)      :    11.49  (target: > 400)  [FAIL]
+2026-04-09 03:28:25,806 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:28:25,806 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:29:01,602 __main__ INFO [4 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:29:01,602 __main__ INFO R-hat (max)         :     1.35  (target: < 1.01)  [FAIL]
+2026-04-09 03:29:01,602 __main__ INFO ESS bulk (min)      :     9.63  (target: > 400)  [FAIL]
+2026-04-09 03:29:01,603 __main__ INFO ESS tail (min)      :    27.18  (target: > 400)  [FAIL]
+2026-04-09 03:29:01,603 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:29:01,606 __main__ INFO Results for 4 frames:
+2026-04-09 03:29:01,606 __main__ INFO rho (error-conf corr): mean=-0.0042, 95% CI=[-0.1877, +0.1822], P(rho<0)=51.3%
+2026-04-09 03:29:01,606 __main__ INFO beta_e_hq      : mean=+0.1273, 95% CI=[+0.0072, +0.2493], P(b>0)=98.1% *
+2026-04-09 03:29:01,606 __main__ INFO beta_c_hq      : mean=+0.0402, 95% CI=[-0.0012, +0.0828], P(b>0)=97.2% *
+2026-04-09 03:29:01,606 __main__ INFO ============================================================
+2026-04-09 03:29:01,606 __main__ INFO Level 5/5: 5 frames
+2026-04-09 03:29:01,610 __main__ INFO Trials: 226, Participants: 118
+2026-04-09 03:29:01,610 __main__ INFO Empirical error-confidence correlation: -0.013
+2026-04-09 03:29:01,610 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:29:01,688 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:29:21,240 __main__ INFO [5 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:29:21,240 __main__ INFO R-hat (max)         :     1.09  (target: < 1.01)  [FAIL]
+2026-04-09 03:29:21,241 __main__ INFO ESS bulk (min)      :    34.69  (target: > 400)  [FAIL]
+2026-04-09 03:29:21,241 __main__ INFO ESS tail (min)      :    18.46  (target: > 400)  [FAIL]
+2026-04-09 03:29:21,241 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:29:21,241 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:29:48,486 __main__ INFO [5 frames] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:29:48,486 __main__ INFO R-hat (max)         :     1.02  (target: < 1.01)  [FAIL]
+2026-04-09 03:29:48,487 __main__ INFO ESS bulk (min)      :   277.48  (target: > 400)  [FAIL]
+2026-04-09 03:29:48,487 __main__ INFO ESS tail (min)      :   256.74  (target: > 400)  [FAIL]
+2026-04-09 03:29:48,487 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:29:48,490 __main__ INFO Results for 5 frames:
+2026-04-09 03:29:48,490 __main__ INFO rho (error-conf corr): mean=+0.0820, 95% CI=[-0.1161, +0.2824], P(rho<0)=21.4%
+2026-04-09 03:29:48,490 __main__ INFO beta_e_hq      : mean=+0.2048, 95% CI=[+0.0760, +0.3341], P(b>0)=99.9% *
+2026-04-09 03:29:48,490 __main__ INFO beta_c_hq      : mean=+0.0293, 95% CI=[-0.0134, +0.0725], P(b>0)=91.6%
+2026-04-09 03:29:48,490 __main__ INFO BIVARIATE SUMMARY: Temporal Delay (frames)
+2026-04-09 03:29:48,490 __main__ INFO Focal parameter: rho (error-confidence residual correlation)
+2026-04-09 03:29:48,491 __main__ INFO Level                  rho                    95% CI     P(rho<0)     Emp. r
+2026-04-09 03:29:48,491 __main__ INFO 1 frame         -0.2408 [-0.3894, -0.0586]      99.5% *     -0.249
+2026-04-09 03:29:48,491 __main__ INFO 2 frames        -0.0418 [-0.2203, +0.1417]        67.4%     -0.056
+2026-04-09 03:29:48,491 __main__ INFO 3 frames        +0.0835 [-0.0621, +0.2286]        14.1%     +0.119
+2026-04-09 03:29:48,491 __main__ INFO 4 frames        -0.0042 [-0.1877, +0.1822]        51.3%     -0.032
+2026-04-09 03:29:48,491 __main__ INFO 5 frames        +0.0820 [-0.1161, +0.2824]        21.4%     -0.013
+2026-04-09 03:29:48,511 __main__ INFO Saved bivariate results for temporal
+2026-04-09 03:29:48,757 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/bivariate_correlation_forest.png
+2026-04-09 03:29:49,718 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/bivariate_scatter.png
+2026-04-09 03:29:49,722 __main__ INFO CONDITION: Overlap Ratio - BIVARIATE (Error-Confidence Correlation)
+2026-04-09 03:29:49,722 __main__ INFO Preparing data...
+2026-04-09 03:29:49,801 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.956
+2026-04-09 03:29:49,809 __main__ INFO Total trials: 897, Participants: 120, Levels: 4
+2026-04-09 03:29:49,809 __main__ INFO Observed data structure per level:
+2026-04-09 03:29:49,810 __main__ INFO 0.75: N=223, n_part=118, error_SD=0.0519, conf_mean=0.9002, emp_corr=-0.053
+2026-04-09 03:29:49,812 __main__ INFO 0.90: N=218, n_part=119, error_SD=0.0431, conf_mean=0.8863, emp_corr=+0.027
+2026-04-09 03:29:49,813 __main__ INFO 1.10: N=227, n_part=118, error_SD=0.0366, conf_mean=0.8725, emp_corr=-0.125
+2026-04-09 03:29:49,815 __main__ INFO 1.25: N=229, n_part=120, error_SD=0.0431, conf_mean=0.8964, emp_corr=+0.004
+2026-04-09 03:29:49,815 __main__ INFO ============================================================
+2026-04-09 03:29:49,815 __main__ INFO Level 1/4: 0.75
+2026-04-09 03:29:49,817 __main__ INFO Trials: 223, Participants: 118
+2026-04-09 03:29:49,817 __main__ INFO Empirical error-confidence correlation: -0.053
+2026-04-09 03:29:49,817 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:29:49,886 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:30:29,481 __main__ INFO [0.75] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:30:29,482 __main__ INFO R-hat (max)         :     1.26  (target: < 1.01)  [FAIL]
+2026-04-09 03:30:29,482 __main__ INFO ESS bulk (min)      :    13.50  (target: > 400)  [FAIL]
+2026-04-09 03:30:29,482 __main__ INFO ESS tail (min)      :    41.63  (target: > 400)  [FAIL]
+2026-04-09 03:30:29,482 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:30:29,482 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:31:27,849 __main__ INFO [0.75] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:31:27,850 __main__ INFO R-hat (max)         :     1.22  (target: < 1.01)  [FAIL]
+2026-04-09 03:31:27,850 __main__ INFO ESS bulk (min)      :    15.73  (target: > 400)  [FAIL]
+2026-04-09 03:31:27,850 __main__ INFO ESS tail (min)      :    53.64  (target: > 400)  [FAIL]
+2026-04-09 03:31:27,850 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:31:27,853 __main__ INFO Results for 0.75:
+2026-04-09 03:31:27,853 __main__ INFO rho (error-conf corr): mean=-0.1045, 95% CI=[-0.2649, +0.0584], P(rho<0)=89.8%
+2026-04-09 03:31:27,854 __main__ INFO beta_e_hq      : mean=+0.0176, 95% CI=[-0.1095, +0.1473], P(b>0)=60.9%
+2026-04-09 03:31:27,854 __main__ INFO beta_c_hq      : mean=+0.0093, 95% CI=[-0.0207, +0.0387], P(b>0)=74.1%
+2026-04-09 03:31:27,854 __main__ INFO ============================================================
+2026-04-09 03:31:27,854 __main__ INFO Level 2/4: 0.90
+2026-04-09 03:31:27,857 __main__ INFO Trials: 218, Participants: 119
+2026-04-09 03:31:27,857 __main__ INFO Empirical error-confidence correlation: +0.027
+2026-04-09 03:31:27,857 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:31:27,930 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:31:52,788 __main__ INFO [0.90] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:31:52,788 __main__ INFO R-hat (max)         :     1.15  (target: < 1.01)  [FAIL]
+2026-04-09 03:31:52,788 __main__ INFO ESS bulk (min)      :    20.36  (target: > 400)  [FAIL]
+2026-04-09 03:31:52,788 __main__ INFO ESS tail (min)      :   102.56  (target: > 400)  [FAIL]
+2026-04-09 03:31:52,788 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:31:52,788 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:32:40,374 __main__ INFO [0.90] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:32:40,374 __main__ INFO R-hat (max)         :     1.41  (target: < 1.01)  [FAIL]
+2026-04-09 03:32:40,374 __main__ INFO ESS bulk (min)      :     8.38  (target: > 400)  [FAIL]
+2026-04-09 03:32:40,374 __main__ INFO ESS tail (min)      :    22.84  (target: > 400)  [FAIL]
+2026-04-09 03:32:40,374 __main__ INFO Divergences         :     4.00  (target: = 0)  [FAIL]
+2026-04-09 03:32:40,377 __main__ INFO Results for 0.90:
+2026-04-09 03:32:40,378 __main__ INFO rho (error-conf corr): mean=-0.0627, 95% CI=[-0.2474, +0.1240], P(rho<0)=74.8%
+2026-04-09 03:32:40,378 __main__ INFO beta_e_hq      : mean=+0.1156, 95% CI=[-0.0079, +0.2380], P(b>0)=96.5% *
+2026-04-09 03:32:40,378 __main__ INFO beta_c_hq      : mean=+0.0348, 95% CI=[+0.0003, +0.0683], P(b>0)=97.5% *
+2026-04-09 03:32:40,378 __main__ INFO ============================================================
+2026-04-09 03:32:40,378 __main__ INFO Level 3/4: 1.10
+2026-04-09 03:32:40,380 __main__ INFO Trials: 227, Participants: 118
+2026-04-09 03:32:40,381 __main__ INFO Empirical error-confidence correlation: -0.125
+2026-04-09 03:32:40,381 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:32:40,455 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:33:39,715 __main__ INFO [1.10] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:33:39,715 __main__ INFO R-hat (max)         :     1.16  (target: < 1.01)  [FAIL]
+2026-04-09 03:33:39,715 __main__ INFO ESS bulk (min)      :    23.55  (target: > 400)  [FAIL]
+2026-04-09 03:33:39,715 __main__ INFO ESS tail (min)      :    72.70  (target: > 400)  [FAIL]
+2026-04-09 03:33:39,715 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:33:39,715 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:34:42,306 __main__ INFO [1.10] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:34:42,307 __main__ INFO R-hat (max)         :     1.33  (target: < 1.01)  [FAIL]
+2026-04-09 03:34:42,307 __main__ INFO ESS bulk (min)      :     9.89  (target: > 400)  [FAIL]
+2026-04-09 03:34:42,307 __main__ INFO ESS tail (min)      :    42.01  (target: > 400)  [FAIL]
+2026-04-09 03:34:42,307 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:34:42,310 __main__ INFO Results for 1.10:
+2026-04-09 03:34:42,310 __main__ INFO rho (error-conf corr): mean=-0.0876, 95% CI=[-0.2495, +0.0891], P(rho<0)=84.6%
+2026-04-09 03:34:42,310 __main__ INFO beta_e_hq      : mean=+0.1565, 95% CI=[+0.0366, +0.2745], P(b>0)=99.7% *
+2026-04-09 03:34:42,310 __main__ INFO beta_c_hq      : mean=+0.0186, 95% CI=[-0.0151, +0.0515], P(b>0)=86.7%
+2026-04-09 03:34:42,310 __main__ INFO ============================================================
+2026-04-09 03:34:42,310 __main__ INFO Level 4/4: 1.25
+2026-04-09 03:34:42,314 __main__ INFO Trials: 229, Participants: 120
+2026-04-09 03:34:42,314 __main__ INFO Empirical error-confidence correlation: +0.004
+2026-04-09 03:34:42,315 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:34:42,384 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:35:47,210 __main__ INFO [1.25] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:35:47,210 __main__ INFO R-hat (max)         :     1.58  (target: < 1.01)  [FAIL]
+2026-04-09 03:35:47,210 __main__ INFO ESS bulk (min)      :     7.00  (target: > 400)  [FAIL]
+2026-04-09 03:35:47,210 __main__ INFO ESS tail (min)      :    13.29  (target: > 400)  [FAIL]
+2026-04-09 03:35:47,210 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:35:47,210 __main__ INFO Attempt 2: Increasing target_accept to 0.99, tune to 1500...
+2026-04-09 03:37:20,701 __main__ INFO [1.25] MCMC Diagnostics: ISSUES DETECTED
+2026-04-09 03:37:20,701 __main__ INFO R-hat (max)         :     1.22  (target: < 1.01)  [FAIL]
+2026-04-09 03:37:20,701 __main__ INFO ESS bulk (min)      :    13.99  (target: > 400)  [FAIL]
+2026-04-09 03:37:20,701 __main__ INFO ESS tail (min)      :    44.93  (target: > 400)  [FAIL]
+2026-04-09 03:37:20,701 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:37:20,704 __main__ INFO Results for 1.25:
+2026-04-09 03:37:20,704 __main__ INFO rho (error-conf corr): mean=+0.0170, 95% CI=[-0.1572, +0.1946], P(rho<0)=42.8%
+2026-04-09 03:37:20,704 __main__ INFO beta_e_hq      : mean=+0.1170, 95% CI=[-0.0073, +0.2392], P(b>0)=96.7% *
+2026-04-09 03:37:20,704 __main__ INFO beta_c_hq      : mean=+0.0230, 95% CI=[-0.0064, +0.0529], P(b>0)=93.7%
+2026-04-09 03:37:20,704 __main__ INFO BIVARIATE SUMMARY: Overlap Ratio
+2026-04-09 03:37:20,704 __main__ INFO Focal parameter: rho (error-confidence residual correlation)
+2026-04-09 03:37:20,704 __main__ INFO Level                  rho                    95% CI     P(rho<0)     Emp. r
+2026-04-09 03:37:20,704 __main__ INFO 0.75            -0.1045 [-0.2649, +0.0584]        89.8%     -0.053
+2026-04-09 03:37:20,704 __main__ INFO 0.90            -0.0627 [-0.2474, +0.1240]        74.8%     +0.027
+2026-04-09 03:37:20,704 __main__ INFO 1.10            -0.0876 [-0.2495, +0.0891]        84.6%     -0.125
+2026-04-09 03:37:20,704 __main__ INFO 1.25            +0.0170 [-0.1572, +0.1946]        42.8%     +0.004
+2026-04-09 03:37:20,714 __main__ INFO Saved bivariate results for overlap
+2026-04-09 03:37:20,935 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/bivariate_correlation_forest.png
+2026-04-09 03:37:21,785 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/bivariate_scatter.png
+2026-04-09 03:37:21,790 __main__ INFO CONDITION: Mass Ratio - BIVARIATE (Error-Confidence Correlation)
+2026-04-09 03:37:21,790 __main__ INFO Preparing data...
+2026-04-09 03:37:21,866 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.960
+2026-04-09 03:37:21,874 __main__ INFO Total trials: 1240, Participants: 119, Levels: 3
+2026-04-09 03:37:21,875 __main__ INFO Observed data structure per level:
+2026-04-09 03:37:21,876 __main__ INFO Light (0.6): N=336, n_part=118, error_SD=0.1007, conf_mean=0.5042, emp_corr=+0.055
+2026-04-09 03:37:21,878 __main__ INFO Balanced (1.0): N=457, n_part=119, error_SD=0.1217, conf_mean=0.5813, emp_corr=+0.090
+2026-04-09 03:37:21,879 __main__ INFO Heavy (1.4): N=447, n_part=118, error_SD=0.1378, conf_mean=0.5625, emp_corr=+0.135
+2026-04-09 03:37:21,880 __main__ INFO ============================================================
+2026-04-09 03:37:21,880 __main__ INFO Level 1/3: Light (0.6)
+2026-04-09 03:37:21,882 __main__ INFO Trials: 336, Participants: 118
+2026-04-09 03:37:21,882 __main__ INFO Empirical error-confidence correlation: +0.055
+2026-04-09 03:37:21,882 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:37:21,951 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:37:42,421 __main__ INFO [Light (0.6)] MCMC Diagnostics: PASS
+2026-04-09 03:37:42,421 __main__ INFO R-hat (max)         :     1.01  (target: < 1.01)  [PASS]
+2026-04-09 03:37:42,421 __main__ INFO ESS bulk (min)      :  1870.05  (target: > 400)  [PASS]
+2026-04-09 03:37:42,421 __main__ INFO ESS tail (min)      :  2209.58  (target: > 400)  [PASS]
+2026-04-09 03:37:42,421 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:37:42,424 __main__ INFO Results for Light (0.6):
+2026-04-09 03:37:42,424 __main__ INFO rho (error-conf corr): mean=+0.0311, 95% CI=[-0.1008, +0.1609], P(rho<0)=32.5%
+2026-04-09 03:37:42,425 __main__ INFO beta_e_hq      : mean=-0.0905, 95% CI=[-0.2108, +0.0325], P(b>0)=7.2%
+2026-04-09 03:37:42,425 __main__ INFO beta_c_hq      : mean=-0.0252, 95% CI=[-0.0830, +0.0329], P(b>0)=19.6%
+2026-04-09 03:37:42,425 __main__ INFO ============================================================
+2026-04-09 03:37:42,425 __main__ INFO Level 2/3: Balanced (1.0)
+2026-04-09 03:37:42,427 __main__ INFO Trials: 457, Participants: 119
+2026-04-09 03:37:42,428 __main__ INFO Empirical error-confidence correlation: +0.090
+2026-04-09 03:37:42,428 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:37:42,496 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:38:02,525 __main__ INFO [Balanced (1.0)] MCMC Diagnostics: PASS
+2026-04-09 03:38:02,525 __main__ INFO R-hat (max)         :     1.01  (target: < 1.01)  [PASS]
+2026-04-09 03:38:02,525 __main__ INFO ESS bulk (min)      :  1619.83  (target: > 400)  [PASS]
+2026-04-09 03:38:02,525 __main__ INFO ESS tail (min)      :  2151.35  (target: > 400)  [PASS]
+2026-04-09 03:38:02,525 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:38:02,528 __main__ INFO Results for Balanced (1.0):
+2026-04-09 03:38:02,529 __main__ INFO rho (error-conf corr): mean=+0.1018, 95% CI=[-0.0064, +0.2073], P(rho<0)=3.2%
+2026-04-09 03:38:02,529 __main__ INFO beta_e_hq      : mean=-0.0633, 95% CI=[-0.1837, +0.0616], P(b>0)=16.0%
+2026-04-09 03:38:02,529 __main__ INFO beta_c_hq      : mean=-0.0283, 95% CI=[-0.0798, +0.0257], P(b>0)=15.3%
+2026-04-09 03:38:02,529 __main__ INFO ============================================================
+2026-04-09 03:38:02,529 __main__ INFO Level 3/3: Heavy (1.4)
+2026-04-09 03:38:02,531 __main__ INFO Trials: 447, Participants: 118
+2026-04-09 03:38:02,532 __main__ INFO Empirical error-confidence correlation: +0.135
+2026-04-09 03:38:02,532 __main__ INFO Building bivariate model (Attempt 1)...
+2026-04-09 03:38:02,602 __main__ INFO Sampling posterior (1000 draws, 1000 tune, 4 chains, target_accept=0.95)...
+2026-04-09 03:38:26,083 __main__ INFO [Heavy (1.4)] MCMC Diagnostics: PASS
+2026-04-09 03:38:26,084 __main__ INFO R-hat (max)         :     1.01  (target: < 1.01)  [PASS]
+2026-04-09 03:38:26,084 __main__ INFO ESS bulk (min)      :  1129.32  (target: > 400)  [PASS]
+2026-04-09 03:38:26,084 __main__ INFO ESS tail (min)      :  1597.37  (target: > 400)  [PASS]
+2026-04-09 03:38:26,084 __main__ INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:38:26,087 __main__ INFO Results for Heavy (1.4):
+2026-04-09 03:38:26,087 __main__ INFO rho (error-conf corr): mean=-0.0646, 95% CI=[-0.1749, +0.0465], P(rho<0)=87.5%
+2026-04-09 03:38:26,087 __main__ INFO beta_e_hq      : mean=-0.1304, 95% CI=[-0.2561, -0.0020], P(b>0)=2.3% *
+2026-04-09 03:38:26,087 __main__ INFO beta_c_hq      : mean=-0.0033, 95% CI=[-0.0613, +0.0556], P(b>0)=44.3%
+2026-04-09 03:38:26,087 __main__ INFO BIVARIATE SUMMARY: Mass Ratio
+2026-04-09 03:38:26,087 __main__ INFO Focal parameter: rho (error-confidence residual correlation)
+2026-04-09 03:38:26,087 __main__ INFO Level                  rho                    95% CI     P(rho<0)     Emp. r
+2026-04-09 03:38:26,088 __main__ INFO Light (0.6)     +0.0311 [-0.1008, +0.1609]        32.5%     +0.055
+2026-04-09 03:38:26,088 __main__ INFO Balanced (1.0)  +0.1018 [-0.0064, +0.2073]         3.2%     +0.090
+2026-04-09 03:38:26,088 __main__ INFO Heavy (1.4)     -0.0646 [-0.1749, +0.0465]        87.5%     +0.135
+2026-04-09 03:38:26,097 __main__ INFO Saved bivariate results for mass_size
+2026-04-09 03:38:26,315 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/bivariate_correlation_forest.png
+2026-04-09 03:38:26,896 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/bivariate_scatter.png
+2026-04-09 03:38:26,897 __main__ INFO FINAL SUMMARY: ALL CONDITIONS - BIVARIATE
+2026-04-09 03:38:26,897 __main__ INFO Focal parameter: rho (error-confidence residual correlation)
+2026-04-09 03:38:26,898 __main__ INFO Condition            Level                  rho     P(rho<0)   Credible     Emp. r
+2026-04-09 03:38:26,898 __main__ INFO egress_magnitude     |4.5|              -0.0141        62.9%         no     -0.046
+2026-04-09 03:38:26,899 __main__ INFO egress_magnitude     |7.5|              -0.0159        65.0%         no     -0.004
+2026-04-09 03:38:26,899 __main__ INFO egress_magnitude     |15|               -0.0267        69.9%         no     -0.015
+2026-04-09 03:38:26,899 __main__ INFO temporal             1 frame            -0.2408       99.5%*        YES     -0.249
+2026-04-09 03:38:26,899 __main__ INFO temporal             2 frames           -0.0418        67.4%         no     -0.056
+2026-04-09 03:38:26,899 __main__ INFO temporal             3 frames           +0.0835        14.1%         no     +0.119
+2026-04-09 03:38:26,899 __main__ INFO temporal             4 frames           -0.0042        51.3%         no     -0.032
+2026-04-09 03:38:26,899 __main__ INFO temporal             5 frames           +0.0820        21.4%         no     -0.013
+2026-04-09 03:38:26,899 __main__ INFO overlap              0.75               -0.1045        89.8%         no     -0.053
+2026-04-09 03:38:26,900 __main__ INFO overlap              0.90               -0.0627        74.8%         no     +0.027
+2026-04-09 03:38:26,900 __main__ INFO overlap              1.10               -0.0876        84.6%         no     -0.125
+2026-04-09 03:38:26,900 __main__ INFO overlap              1.25               +0.0170        42.8%         no     +0.004
+2026-04-09 03:38:26,900 __main__ INFO mass_size            Light (0.6)        +0.0311        32.5%         no     +0.055
+2026-04-09 03:38:26,900 __main__ INFO mass_size            Balanced (1.0)     +0.1018         3.2%         no     +0.090
+2026-04-09 03:38:26,900 __main__ INFO mass_size            Heavy (1.4)        -0.0646        87.5%         no     +0.135
+2026-04-09 03:38:26,903 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_bivariate_all_conditions_summary.csv
+2026-04-09 03:38:26,903 __main__ INFO Done!
+Completed: Thu Apr  9 03:38:32 AM AEST 2026
+
+=== Step 4: S06_04 - Bayesian Latent Class ===
+Started: Thu Apr  9 03:38:32 AM AEST 2026
+2026-04-09 03:38:43,777 __main__ INFO 12.9 BAYESIAN LATENT CLASS MIXTURE MODEL (ERROR-CONFIDENCE)
+2026-04-09 03:38:43,777 __main__ INFO HQ VARIANT: perceptual_composite (sensitivity analysis)
+2026-04-09 03:38:43,777 __main__ INFO Question: Do discrete subgroups with different error-confidence patterns exist?
+2026-04-09 03:38:43,777 __main__ INFO Approach: Fit K=2,3,4 mixture models, select via WAIC, analyze subscale predictors
+2026-04-09 03:38:43,777 __main__ INFO Sampling: 2000 draws, 1500 tune, 4 chains (mixture settings)
+2026-04-09 03:38:43,777 __main__ INFO Valid conditions for error-confidence: egress_magnitude, temporal
+2026-04-09 03:38:43,777 __main__ INFO Loading data...
+2026-04-09 03:38:44,995 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-09 03:38:44,995 __main__ INFO HQ scores for 129 participants
+2026-04-09 03:38:44,996 __main__ INFO CONDITION: Egress Magnitude (combined +/-) - LATENT CLASS ERROR-CONFIDENCE MODEL
+2026-04-09 03:38:44,996 __main__ INFO Preparing participant-level data...
+2026-04-09 03:38:45,185 __main__ INFO Participants: 120
+2026-04-09 03:38:45,185 __main__ INFO Mean error_z range: [-2.19, 1.43]
+2026-04-09 03:38:45,185 __main__ INFO Mean conf_norm range: [0.31, 1.00]
+2026-04-09 03:38:45,185 __main__ INFO ============================================================
+2026-04-09 03:38:45,185 __main__ INFO Fitting K=2 mixture model...
+2026-04-09 03:39:06,213 __main__ INFO [K=2] MCMC Diagnostics: PASS
+2026-04-09 03:39:06,213 __main__ INFO R-hat (max)         :     1.00  (target: < 1.1)  [PASS]
+2026-04-09 03:39:06,213 __main__ INFO ESS bulk (min)      :  4812.28  (target: > 200)  [PASS]
+2026-04-09 03:39:06,213 __main__ INFO ESS tail (min)      :  4289.45  (target: > 200)  [PASS]
+2026-04-09 03:39:06,213 __main__ INFO Divergences         :     0.00  (target: <= 50)  [PASS]
+2026-04-09 03:39:06,238 __main__ INFO K=2: WAIC = -163.62 (SE = 27.02)
+2026-04-09 03:39:06,238 __main__ INFO ============================================================
+2026-04-09 03:39:06,238 __main__ INFO Fitting K=3 mixture model...
+2026-04-09 03:39:21,467 __main__ INFO [K=3] MCMC Diagnostics: PASS
+2026-04-09 03:39:21,468 __main__ INFO R-hat (max)         :     1.00  (target: < 1.1)  [PASS]
+2026-04-09 03:39:21,468 __main__ INFO ESS bulk (min)      :  2194.76  (target: > 200)  [PASS]
+2026-04-09 03:39:21,468 __main__ INFO ESS tail (min)      :  1710.45  (target: > 200)  [PASS]
+2026-04-09 03:39:21,468 __main__ INFO Divergences         :     0.00  (target: <= 50)  [PASS]
+2026-04-09 03:39:21,496 __main__ INFO K=3: WAIC = -184.92 (SE = 22.12)
+2026-04-09 03:39:21,497 __main__ INFO ============================================================
+2026-04-09 03:39:21,497 __main__ INFO Fitting K=4 mixture model...
+2026-04-09 03:39:39,942 __main__ INFO [K=4] MCMC Diagnostics: PASS
+2026-04-09 03:39:39,943 __main__ INFO R-hat (max)         :     1.00  (target: < 1.1)  [PASS]
+2026-04-09 03:39:39,943 __main__ INFO ESS bulk (min)      :  1838.44  (target: > 200)  [PASS]
+2026-04-09 03:39:39,943 __main__ INFO ESS tail (min)      :  1510.33  (target: > 200)  [PASS]
+2026-04-09 03:39:39,943 __main__ INFO Divergences         :     0.00  (target: <= 50)  [PASS]
+2026-04-09 03:39:39,969 __main__ INFO K=4: WAIC = -201.78 (SE = 23.90)
+2026-04-09 03:39:39,969 __main__ INFO ================================================================================
+2026-04-09 03:39:39,969 __main__ INFO BEST MODEL: K=4 (WAIC = -201.78)
+2026-04-09 03:39:40,046 __main__ INFO CLASS-SPECIFIC PARAMETERS:
+2026-04-09 03:39:40,047 __main__ INFO Class        Weight      alpha   beta_error    beta_hq      sigma
+2026-04-09 03:39:40,047 __main__ INFO 0           0.069      0.523      -0.3110    +0.0919     0.0400
+2026-04-09 03:39:40,047 __main__ INFO 1           0.121      0.667      +0.0148    +0.0233     0.0400
+2026-04-09 03:39:40,047 __main__ INFO 2           0.179      0.814      +0.0129    -0.0279     0.0400
+2026-04-09 03:39:40,047 __main__ INFO 3           0.631      0.962      +0.0029    +0.0073     0.0400
+2026-04-09 03:39:40,047 __main__ INFO KEY FINDING: Error-Confidence Slopes by Class (beta_error)
+2026-04-09 03:39:40,047 __main__ INFO Class 0 (6.9% of participants): beta_error = -0.3110
+2026-04-09 03:39:40,047 __main__ INFO 95% CI: [-0.4587, -0.1062]
+2026-04-09 03:39:40,047 __main__ INFO P(negative) = 99.9% -> good metacognition
+2026-04-09 03:39:40,047 __main__ INFO Class 1 (12.1% of participants): beta_error = +0.0148
+2026-04-09 03:39:40,047 __main__ INFO 95% CI: [-0.0329, +0.0586]
+2026-04-09 03:39:40,047 __main__ INFO P(negative) = 24.7% -> weak metacognition
+2026-04-09 03:39:40,047 __main__ INFO Class 2 (17.9% of participants): beta_error = +0.0129
+2026-04-09 03:39:40,047 __main__ INFO 95% CI: [-0.0704, +0.0817]
+2026-04-09 03:39:40,047 __main__ INFO P(negative) = 30.6% -> weak metacognition
+2026-04-09 03:39:40,047 __main__ INFO Class 3 (63.1% of participants): beta_error = +0.0029
+2026-04-09 03:39:40,047 __main__ INFO 95% CI: [-0.0269, +0.0322]
+2026-04-09 03:39:40,047 __main__ INFO P(negative) = 42.1% -> weak metacognition
+2026-04-09 03:39:40,047 __main__ INFO -> Classes show DIFFERENT error-confidence slopes
+2026-04-09 03:39:40,047 __main__ INFO -> Subgroup heterogeneity in metacognition detected
+2026-04-09 03:39:40,272 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/latent_class_model_comparison.png
+2026-04-09 03:39:40,707 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/latent_class_scatter.png
+2026-04-09 03:39:41,218 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/latent_class_hq_distribution.png
+2026-04-09 03:39:41,218 __main__ INFO SUBSCALE-LEVEL CLASS MEMBERSHIP ANALYSIS
+FAILED: S06_04
+Completed: Thu Apr  9 03:39:44 AM AEST 2026
+
+=== Step 5: S06_05 - Bayesian Combined GLMM ===
+Started: Thu Apr  9 03:39:44 AM AEST 2026
+2026-04-09 03:39:48,149 __main__ INFO HQ VARIANT: perceptual_composite
+2026-04-09 03:39:48,150 __main__ INFO Loading data...
+2026-04-09 03:39:49,323 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-09 03:39:49,323 __main__ INFO COMBINED HIERARCHICAL GLMM: Deviating - Error
+2026-04-09 03:39:49,323 __main__ INFO Model: outcome_z ~ theta[cl] * HQ_z + alpha[cl] + u[participant]
+2026-04-09 03:39:49,323 __main__ INFO theta[cl] = mu_global + tau_theta * theta_raw[cl]  (non-centered)
+2026-04-09 03:39:49,323 __main__ INFO 10 condition-levels, 4 conditions
+2026-04-09 03:39:49,323 __main__ INFO Preparing combined data...
+2026-04-09 03:39:49,394 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:39:49,410 __main__ INFO Covariates enabled: ['ball_B_speed_z', 'trial_number_z', 'lag1_error_z', 'tc_opposing', 'tc_concordant']
+2026-04-09 03:39:49,410 __main__ INFO Dropped 0 rows with NaN lag (0.0%)
+2026-04-09 03:39:49,411 __main__ INFO Stacked data: 4387 trials, 120 participants, 10 condition-levels
+2026-04-09 03:39:49,412 __main__ INFO cl= 0 |          Egress           |4.5| | N=  683 | mean=+0.0060 std=0.0553
+2026-04-09 03:39:49,412 __main__ INFO cl= 1 |          Egress           |7.5| | N=  668 | mean=+0.0072 std=0.0715
+2026-04-09 03:39:49,412 __main__ INFO cl= 2 |          Egress            |15| | N=  443 | mean=+0.0023 std=0.0772
+2026-04-09 03:39:49,412 __main__ INFO cl= 3 |       Mass+Size     Light (0.6) | N=  336 | mean=+0.0532 std=0.1006
+2026-04-09 03:39:49,412 __main__ INFO cl= 4 |       Mass+Size  Balanced (1.0) | N=  457 | mean=-0.0134 std=0.1216
+2026-04-09 03:39:49,412 __main__ INFO cl= 5 |       Mass+Size     Heavy (1.4) | N=  447 | mean=-0.0678 std=0.1377
+2026-04-09 03:39:49,412 __main__ INFO cl= 6 | Egress+Temporal        2 frames | N=  451 | mean=+0.0009 std=0.0741
+2026-04-09 03:39:49,412 __main__ INFO cl= 7 | Egress+Temporal        5 frames | N=  224 | mean=-0.0094 std=0.0742
+2026-04-09 03:39:49,412 __main__ INFO cl= 8 |  Egress+Overlap      0.75 ratio | N=  335 | mean=+0.0140 std=0.0693
+2026-04-09 03:39:49,412 __main__ INFO cl= 9 |  Egress+Overlap      1.25 ratio | N=  343 | mean=+0.0153 std=0.0633
+2026-04-09 03:39:49,413 __main__ INFO Building model...
+2026-04-09 03:39:49,483 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:40:33,621 S06_01_bayesian_glmm_hq_outcome INFO MCMC DIAGNOSTICS
+2026-04-09 03:40:33,622 S06_01_bayesian_glmm_hq_outcome INFO Overall: PASS
+2026-04-09 03:40:33,622 S06_01_bayesian_glmm_hq_outcome INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:40:33,622 S06_01_bayesian_glmm_hq_outcome INFO ESS bulk (min)      :  2750.69  (target: > 400)  [PASS]
+2026-04-09 03:40:33,622 S06_01_bayesian_glmm_hq_outcome INFO ESS tail (min)      :  4645.75  (target: > 400)  [PASS]
+2026-04-09 03:40:33,622 S06_01_bayesian_glmm_hq_outcome INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:40:33,662 __main__ INFO ============================================================
+2026-04-09 03:40:33,663 __main__ INFO RESULTS: Deviating Error
+2026-04-09 03:40:33,663 __main__ INFO mu_global = -0.0058 [-0.0807, 0.0718] P(>0) = 0.431
+2026-04-09 03:40:33,663 __main__ INFO tau_theta = 0.0829 [0.0395, 0.1460]
+2026-04-09 03:40:33,663 __main__ INFO I² = 0.008 [0.002, 0.022]
+2026-04-09 03:40:33,663 __main__ INFO Per-condition averages:
+2026-04-09 03:40:33,663 __main__ INFO          Egress: +0.0191 [-0.0442, +0.0835] P(>0) = 0.722
+2026-04-09 03:40:33,663 __main__ INFO       Mass+Size: -0.0894 [-0.1583, -0.0197] P(>0) = 0.007
+2026-04-09 03:40:33,663 __main__ INFO Egress+Temporal: +0.0141 [-0.0676, +0.1001] P(>0) = 0.625
+2026-04-09 03:40:33,663 __main__ INFO  Egress+Overlap: +0.0599 [-0.0223, +0.1446] P(>0) = 0.922
+2026-04-09 03:40:33,685 __main__ INFO Saved CSVs for deviating_error
+2026-04-09 03:40:34,023 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_shrinkage_deviating_error.png
+2026-04-09 03:40:34,039 __main__ INFO COMBINED HIERARCHICAL GLMM: Deviating - Confidence
+2026-04-09 03:40:34,039 __main__ INFO Model: outcome_z ~ theta[cl] * HQ_z + alpha[cl] + u[participant]
+2026-04-09 03:40:34,039 __main__ INFO theta[cl] = mu_global + tau_theta * theta_raw[cl]  (non-centered)
+2026-04-09 03:40:34,039 __main__ INFO 10 condition-levels, 4 conditions
+2026-04-09 03:40:34,039 __main__ INFO Preparing combined data...
+2026-04-09 03:40:34,170 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:40:34,187 __main__ INFO Covariates enabled: ['ball_B_speed_z', 'trial_number_z', 'lag1_confidence_z', 'tc_opposing', 'tc_concordant']
+2026-04-09 03:40:34,188 __main__ INFO Dropped 0 rows with NaN lag (0.0%)
+2026-04-09 03:40:34,190 __main__ INFO Stacked data: 4387 trials, 120 participants, 10 condition-levels
+2026-04-09 03:40:34,190 __main__ INFO cl= 0 |          Egress           |4.5| | N=  683 | mean=+0.8936 std=0.1918
+2026-04-09 03:40:34,190 __main__ INFO cl= 1 |          Egress           |7.5| | N=  668 | mean=+0.8751 std=0.2124
+2026-04-09 03:40:34,190 __main__ INFO cl= 2 |          Egress            |15| | N=  443 | mean=+0.8549 std=0.2395
+2026-04-09 03:40:34,190 __main__ INFO cl= 3 |       Mass+Size     Light (0.6) | N=  336 | mean=+0.5042 std=0.4019
+2026-04-09 03:40:34,190 __main__ INFO cl= 4 |       Mass+Size  Balanced (1.0) | N=  457 | mean=+0.5813 std=0.3933
+2026-04-09 03:40:34,190 __main__ INFO cl= 5 |       Mass+Size     Heavy (1.4) | N=  447 | mean=+0.5625 std=0.3955
+2026-04-09 03:40:34,190 __main__ INFO cl= 6 | Egress+Temporal        2 frames | N=  451 | mean=+0.8655 std=0.2266
+2026-04-09 03:40:34,190 __main__ INFO cl= 7 | Egress+Temporal        5 frames | N=  224 | mean=+0.7552 std=0.3171
+2026-04-09 03:40:34,190 __main__ INFO cl= 8 |  Egress+Overlap      0.75 ratio | N=  335 | mean=+0.8545 std=0.2390
+2026-04-09 03:40:34,190 __main__ INFO cl= 9 |  Egress+Overlap      1.25 ratio | N=  343 | mean=+0.8448 std=0.2408
+2026-04-09 03:40:34,193 __main__ INFO Building model...
+2026-04-09 03:40:34,256 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:41:13,625 S06_01_bayesian_glmm_hq_outcome INFO MCMC DIAGNOSTICS
+2026-04-09 03:41:13,625 S06_01_bayesian_glmm_hq_outcome INFO Overall: PASS
+2026-04-09 03:41:13,625 S06_01_bayesian_glmm_hq_outcome INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:41:13,625 S06_01_bayesian_glmm_hq_outcome INFO ESS bulk (min)      :   951.16  (target: > 400)  [PASS]
+2026-04-09 03:41:13,625 S06_01_bayesian_glmm_hq_outcome INFO ESS tail (min)      :  1928.93  (target: > 400)  [PASS]
+2026-04-09 03:41:13,625 S06_01_bayesian_glmm_hq_outcome INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:41:13,663 __main__ INFO ============================================================
+2026-04-09 03:41:13,663 __main__ INFO RESULTS: Deviating Confidence
+2026-04-09 03:41:13,663 __main__ INFO mu_global = 0.0575 [-0.0469, 0.1626] P(>0) = 0.857
+2026-04-09 03:41:13,663 __main__ INFO tau_theta = 0.0515 [0.0074, 0.1079]
+2026-04-09 03:41:13,663 __main__ INFO I² = 0.005 [0.000, 0.019]
+2026-04-09 03:41:13,663 __main__ INFO Per-condition averages:
+2026-04-09 03:41:13,664 __main__ INFO          Egress: +0.0782 [-0.0208, +0.1805] P(>0) = 0.941
+2026-04-09 03:41:13,664 __main__ INFO       Mass+Size: +0.0118 [-0.1061, +0.1290] P(>0) = 0.584
+2026-04-09 03:41:13,664 __main__ INFO Egress+Temporal: +0.0696 [-0.0352, +0.1783] P(>0) = 0.903
+2026-04-09 03:41:13,664 __main__ INFO  Egress+Overlap: +0.0834 [-0.0205, +0.1914] P(>0) = 0.940
+2026-04-09 03:41:13,680 __main__ INFO Saved CSVs for deviating_confidence
+2026-04-09 03:41:14,008 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_shrinkage_deviating_confidence.png
+2026-04-09 03:41:14,726 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_global_posterior_deviating.png
+2026-04-09 03:41:14,727 __main__ INFO ============================================================
+2026-04-09 03:41:14,727 __main__ INFO ERROR vs CONFIDENCE COMPARISON: Deviating
+2026-04-09 03:41:14,728 __main__ INFO delta = mu_error - mu_confidence
+2026-04-09 03:41:14,728 __main__ INFO delta = -0.0633 [-0.1593, 0.0301]
+2026-04-09 03:41:14,728 __main__ INFO P(delta > 0) = 0.087
+2026-04-09 03:41:14,731 __main__ INFO Saved comparison CSV for deviating
+2026-04-09 03:41:15,018 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_comparison_deviating.png
+2026-04-09 03:41:15,019 __main__ INFO COMBINED HIERARCHICAL GLMM: Non-Deviating - Error
+2026-04-09 03:41:15,020 __main__ INFO Model: outcome_z ~ theta[cl] * HQ_z + alpha[cl] + u[participant]
+2026-04-09 03:41:15,020 __main__ INFO theta[cl] = mu_global + tau_theta * theta_raw[cl]  (non-centered)
+2026-04-09 03:41:15,020 __main__ INFO 9 condition-levels, 2 conditions
+2026-04-09 03:41:15,020 __main__ INFO Preparing combined data...
+2026-04-09 03:41:15,092 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:41:15,103 __main__ INFO Covariates enabled: ['ball_B_speed_z', 'trial_number_z', 'lag1_error_z', 'tc_opposing', 'tc_concordant']
+2026-04-09 03:41:15,103 __main__ INFO Dropped 0 rows with NaN lag (0.0%)
+2026-04-09 03:41:15,105 __main__ INFO Stacked data: 2030 trials, 120 participants, 9 condition-levels
+2026-04-09 03:41:15,105 __main__ INFO cl= 0 |        Temporal         1 frame | N=  221 | mean=+0.0453 std=0.0598
+2026-04-09 03:41:15,105 __main__ INFO cl= 1 |        Temporal        2 frames | N=  229 | mean=+0.0437 std=0.0455
+2026-04-09 03:41:15,105 __main__ INFO cl= 2 |        Temporal        3 frames | N=  228 | mean=+0.0367 std=0.0371
+2026-04-09 03:41:15,105 __main__ INFO cl= 3 |        Temporal        4 frames | N=  229 | mean=+0.0343 std=0.0382
+2026-04-09 03:41:15,105 __main__ INFO cl= 4 |        Temporal        5 frames | N=  226 | mean=+0.0532 std=0.0624
+2026-04-09 03:41:15,105 __main__ INFO cl= 5 |         Overlap            0.75 | N=  223 | mean=+0.0350 std=0.0518
+2026-04-09 03:41:15,105 __main__ INFO cl= 6 |         Overlap            0.90 | N=  218 | mean=+0.0430 std=0.0430
+2026-04-09 03:41:15,105 __main__ INFO cl= 7 |         Overlap            1.10 | N=  227 | mean=+0.0353 std=0.0365
+2026-04-09 03:41:15,105 __main__ INFO cl= 8 |         Overlap            1.25 | N=  229 | mean=+0.0355 std=0.0430
+2026-04-09 03:41:15,106 __main__ INFO Building model...
+2026-04-09 03:41:15,166 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:41:38,567 S06_01_bayesian_glmm_hq_outcome INFO MCMC DIAGNOSTICS
+2026-04-09 03:41:38,567 S06_01_bayesian_glmm_hq_outcome INFO Overall: PASS
+2026-04-09 03:41:38,567 S06_01_bayesian_glmm_hq_outcome INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:41:38,567 S06_01_bayesian_glmm_hq_outcome INFO ESS bulk (min)      :   766.12  (target: > 400)  [PASS]
+2026-04-09 03:41:38,567 S06_01_bayesian_glmm_hq_outcome INFO ESS tail (min)      :  1823.48  (target: > 400)  [PASS]
+2026-04-09 03:41:38,567 S06_01_bayesian_glmm_hq_outcome INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:41:38,601 __main__ INFO ============================================================
+2026-04-09 03:41:38,601 __main__ INFO RESULTS: Non-Deviating Error
+2026-04-09 03:41:38,601 __main__ INFO mu_global = 0.1715 [0.0428, 0.2958] P(>0) = 0.996
+2026-04-09 03:41:38,601 __main__ INFO tau_theta = 0.0452 [0.0036, 0.1056]
+2026-04-09 03:41:38,601 __main__ INFO I² = 0.005 [0.000, 0.020]
+2026-04-09 03:41:38,601 __main__ INFO Per-condition averages:
+2026-04-09 03:41:38,601 __main__ INFO        Temporal: +0.1864 [+0.0600, +0.3107] P(>0) = 0.998
+2026-04-09 03:41:38,602 __main__ INFO         Overlap: +0.1566 [+0.0301, +0.2829] P(>0) = 0.991
+2026-04-09 03:41:38,620 __main__ INFO Saved CSVs for non_deviating_error
+2026-04-09 03:41:38,923 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_shrinkage_non_deviating_error.png
+2026-04-09 03:41:38,925 __main__ INFO COMBINED HIERARCHICAL GLMM: Non-Deviating - Confidence
+2026-04-09 03:41:38,925 __main__ INFO Model: outcome_z ~ theta[cl] * HQ_z + alpha[cl] + u[participant]
+2026-04-09 03:41:38,926 __main__ INFO theta[cl] = mu_global + tau_theta * theta_raw[cl]  (non-centered)
+2026-04-09 03:41:38,926 __main__ INFO 9 condition-levels, 2 conditions
+2026-04-09 03:41:38,926 __main__ INFO Preparing combined data...
+2026-04-09 03:41:39,025 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:41:39,038 __main__ INFO Covariates enabled: ['ball_B_speed_z', 'trial_number_z', 'lag1_confidence_z', 'tc_opposing', 'tc_concordant']
+2026-04-09 03:41:39,038 __main__ INFO Dropped 0 rows with NaN lag (0.0%)
+2026-04-09 03:41:39,040 __main__ INFO Stacked data: 2030 trials, 120 participants, 9 condition-levels
+2026-04-09 03:41:39,040 __main__ INFO cl= 0 |        Temporal         1 frame | N=  221 | mean=+0.8763 std=0.2168
+2026-04-09 03:41:39,040 __main__ INFO cl= 1 |        Temporal        2 frames | N=  229 | mean=+0.8995 std=0.1657
+2026-04-09 03:41:39,041 __main__ INFO cl= 2 |        Temporal        3 frames | N=  228 | mean=+0.8870 std=0.2058
+2026-04-09 03:41:39,041 __main__ INFO cl= 3 |        Temporal        4 frames | N=  229 | mean=+0.8283 std=0.2848
+2026-04-09 03:41:39,041 __main__ INFO cl= 4 |        Temporal        5 frames | N=  226 | mean=+0.8403 std=0.2568
+2026-04-09 03:41:39,041 __main__ INFO cl= 5 |         Overlap            0.75 | N=  223 | mean=+0.9002 std=0.1909
+2026-04-09 03:41:39,041 __main__ INFO cl= 6 |         Overlap            0.90 | N=  218 | mean=+0.8863 std=0.2076
+2026-04-09 03:41:39,041 __main__ INFO cl= 7 |         Overlap            1.10 | N=  227 | mean=+0.8725 std=0.2264
+2026-04-09 03:41:39,041 __main__ INFO cl= 8 |         Overlap            1.25 | N=  229 | mean=+0.8964 std=0.1927
+2026-04-09 03:41:39,043 __main__ INFO Building model...
+2026-04-09 03:41:39,099 __main__ INFO Sampling posterior (2000 draws, 2000 tune, 4 chains)...
+2026-04-09 03:42:01,943 S06_01_bayesian_glmm_hq_outcome INFO MCMC DIAGNOSTICS
+2026-04-09 03:42:01,943 S06_01_bayesian_glmm_hq_outcome INFO Overall: PASS
+2026-04-09 03:42:01,943 S06_01_bayesian_glmm_hq_outcome INFO R-hat (max)         :     1.00  (target: < 1.01)  [PASS]
+2026-04-09 03:42:01,943 S06_01_bayesian_glmm_hq_outcome INFO ESS bulk (min)      :  1233.75  (target: > 400)  [PASS]
+2026-04-09 03:42:01,943 S06_01_bayesian_glmm_hq_outcome INFO ESS tail (min)      :  2723.47  (target: > 400)  [PASS]
+2026-04-09 03:42:01,943 S06_01_bayesian_glmm_hq_outcome INFO Divergences         :     0.00  (target: = 0)  [PASS]
+2026-04-09 03:42:01,981 __main__ INFO ============================================================
+2026-04-09 03:42:01,982 __main__ INFO RESULTS: Non-Deviating Confidence
+2026-04-09 03:42:01,982 __main__ INFO mu_global = 0.1089 [-0.0081, 0.2261] P(>0) = 0.967
+2026-04-09 03:42:01,982 __main__ INFO tau_theta = 0.0197 [0.0008, 0.0605]
+2026-04-09 03:42:01,982 __main__ INFO I² = 0.001 [0.000, 0.007]
+2026-04-09 03:42:01,982 __main__ INFO Per-condition averages:
+2026-04-09 03:42:01,982 __main__ INFO        Temporal: +0.1103 [-0.0052, +0.2269] P(>0) = 0.969
+2026-04-09 03:42:01,982 __main__ INFO         Overlap: +0.1077 [-0.0091, +0.2261] P(>0) = 0.966
+2026-04-09 03:42:02,002 __main__ INFO Saved CSVs for non_deviating_confidence
+2026-04-09 03:42:02,301 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_shrinkage_non_deviating_confidence.png
+2026-04-09 03:42:03,350 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_global_posterior_non_deviating.png
+2026-04-09 03:42:03,351 __main__ INFO ============================================================
+2026-04-09 03:42:03,351 __main__ INFO ERROR vs CONFIDENCE COMPARISON: Non-Deviating
+2026-04-09 03:42:03,352 __main__ INFO delta = mu_error - mu_confidence
+2026-04-09 03:42:03,352 __main__ INFO delta = 0.0627 [-0.0151, 0.1431]
+2026-04-09 03:42:03,352 __main__ INFO P(delta > 0) = 0.958
+2026-04-09 03:42:03,356 __main__ INFO Saved comparison CSV for non_deviating
+2026-04-09 03:42:03,664 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/bayesian_summary/perceptual_composite/bayesian_combined_comparison_non_deviating.png
+2026-04-09 03:42:03,664 __main__ INFO COMBINED HIERARCHICAL GLMM COMPLETE
+Completed: Thu Apr  9 03:42:12 AM AEST 2026
+
+=== Step 6: S06_06 - Bayesian Mediation (egress) ===
+Started: Thu Apr  9 03:42:12 AM AEST 2026
+2026-04-09 03:42:16,175 __main__ INFO ======================================================================
+2026-04-09 03:42:16,175 __main__ INFO BAYESIAN MEDIATION ANALYSIS: HQ -> Error -> Confidence (Egress)
+2026-04-09 03:42:16,175 __main__ INFO ======================================================================
+2026-04-09 03:42:16,175 __main__ INFO HQ VARIANT: perceptual_composite
+2026-04-09 03:42:16,176 __main__ INFO Loading data...
+2026-04-09 03:42:17,353 __main__ INFO Loaded 9092 trials, 121 participants
+2026-04-09 03:42:17,417 __main__ INFO Correlation perceptual_composite vs HQ_composite: r=0.957
+2026-04-09 03:42:17,422 __main__ INFO Egress subset: 1794 trials, 120 participants
+2026-04-09 03:42:17,423 __main__ INFO   |4.5|: 683 trials, 120 participants
+2026-04-09 03:42:17,424 __main__ INFO   |7.5|: 668 trials, 120 participants
+2026-04-09 03:42:17,425 __main__ INFO   |15|: 443 trials, 119 participants
+2026-04-09 03:42:17,426 __main__ INFO ------------------------------------------------------------
+2026-04-09 03:42:17,426 __main__ INFO LEVEL: |4.5|  (egress magnitude = 4.5)
+2026-04-09 03:42:17,426 __main__ INFO ------------------------------------------------------------
+2026-04-09 03:42:17,427 __main__ INFO   Trials: 683, Participants: 120
+2026-04-09 03:42:17,427 __main__ INFO   Building mediation model...
+2026-04-09 03:42:17,484 __main__ INFO   Sampling: 1000 draws, 1000 tune, 4 chains, target_accept=0.95
+2026-04-09 03:42:33,711 __main__ INFO   Diagnostics [|4.5|]: rhat_max=1.0083, ESS_bulk_min=695, ESS_tail_min=703, divergences=0  [PASS]
+2026-04-09 03:42:33,715 __main__ INFO   MEDIATION SUMMARY for |4.5|:
+2026-04-09 03:42:33,716 __main__ INFO     a_hq        : +0.0114  [-0.0707, +0.0932]  P(>0)=61.6%  Credible: no
+2026-04-09 03:42:33,716 __main__ INFO     b_error     : -0.0024  [-0.0137, +0.0090]  P(>0)=34.4%  Credible: no
+2026-04-09 03:42:33,716 __main__ INFO     c_prime     : +0.0171  [-0.0070, +0.0417]  P(>0)=91.6%  Credible: no
+2026-04-09 03:42:33,716 __main__ INFO     indirect    : -0.0000  [-0.0006, +0.0005]  P(>0)=49.0%  Credible: no
+2026-04-09 03:42:33,716 __main__ INFO     total       : +0.0171  [-0.0071, +0.0417]  P(>0)=91.5%  Credible: no
+2026-04-09 03:42:33,716 __main__ INFO     prop_med   : 0.1%
+2026-04-09 03:42:33,716 __main__ INFO ------------------------------------------------------------
+2026-04-09 03:42:33,716 __main__ INFO LEVEL: |7.5|  (egress magnitude = 7.5)
+2026-04-09 03:42:33,716 __main__ INFO ------------------------------------------------------------
+2026-04-09 03:42:33,726 __main__ INFO   Trials: 668, Participants: 120
+2026-04-09 03:42:33,726 __main__ INFO   Building mediation model...
+2026-04-09 03:42:33,774 __main__ INFO   Sampling: 1000 draws, 1000 tune, 4 chains, target_accept=0.95
+2026-04-09 03:42:47,983 __main__ INFO   Diagnostics [|7.5|]: rhat_max=1.0079, ESS_bulk_min=1273, ESS_tail_min=1920, divergences=0  [PASS]
+2026-04-09 03:42:47,986 __main__ INFO   MEDIATION SUMMARY for |7.5|:
+2026-04-09 03:42:47,986 __main__ INFO     a_hq        : +0.0029  [-0.0699, +0.0739]  P(>0)=52.9%  Credible: no
+2026-04-09 03:42:47,986 __main__ INFO     b_error     : -0.0023  [-0.0139, +0.0098]  P(>0)=34.6%  Credible: no
+2026-04-09 03:42:47,986 __main__ INFO     c_prime     : +0.0292  [+0.0002, +0.0589]  P(>0)=97.6%  Credible: YES
+2026-04-09 03:42:47,986 __main__ INFO     indirect    : -0.0000  [-0.0005, +0.0005]  P(>0)=50.0%  Credible: no
+2026-04-09 03:42:47,986 __main__ INFO     total       : +0.0292  [+0.0002, +0.0588]  P(>0)=97.6%  Credible: YES
+2026-04-09 03:42:47,986 __main__ INFO     prop_med   : -0.1%
+2026-04-09 03:42:47,986 __main__ INFO ------------------------------------------------------------
+2026-04-09 03:42:47,987 __main__ INFO LEVEL: |15|  (egress magnitude = 15.0)
+2026-04-09 03:42:47,987 __main__ INFO ------------------------------------------------------------
+2026-04-09 03:42:47,990 __main__ INFO   Trials: 443, Participants: 119
+2026-04-09 03:42:47,990 __main__ INFO   Building mediation model...
+2026-04-09 03:42:48,038 __main__ INFO   Sampling: 1000 draws, 1000 tune, 4 chains, target_accept=0.95
+2026-04-09 03:43:00,029 __main__ INFO   Diagnostics [|15|]: rhat_max=1.0060, ESS_bulk_min=1657, ESS_tail_min=2025, divergences=0  [PASS]
+2026-04-09 03:43:00,032 __main__ INFO   MEDIATION SUMMARY for |15|:
+2026-04-09 03:43:00,033 __main__ INFO     a_hq        : +0.0621  [-0.0297, +0.1527]  P(>0)=91.2%  Credible: no
+2026-04-09 03:43:00,033 __main__ INFO     b_error     : -0.0053  [-0.0248, +0.0141]  P(>0)=29.9%  Credible: no
+2026-04-09 03:43:00,033 __main__ INFO     c_prime     : +0.0151  [-0.0145, +0.0462]  P(>0)=84.1%  Credible: no
+2026-04-09 03:43:00,033 __main__ INFO     indirect    : -0.0003  [-0.0022, +0.0011]  P(>0)=33.4%  Credible: no
+2026-04-09 03:43:00,033 __main__ INFO     total       : +0.0148  [-0.0148, +0.0458]  P(>0)=83.7%  Credible: no
+2026-04-09 03:43:00,033 __main__ INFO     prop_med   : 1.4%
+2026-04-09 03:43:00,043 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite/bayesian_mediation_egress_magnitude.csv
+2026-04-09 03:43:00,582 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/mediation_path_diagram.png
+2026-04-09 03:43:00,787 __main__ INFO Saved: /fs04/fc37/adam/projects/physics_dev/figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/mediation_forest.png
+2026-04-09 03:43:00,788 __main__ INFO ======================================================================
+2026-04-09 03:43:00,788 __main__ INFO DONE. 3 levels analyzed, CSV + 2 figures saved.
+2026-04-09 03:43:00,788 __main__ INFO ======================================================================
+Completed: Thu Apr  9 03:43:09 AM AEST 2026
+
+=== Step 7: S06_07 - Halfeye Posterior Plots ===
+Started: Thu Apr  9 03:43:09 AM AEST 2026
+=== Bayesian half-eye & formula ===
+
+  HQ variant: perceptual_composite
+
+  Mode: combined (error | confidence side-by-side)
+
+--- egress_magnitude ---
+  saved -> figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/halfeye_combined_egress_magnitude.png
+  saved -> figures/v5/by_subcondition/egress/bayesian_glmm/magnitude/perceptual_composite/halfeye_combined_egress_magnitude.svg
+--- temporal ---
+  saved -> figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/halfeye_combined_temporal.png
+  saved -> figures/v5/by_subcondition/temporal/bayesian_glmm/perceptual_composite/halfeye_combined_temporal.svg
+--- overlap ---
+  saved -> figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/halfeye_combined_overlap.png
+  saved -> figures/v5/by_subcondition/overlap/bayesian_glmm/perceptual_composite/halfeye_combined_overlap.svg
+--- mass_size ---
+  saved -> figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/halfeye_combined_mass_size.png
+  saved -> figures/v5/by_subcondition/mass+size/bayesian_glmm/perceptual_composite/halfeye_combined_mass_size.svg
+--- egress_temporal ---
+  SKIP combined: error (bayesian_posterior_samples_egress_temporal.npz), confidence (bayesian_confidence_posterior_samples_egress_temporal.npz) not found (run S06_01 --egress-temporal first)
+--- egress_overlap ---
+  SKIP combined: error (bayesian_posterior_samples_egress_overlap.npz), confidence (bayesian_confidence_posterior_samples_egress_overlap.npz) not found (run S06_01 --egress-overlap first)
+  saved -> figures/project-images/bayesian_glmm_formula.svg
+  saved -> figures/project-images/bayesian_glmm_formula.png
+
+Done.
+Completed: Thu Apr  9 03:43:16 AM AEST 2026
+
+=== Step 8: S06_07 - Bayesian Mouse Metrics ===
+Started: Thu Apr  9 03:43:16 AM AEST 2026
+2026-04-09 03:43:19,304 __main__ INFO S06_07 BAYESIAN MOUSE METRICS: HQ -> Mouse Movement
+2026-04-09 03:43:19,304 __main__ INFO Sampling: 2000 draws, 1000 tune, 4 chains
+2026-04-09 03:43:19,304 __main__ INFO HQ variant: perceptual_composite
+FAILED: S06_07 mouse_metrics
+Completed: Thu Apr  9 03:43:21 AM AEST 2026
+
+============================================================
+Output Verification
+============================================================
+  MISSING: S06_01 error for egress_magnitude
+  MISSING: S06_01 confidence for egress_magnitude
+  MISSING: S06_01 error for temporal
+  MISSING: S06_01 confidence for temporal
+  MISSING: S06_01 error for overlap
+  MISSING: S06_01 confidence for overlap
+  MISSING: S06_01 error for mass_size
+  MISSING: S06_01 confidence for mass_size
+  MISSING: S06_02 metacognition outputs
+  Output dir: data/human_v5/analysis_outputs/bayesian_glmm/perceptual_composite
+  Total CSV files: 94
+  Missing expected outputs: 9
+
+============================================================
+MCMC Diagnostics Check
+============================================================
+  Divergence warnings: 3
+  Rhat warnings:       0
+0
+
+============================================================
+JOB METRICS
+============================================================
+Variant:   perceptual_composite
+Start:     Thu Apr  9 03:02:12 AM AEST 2026
+End:       Thu Apr  9 03:43:21 AM AEST 2026
+Steps failed: 2
+Outputs missing: 9
+
+JobID           Elapsed     MaxRSS  MaxVMSize  AllocCPUS      State 
+------------ ---------- ---------- ---------- ---------- ---------- 
+54656884       00:41:09                                4    RUNNING 
+54656884.ba+   00:41:09                                4    RUNNING 
+54656884.ex+   00:41:09                                4    RUNNING 
+============================================================
+STATUS: perceptual_composite FAILED (steps_failed=2, missing=9)

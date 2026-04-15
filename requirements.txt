@@ -1,0 +1,35 @@
+# Physics Perception Study - Pip Requirements
+# ============================================
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# For cluster/HPC systems without conda, use this file.
+
+# Core
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.10
+seaborn>=0.12
+
+# Statistics & ML
+scikit-learn>=1.2
+statsmodels>=0.14
+
+# Bayesian Analysis
+pymc>=5.20
+arviz>=0.20
+pytensor>=2.20
+
+# DDM Analysis
+pyddm>=0.9.0
+
+# Physics Simulation Engine
+# Development: pip install -e ../physicsTask
+# Production:  pip install git+https://github.com/adammanoogian/physicsTask.git
+physicsTask>=1.0.0
+
+# Code Quality
+ruff>=0.4
+mypy>=1.10

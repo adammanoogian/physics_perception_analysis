@@ -1,0 +1,4 @@
+condition,level,level_label,max_rhat,rhat_pass,min_ess_bulk,ess_bulk_pass,min_ess_tail,ess_tail_pass,n_divergences,divergences_pass
+egress_magnitude,4.5,|4.5|,1.069191749873854,False,49.94514739184316,False,43.89914541956714,False,0,True
+egress_magnitude,7.5,|7.5|,1.1970335684211513,False,16.477765224656498,False,55.200243034809695,False,0,True
+egress_magnitude,15.0,|15|,1.2967834858313416,False,12.65309163587013,False,62.52201964005855,False,0,True

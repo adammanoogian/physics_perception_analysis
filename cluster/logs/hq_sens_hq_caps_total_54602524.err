@@ -1,0 +1,38 @@
+ERROR (pytensor.graph.rewriting.basic): Rewrite failure due to: constant_folding
+ERROR (pytensor.graph.rewriting.basic): node: ExpandDims{axis=0}(2)
+ERROR (pytensor.graph.rewriting.basic): TRACEBACK:
+ERROR (pytensor.graph.rewriting.basic): Traceback (most recent call last):
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/graph/rewriting/basic.py", line 1922, in process_node
+    replacements = node_rewriter.transform(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/graph/rewriting/basic.py", line 1086, in transform
+    return self.fn(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/tensor/rewriting/basic.py", line 1160, in constant_folding
+    return unconditional_constant_folding.transform(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/graph/rewriting/basic.py", line 1086, in transform
+    return self.fn(fgraph, node)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/tensor/rewriting/basic.py", line 1109, in unconditional_constant_folding
+    thunk = node.op.make_thunk(node, storage_map, compute_map, no_recycling=[])
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/op.py", line 125, in make_thunk
+    return self.make_c_thunk(node, storage_map, compute_map, no_recycling)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/op.py", line 84, in make_c_thunk
+    outputs = cl.make_thunk(
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/basic.py", line 1185, in make_thunk
+    cthunk, module, in_storage, out_storage, error_storage = self.__compile__(
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/basic.py", line 1102, in __compile__
+    thunk, module = self.cthunk_factory(
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/basic.py", line 1626, in cthunk_factory
+    module = cache.module_from_key(key=key, lnk=self)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/cmodule.py", line 1217, in module_from_key
+    module = self._get_from_hash(module_hash, key)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/link/c/cmodule.py", line 1120, in _get_from_hash
+    with lock_ctx():
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/pytensor/compile/compilelock.py", line 78, in lock_ctx
+    fl.acquire(timeout=timeout)
+  File "/scratch/fc37/aman0087/conda/envs/ds_env/lib/python3.10/site-packages/filelock/_api.py", line 510, in acquire
+    raise Timeout(lock_filename)  # noqa: TRY301
+filelock._error.Timeout: The file lock '/home/aman0087/.pytensor/compiledir_Linux-5.14-el9_6.x86_64-x86_64-with-glibc2.34-x86_64-3.10.20-64/.lock' could not be acquired.
+
+2026-04-08 03:38:34.111156: F external/xla/xla/parse_flags_from_env.cc:224] Unknown flags in XLA_FLAGS: --xla_cpu_parallel_codegen_split_count=1  --xla_cpu_parallel_codegen_split_count=1 
+/var/spool/slurmd/job54602524/slurm_script: line 103: 42772 Aborted                 (core dumped) python scripts/pipeline/S06_01_bayesian_glmm_hq_outcome.py --outcome both --hq-variance --egress-mag --temporal --overlap --mass-size --hq-variant "$VARIANT" --nuts-sampler numpyro

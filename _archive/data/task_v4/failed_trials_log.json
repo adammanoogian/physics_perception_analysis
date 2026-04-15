@@ -1,0 +1,202 @@
+[
+  {
+    "run_index": 5,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 1.0,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "final_overlap",
+    "initial_velocities": {
+      "A_vx": 0.0125,
+      "A_vy": 0.0425,
+      "B_vx": -0.0125,
+      "B_vy": 0.0425
+    }
+  },
+  {
+    "run_index": 10,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 1.0,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "final_overlap",
+    "initial_velocities": {
+      "A_vx": 0.0125,
+      "A_vy": 0.0425,
+      "B_vx": -0.0125,
+      "B_vy": 0.0425
+    }
+  },
+  {
+    "run_index": 17,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 0.6,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "side_wall_bounce (count=61)",
+    "initial_velocities": {
+      "A_vx": 0.00885,
+      "A_vy": 0.030090000000000002,
+      "B_vx": -0.00885,
+      "B_vy": 0.030090000000000002
+    }
+  },
+  {
+    "run_index": 19,
+    "block_type": "michotte_angle",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.25,
+      "egress": -15.0,
+      "temporal": 0,
+      "mass": 1.0,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "no_catch_zone_hit",
+    "initial_velocities": {
+      "A_vx": -0.0021435935394489816,
+      "A_vy": 0.008,
+      "B_vx": 0.0,
+      "B_vy": 0.0
+    }
+  },
+  {
+    "run_index": 22,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 1.4,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "final_overlap",
+    "initial_velocities": {
+      "A_vx": 0.005,
+      "A_vy": 0.017,
+      "B_vx": -0.005,
+      "B_vy": 0.017
+    }
+  },
+  {
+    "run_index": 30,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 1.4,
+      "size": 1.3
+    },
+    "retry_count": 3,
+    "failure_reason": "side_wall_bounce (count=85)",
+    "initial_velocities": {
+      "A_vx": 0.0125,
+      "A_vy": 0.0425,
+      "B_vx": -0.0125,
+      "B_vy": 0.0425
+    }
+  },
+  {
+    "run_index": 38,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 1.0,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "final_overlap",
+    "initial_velocities": {
+      "A_vx": 0.0125,
+      "A_vy": 0.0425,
+      "B_vx": -0.0125,
+      "B_vy": 0.0425
+    }
+  },
+  {
+    "run_index": 47,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 0.6,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "side_wall_bounce (count=61)",
+    "initial_velocities": {
+      "A_vx": 0.00885,
+      "A_vy": 0.030090000000000002,
+      "B_vx": -0.00885,
+      "B_vy": 0.030090000000000002
+    }
+  },
+  {
+    "run_index": 53,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 1.0,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "final_overlap",
+    "initial_velocities": {
+      "A_vx": 0.0125,
+      "A_vy": 0.0425,
+      "B_vx": -0.0125,
+      "B_vy": 0.0425
+    }
+  },
+  {
+    "run_index": 54,
+    "block_type": "two_random",
+    "occlusion_type": "standard",
+    "physics_conditions": {
+      "overlap": 1.0,
+      "egress": 0.0,
+      "temporal": 0,
+      "mass": 1.0,
+      "size": 1.0
+    },
+    "retry_count": 3,
+    "failure_reason": "final_overlap",
+    "initial_velocities": {
+      "A_vx": 0.0125,
+      "A_vy": 0.0425,
+      "B_vx": -0.0125,
+      "B_vy": 0.0425
+    }
+  }
+]

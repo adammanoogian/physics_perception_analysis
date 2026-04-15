@@ -1,0 +1,322 @@
+\documentclass[man,12pt,natbib]{apa7}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{[YOUR TITLE]}
+\shorttitle{[SHORT TITLE]}
+\author{[AUTHORS]}
+\affiliation{[INSTITUTION]}
+
+\abstract{[WRITE YOUR ABSTRACT: 150-250 words summarizing purpose, methods, key findings]}
+
+\keywords{physics prediction, psychotic-like experiences, metacognition, [add more]}
+
+\begin{document}
+\maketitle
+
+%==============================================================================
+% SECTION 1: INTRODUCTION
+%==============================================================================
+
+\section{Introduction}
+
+[YOUR INTERPRETATION: Introduce the research question. What are you investigating and why does it matter?]
+
+[YOUR INTERPRETATION: Brief background - what do we know about physics prediction and psychotic-like experiences?]
+
+[YOUR INTERPRETATION: State your main hypothesis or research question]
+
+%==============================================================================
+% SECTION 1: METHOD - Psychometric Assessment
+%==============================================================================
+
+\section{Method}
+
+\subsection{Participants}
+
+%%STAT:Nparticipants%% participants completed the physics prediction task, contributing %%STAT:Ntrials%% total trials. [YOUR INTERPRETATION: Add recruitment details, compensation, exclusion criteria]
+
+\subsection{Psychometric Assessments}
+
+Participants completed three validated psychometric scales assessing psychotic-like experiences in the general population:
+
+\subsubsection{Peters Delusion Inventory (PDI)}
+
+The 21-item PDI assesses delusional ideation. For each item, participants indicate binary endorsement (yes/no) and, if endorsed, rate distress, preoccupation, and conviction on 5-point scales. We computed four subscales:
+
+\begin{itemize}
+    \item \textbf{Endorsement}: Count of endorsed items (0--21)
+    \item \textbf{Distress}: Sum of distress ratings across endorsed items
+    \item \textbf{Preoccupation}: Sum of preoccupation ratings
+    \item \textbf{Conviction}: Sum of conviction ratings
+\end{itemize}
+
+In our sample, PDI total scores ranged from [MIN] to [MAX] ($M$ = %%STAT:PDImean%%, $SD$ = %%STAT:PDISD%%).
+
+\subsubsection{Schizotypal Personality Questionnaire - Brief Revised Updated (SPQ-BRU)}
+
+The 32-item SPQ-BRU measures schizotypal personality traits on a 5-point Likert scale (0--4). Following the validated factor structure, we computed four subscales:
+
+\begin{itemize}
+    \item \textbf{Paranoid/Suspiciousness}: Items 1--6 (range: 0--24)
+    \item \textbf{Negative/Interpersonal}: Items 7--12 (range: 0--24)
+    \item \textbf{Disorganized/Odd}: Items 13--20 (range: 0--32)
+    \item \textbf{Cognitive-Perceptual}: Items 21--32 (range: 0--48)
+\end{itemize}
+
+SPQ total scores in our sample ranged from [MIN] to [MAX] ($M$ = %%STAT:SPQmean%%, $SD$ = %%STAT:SPQSD%%).
+
+\subsubsection{Cardiff Anomalous Perceptions Scale (CAPS)}
+
+The 32-item CAPS assesses anomalous perceptual experiences using the same endorsement-plus-rating structure as the PDI. We computed four subscales: Endorsement, Distress, Intrusiveness, and Frequency.
+
+CAPS total scores ranged from [MIN] to [MAX] ($M$ = %%STAT:CAPSmean%%, $SD$ = %%STAT:CAPSSD%%).
+
+\subsubsection{Scale Distributions}
+
+Figure~\ref{fig:scale_distributions} shows the distribution of total scores across all three psychometric scales. [YOUR INTERPRETATION: Describe the distributions - are they normally distributed? Skewed? What does this tell us about the sample?]
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{%%FIG:scale_distributions%%}
+\caption{Distribution of psychometric scale total scores. Left: Peters Delusion Inventory (PDI). Center: Schizotypal Personality Questionnaire (SPQ-BRU). Right: Cardiff Anomalous Perceptions Scale (CAPS).}
+\label{fig:scale_distributions}
+\end{figure}
+
+\subsection{Physics Prediction Task}
+
+[YOUR INTERPRETATION: Briefly describe the task - collision events, five manipulations (egress angle, object overlap, temporal delay, mass ratio, size ratio), dependent variables (directional error, absolute error, confidence, reaction time)]
+
+%==============================================================================
+% SECTION 1: RESULTS - Psychometric Clustering and Hallucinatory Quotient
+%==============================================================================
+
+\section{Results}
+
+\subsection{Psychometric Clustering: Identifying Distinct Profiles}
+
+[YOUR INTERPRETATION: Introduce why you're doing clustering. Why not just use continuous scores? What advantage does identifying subtypes provide?]
+
+\subsubsection{Clustering Method}
+
+To identify distinct psychometric subtypes, we performed k-means clustering on standardized subscale scores. All 12 subscales (4 SPQ + 4 PDI + 4 CAPS) were z-scored and entered into k-means clustering with $k$ ranging from 2 to 6. We selected the optimal number of clusters using the silhouette method, which quantifies how well each participant fits their assigned cluster relative to other clusters. The k-means algorithm (scikit-learn, random\_state=42, n\_init=50) was run with 50 random initializations to ensure stable solutions.
+
+\subsubsection{Optimal Cluster Solution}
+
+Silhouette analysis indicated an optimal \textbf{two-cluster solution} (Figure~\ref{fig:optimal_clusters}). The two-cluster solution showed the highest average silhouette score, indicating clear separation between groups while maintaining cluster cohesion.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{%%FIG:optimal_clusters%%}
+\caption{Silhouette analysis for cluster solutions ranging from $k$ = 2 to 6. The two-cluster solution showed the highest average silhouette coefficient, indicating optimal separation and cohesion.}
+\label{fig:optimal_clusters}
+\end{figure}
+
+\subsubsection{Cluster Profiles: High vs. Low Psychometric Groups}
+
+The two-cluster solution identified distinct psychometric profiles (see Figure~\ref{fig:cluster_radar} for visualization across all 12 subscales):
+
+\begin{itemize}
+    \item \textbf{Cluster 1 (High Psychometric, n=16, 57\%)}: Elevated scores across all psychometric subscales
+    \item \textbf{Cluster 2 (Low Psychometric, n=12, 43\%)}: Lower scores across all subscales
+\end{itemize}
+
+We refer to these groups as ``High HQ'' (Hallucinatory Quotient) and ``Low HQ'' respectively, representing participants with high vs. low levels of psychotic-like experiences.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{%%FIG:cluster_radar_plot%%}
+\caption{Radar plot showing mean standardized subscale scores for High HQ (Cluster 1, orange) and Low HQ (Cluster 2, blue) groups across all 12 psychometric subscales. High HQ participants showed consistently elevated scores across all dimensions of psychotic-like experiences.}
+\label{fig:cluster_radar}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{%%FIG:cluster_comparison_bars%%}
+\caption{Subscale comparison between High HQ and Low HQ groups. Bars show mean scores $\pm$ SEM. [YOUR INTERPRETATION: Which subscales show the largest differences? What does this tell us about the nature of the High HQ profile?]}
+\label{fig:cluster_comparison}
+\end{figure}
+
+\subsubsection{Subscale Scores by Cluster}
+
+Table~\ref{tab:cluster_subscales} presents detailed descriptive statistics for each subscale stratified by cluster membership.
+
+\begin{table}[h]
+\centering
+\caption{Psychometric Subscale Scores by Cluster}
+\label{tab:cluster_subscales}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Subscale} & \textbf{High HQ (n=16)} & \textbf{Low HQ (n=12)} \\
+& $M$ ($SD$) & $M$ ($SD$) \\
+\midrule
+\multicolumn{3}{l}{\textit{SPQ Subscales}} \\
+Paranoid/Suspiciousness & 15.50 (2.83) & 6.58 (3.18) \\
+Negative/Interpersonal & 14.75 (4.86) & 7.00 (4.24) \\
+Disorganized/Odd & 23.62 (6.25) & 12.50 (4.01) \\
+Cognitive-Perceptual & 20.25 (7.83) & 10.33 (5.69) \\
+\midrule
+\multicolumn{3}{l}{\textit{PDI Subscales}} \\
+Endorsement & 5.31 (3.09) & 1.50 (1.45) \\
+Distress & [HIGH] & [LOW] \\
+Preoccupation & [HIGH] & [LOW] \\
+Conviction & [HIGH] & [LOW] \\
+\midrule
+\multicolumn{3}{l}{\textit{CAPS Subscales}} \\
+Endorsement & [HIGH] & [LOW] \\
+Distress & [HIGH] & [LOW] \\
+Intrusiveness & [HIGH] & [LOW] \\
+Frequency & [HIGH] & [LOW] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+[YOUR INTERPRETATION: Discuss the cluster profiles. Cluster 1 showed substantially higher scores on all dimensions, with the largest differences in paranoid ideation (Cohen's d = 2.95) and PDI endorsement (Cohen's d = 1.54). What does this pattern suggest about the underlying structure of psychotic-like experiences?]
+
+\subsubsection{Cluster Visualization in Principal Component Space}
+
+Figure~\ref{fig:pca_clusters} shows the cluster structure visualized in the first two principal components of the 12-dimensional subscale space. [YOUR INTERPRETATION: How well separated are the clusters in reduced space? Does this support the validity of the two-cluster solution?]
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{%%FIG:pca_analysis%%}
+\caption{PCA visualization of cluster structure. Points represent individual participants colored by cluster assignment (High HQ = orange, Low HQ = blue). The first two principal components explain [XX]\% of total variance in subscale scores.}
+\label{fig:pca_clusters}
+\end{figure}
+
+%==============================================================================
+% SECTION 2: RESULTS - Physics Manipulation Effects (continues below)
+%==============================================================================
+
+\subsection{Effects of Physics Violations}
+
+[YOUR INTERPRETATION: Introduce this section - which physics manipulation is most important for your story?]
+
+\paragraph{Egress Manipulation.}
+
+Systematic violations of post-collision trajectory angle significantly affected directional error, $F$(%%STAT:egressDirectionalErrorANOVADFbetween%%, %%STAT:egressDirectionalErrorANOVADFwithin%%) = %%STAT:egressDirectionalErrorANOVAF%%, $p$ %%STAT:egressDirectionalErrorANOVAP%%, $\eta^2$ = %%STAT:egressDirectionalErrorANOVAEtaSq%%.
+
+[YOUR INTERPRETATION: What does this mean? Why is directional error affected but not absolute error?]
+
+%%FIG:egress_directional_error_by_level%%
+
+%==============================================================================
+% SECTION 4: HQ GROUP DIFFERENCES (METACOGNITIVE DISSOCIATION)
+%==============================================================================
+
+\subsection{Individual Differences in Psychotic-Like Experiences}
+
+[YOUR INTERPRETATION: Introduce the HQ clustering approach and why you're comparing high vs low HQ groups]
+
+\paragraph{Metacognitive Confidence.}
+
+Across all physics manipulation conditions, participants with high psychotic-like experiences (High HQ) consistently reported higher confidence in their predictions compared to Low HQ participants:
+
+\begin{itemize}
+    \item \textbf{Egress:} High HQ ($M$ = %%STAT:HQegressConfidenceHighMean%%, $n$ = %%STAT:HQegressConfidenceHighN%%) vs.\ Low HQ ($M$ = %%STAT:HQegressConfidenceLowMean%%, $n$ = %%STAT:HQegressConfidenceLowN%%); $t$ = %%STAT:HQegressConfidenceT%%, $p$ %%STAT:HQegressConfidenceP%%, $d$ = %%STAT:HQegressConfidenceD%%
+
+    \item \textbf{Overlap:} High HQ ($M$ = %%STAT:HQoverlapConfidenceHighMean%%) vs.\ Low HQ ($M$ = %%STAT:HQoverlapConfidenceLowMean%%); $t$ = %%STAT:HQoverlapConfidenceT%%, $p$ %%STAT:HQoverlapConfidenceP%%, $d$ = %%STAT:HQoverlapConfidenceD%%
+
+    \item \textbf{Temporal:} High HQ ($M$ = %%STAT:HQtemporalConfidenceHighMean%%) vs.\ Low HQ ($M$ = %%STAT:HQtemporalConfidenceLowMean%%); $t$ = %%STAT:HQtemporalConfidenceT%%, $p$ %%STAT:HQtemporalConfidenceP%%, $d$ = %%STAT:HQtemporalConfidenceD%%
+\end{itemize}
+
+[YOUR INTERPRETATION: Why might high psychotic experiences be associated with higher confidence? Connection to overconfidence, jumping to conclusions, etc.]
+
+%%FIG:hq_confidence_comparison%%
+
+\paragraph{Prediction Accuracy.}
+
+Critically, this elevated confidence was \textit{not} accompanied by improved prediction accuracy. No significant differences emerged between HQ groups for either directional or absolute error across conditions:
+
+\begin{itemize}
+    \item \textbf{Egress Directional Error:} $t$ = %%STAT:HQegressDirectionalErrorT%%, $p$ %%STAT:HQegressDirectionalErrorP%%, $d$ = %%STAT:HQegressDirectionalErrorD%%
+
+    \item \textbf{Egress Absolute Error:} $t$ = %%STAT:HQegressAbsoluteErrorT%%, $p$ %%STAT:HQegressAbsoluteErrorP%%, $d$ = %%STAT:HQegressAbsoluteErrorD%%
+\end{itemize}
+
+[YOUR INTERPRETATION: Discuss the metacognitive dissociation - what does it mean that people with psychotic-like experiences are more confident but not more accurate? Connection to psychosis literature on metacognition]
+
+%%FIG:hq_accuracy_comparison%%
+
+\paragraph{Response Speed.}
+
+High HQ participants also responded faster in most conditions:
+
+\begin{itemize}
+    \item \textbf{Egress:} High HQ ($M$ = %%STAT:HQegressReactionTimeHighMean%% s) vs.\ Low HQ ($M$ = %%STAT:HQegressReactionTimeLowMean%% s); $t$ = %%STAT:HQegressReactionTimeT%%, $p$ %%STAT:HQegressReactionTimeP%%, $d$ = %%STAT:HQegressReactionTimeD%%
+
+    \item \textbf{Temporal:} High HQ ($M$ = %%STAT:HQtemporalReactionTimeHighMean%% s) vs.\ Low HQ ($M$ = %%STAT:HQtemporalReactionTimeLowMean%% s); $t$ = %%STAT:HQtemporalReactionTimeT%%, $p$ %%STAT:HQtemporalReactionTimeP%%, $d$ = %%STAT:HQtemporalReactionTimeD%%
+\end{itemize}
+
+[YOUR INTERPRETATION: What does faster responding mean? Impulsivity? Less deliberation? Connection to hasty decision-making in psychosis?]
+
+%==============================================================================
+% OPTIONAL SECTIONS - ADD AS NEEDED
+%==============================================================================
+
+% UNCOMMENT AND FILL IF YOU WANT TO INCLUDE:
+
+% \subsection{Error-RT-Confidence Correlations}
+%
+% [YOUR INTERPRETATION: Introduce metacognitive monitoring analysis]
+%
+% [Add correlation results from figures/v5/error_correlations/]
+
+% \subsection{Mouse Trajectory Analysis}
+%
+% [YOUR INTERPRETATION: Introduce decision-making style analysis]
+%
+% [Add mouse trajectory results]
+
+% \subsection{Scale-Specific Analyses}
+%
+% [YOUR INTERPRETATION: Do you want to break down by individual scales (PDI, SPQ, CAPS)?]
+%
+% [Add scale regression results]
+
+%==============================================================================
+% SECTION 5: DISCUSSION
+%==============================================================================
+
+\section{Discussion}
+
+\subsection{Summary of Key Findings}
+
+[YOUR INTERPRETATION: Summarize your 2-3 main findings in plain language]
+
+\subsection{Theoretical Implications}
+
+[YOUR INTERPRETATION: What do these findings tell us about:
+- Physics prediction and intuitive physics
+- Psychotic-like experiences and reality monitoring
+- Metacognitive processes
+- Decision-making under uncertainty]
+
+\subsection{Clinical Relevance}
+
+[YOUR INTERPRETATION: If relevant - what do these findings suggest for understanding psychosis? For interventions?]
+
+\subsection{Limitations}
+
+Sample size (N = %%STAT:Nparticipants%%). [YOUR INTERPRETATION: Other limitations - online data collection, generalizability, etc.]
+
+\subsection{Future Directions}
+
+[YOUR INTERPRETATION: What should future research investigate?]
+
+\subsection{Conclusions}
+
+[YOUR INTERPRETATION: Final take-home message - one paragraph summarizing the big picture contribution]
+
+%==============================================================================
+% REFERENCES
+%==============================================================================
+
+\bibliographystyle{apa}
+\bibliography{references}
+
+\end{document}

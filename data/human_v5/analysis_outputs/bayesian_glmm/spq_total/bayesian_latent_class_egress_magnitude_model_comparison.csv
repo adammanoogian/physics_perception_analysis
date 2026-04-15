@@ -1,0 +1,13 @@
+k,waic,waic_se,p_waic,passed,diagnostics,condition
+2,-146.58425760146088,27.305716571375175,12.259562150595816,True,"{'max_rhat': 1.0019685824387776, 'rhat_pass': <xarray.DataArray 'beta_error' ()> Size: 1B
+array(True), 'min_ess_bulk': 2995.6795793173305, 'ess_bulk_pass': <xarray.DataArray 'alpha_base' ()> Size: 1B
+array(True), 'min_ess_tail': 2470.095713019812, 'ess_tail_pass': <xarray.DataArray 'beta_error' ()> Size: 1B
+array(True), 'n_divergences': 0, 'divergences_pass': np.True_}",egress_magnitude
+3,-180.71763879883196,21.996352299837,14.921845128839982,True,"{'max_rhat': 1.0023474460417996, 'rhat_pass': <xarray.DataArray 'alpha_inc' ()> Size: 1B
+array(True), 'min_ess_bulk': 2138.114095268252, 'ess_bulk_pass': <xarray.DataArray 'alpha_base' ()> Size: 1B
+array(True), 'min_ess_tail': 1525.7865380506528, 'ess_tail_pass': <xarray.DataArray 'alpha_base' ()> Size: 1B
+array(True), 'n_divergences': 0, 'divergences_pass': np.True_}",egress_magnitude
+4,-190.09933985103362,23.383715183902403,20.34451937204683,True,"{'max_rhat': 1.0043974885794718, 'rhat_pass': <xarray.DataArray 'sigma' ()> Size: 1B
+array(True), 'min_ess_bulk': 613.3499993001675, 'ess_bulk_pass': <xarray.DataArray 'beta_hq' ()> Size: 1B
+array(True), 'min_ess_tail': 1160.265577272767, 'ess_tail_pass': <xarray.DataArray 'alpha_inc' ()> Size: 1B
+array(True), 'n_divergences': 0, 'divergences_pass': np.True_}",egress_magnitude

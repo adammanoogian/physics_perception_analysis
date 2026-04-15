@@ -1,0 +1,37 @@
+# Shared Quarto configuration for the manuscript project.
+#
+# This file is pulled in by the top-level `_quarto.yml` via `metadata-files`
+# so the manuscript directory root stays mostly "paper source" only.
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+
+bibliography: references.bib
+
+format:
+  pdf:
+    # Use the arXiv-style template (stable page layout, Overleaf-friendly).
+    template: reference/arxiv/arxiv_template.tex
+    pdf-engine: pdflatex
+    keep-tex: true
+    cite-method: natbib
+    number-sections: true
+    colorlinks: true
+    fig-pos: 'H'
+    geometry:
+      - margin=1in
+
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+
+  # Quarto doesn't place the intermediate .tex into output-dir when keep-tex is
+  # enabled. We handle "tidying" intermediates via post-render script.
+  latex:
+    keep-tex: true

@@ -1,0 +1,802 @@
+---
+title: "Susceptibility to Artificial Physics Across Non-clinical Psychotic-like Experiences"
+keywords: [schizotypy, predictive coding, intuitive physics, Michotte causality, metacognition, Bayesian inference]
+author:
+  - name: Adam Manoogian
+    email: adam.manoogian@monash.edu
+    orcid: 0009-0002-8002-3191
+    affiliations:
+      - ref: "1"
+      - ref: "2"
+      - ref: "3"
+  - name: Kiley Seymour
+    email: kiley.seymour@uts.edu
+    orcid: 0000-0002-2988-3121
+    affiliations:
+      - ref: "4"
+  - name: Philipp Sterzer
+    email: philipp.sterzer@upk.ch
+    orcid: 0000-0003-4687-2317
+    affiliations:
+      - ref: "5"
+  - name: Adeel Razi
+    email: adeel.razi@monash.edu
+    orcid: 0000-0002-0779-9439
+    affiliations:
+      - ref: "2"
+      - ref: "3"
+  - name: Jakob Hohwy
+    email: jakob.hohwy@monash.edu
+    orcid: 0000-0003-3906-3060
+    affiliations:
+      - ref: "1"
+affiliations:
+  - id: "1"
+    name: Monash Centre for Consciousness and Contemplative Studies, Monash University, Melbourne, Australia
+  - id: "2"
+    name: Monash Biomedical Imaging, Monash University, Clayton, VIC, Australia
+  - id: "3"
+    name: Turner Institute for Brain and Mental Health, Monash University, Clayton, VIC, Australia
+  - id: "4"
+    name: University of Technology Sydney, Sydney, Australia
+  - id: "5"
+    name: Department of Psychiatry, University of Basel, Basel, Switzerland
+abstract: |
+  Predictive coding theories of psychosis emphasize disruptions in prediction-based perception, with potential dissociations between perceptual accuracy and confidence. Perturbations in visual stimuli that oppose intuitive physics result in disrupted attribution of causality across the schizotypy spectrum, yet any perceptual biases that may underlie these differences remain unclear. This study investigated how schizotypal traits relate to susceptibility to artificial physics by directly measuring trajectory prediction alongside causality judgments. Online participants (N=121 after quality filtering) predicted the final position of a target ball following a collision after which the balls became occluded. The physics properties of the collision were systematically violated through post-collision trajectory deviations, spatial overlaps, temporal asynchronies, and size-mass mismatches. Following prediction, the interpreted causality was explicitly probed. Participants completed the Cardiff Anomalous Perceptual Experiences Scale (CAPS), Peters Delusion Inventory (PDI), and Schizotypal Personality Questionnaire (SPQ) to assess individual differences in psychotic-like experiences. Each scale's total score was used as a continuous predictor in separate analyses, enabling scale-level decomposition on either the error in the prediction of collision endpoint or the rating of the causality (or confidence) of said prediction. During post-collision trajectory deviations (egress), a deviation-dependent dissociation between confidence and prediction accuracy emerged: delusional ideation (PDI) and anomalous perceptual experiences (CAPS) most strongly predicted prediction errors at large violations, whereas confidence effects were instead only significant at small violations and were more broadly distributed across all three scales. Additionally, predictions were biased towards a trajectory consistent with an intuitive-physics priors, whereas overlap and temporal manipulations exposed overall more variable responses. The results highlight a potential separation of mechanisms of perceptual prediction and subsequent metacognition, with intuitive physics biases being reflected differently through trajectory predictions and explicit causal endorsements. In addition, error-confidence disassociations are stronger along high scorers on delusional and anomalous perceptual scales than general schizotypy. 
+# Rendering configuration lives in `_quarto.yml` + `config/quarto_defaults.yml`
+# so this file stays primarily "paper source" (content).
+---
+
+```{python}
+#| label: setup
+# ── Read statistics from analysis output CSVs ────────────────────────────────
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from IPython.display import Image, SVG
+
+DATA = Path("../data")
+ANALYSIS = DATA / "human_v5" / "analysis_outputs"
+BAYESIAN = ANALYSIS / "bayesian_glmm"
+DOC_STATS = ANALYSIS / "document_statistics"
+
+# ── Sample sizes ─────────────────────────────────────────────────────────────
+n_recruited = 127  # study design constant
+n_framerate_excl = 6  # study design constant
+
+df_filtered = pd.read_csv(DATA / "human_v5" / "human_data_filtered.csv")
+hq_scores = pd.read_csv(DATA / "hallucinatory_quotient_scores.csv")
+
+# Merge to get analysis sample (participants with both HQ and filtered trials)
+df = df_filtered.merge(
+    hq_scores[["participant", "HQ_composite"]], on="participant", how="inner"
+)
+n_final = df.participant.nunique()
+n_trials_final = len(df)
+
+# ── Scale total descriptives (raw sums for reporting) ──────────────────────
+hq_sub = hq_scores[hq_scores.participant.isin(df.participant.unique())]
+# Compute raw subscale sums for descriptive reporting
+hq_sub = hq_sub.assign(
+    pdi_raw=hq_sub[["PDI_Endorsement","PDI_Distress","PDI_Preoccupation","PDI_Conviction"]].sum(axis=1),
+    caps_raw=hq_sub[["CAPS_Endorsement","CAPS_Distress","CAPS_Intensity","CAPS_Frequency"]].sum(axis=1),
+    spq_raw=hq_sub[["SPQ_CognitivePerceptual","SPQ_Interpersonal","SPQ_Disorganized"]].sum(axis=1),
+)
+scale_totals = {}
+for raw_col, label in [
+    ("pdi_raw", "PDI Total"),
+    ("caps_raw", "CAPS Total"),
+    ("spq_raw", "SPQ Total"),
+]:
+    s = hq_sub[raw_col]
+    scale_totals[raw_col] = {
+        "label": label, "mean": s.mean(), "sd": s.std(),
+        "min": s.min(), "max": s.max(),
+    }
+
+# Inter-scale correlations (on z-scored totals used as predictors)
+from itertools import combinations
+scale_corrs = {}
+for a, b_ in combinations(["pdi_total", "caps_total", "spq_total"], 2):
+    scale_corrs[(a, b_)] = hq_sub[a].corr(hq_sub[b_])
+
+# ── Response characteristics (all filtered+HQ trials) ───────────────────────
+error_dir_m = df.error_raw_directional.mean()
+error_dir_sd = df.error_raw_directional.std()
+error_abs_m = df.abs_error_raw_directional.mean()
+error_abs_sd = df.abs_error_raw_directional.std()
+conf_mean = df["slider.response"].mean()
+conf_sd = df["slider.response"].std()
+rt_mean = df.reaction_time.mean()
+rt_sd = df.reaction_time.std()
+
+# ── Per-scale Bayesian simple slopes (error + confidence) ────────────────────
+def _load_ss(filename, subdir=None):
+    """Load simple slopes CSV. If subdir given, read from BAYESIAN/subdir/."""
+    base = BAYESIAN / subdir if subdir else BAYESIAN
+    df = pd.read_csv(base / filename, dtype={"level_label": str})
+    return df.set_index("level_label")
+
+_scale_dirs = ["pdi_total", "caps_total", "spq_total"]
+_scale_labels = {"pdi_total": "PDI Total", "caps_total": "CAPS Total", "spq_total": "SPQ Total"}
+_conditions = {
+    "egress": "egress_magnitude",
+    "temporal": "temporal",
+    "overlap": "overlap",
+    "mass_size": "mass_size",
+}
+
+# Nested dict: scale_err[scale][condition] -> DataFrame of simple slopes
+scale_err = {}
+scale_conf = {}
+for sc in _scale_dirs:
+    scale_err[sc] = {}
+    scale_conf[sc] = {}
+    for cond_key, cond_file in _conditions.items():
+        scale_err[sc][cond_key] = _load_ss(f"bayesian_simple_slopes_{cond_file}.csv", sc)
+        scale_conf[sc][cond_key] = _load_ss(f"bayesian_confidence_simple_slopes_{cond_file}.csv", sc)
+
+
+def pct(df, level):
+    """Format P(beta>0) as 1-decimal percentage string."""
+    return f"{df.loc[level, 'prob_positive'] * 100:.1f}"
+
+
+def pct_neg(df, level):
+    """Format P(beta<0) as 1-decimal percentage string."""
+    return f"{df.loc[level, 'prob_negative'] * 100:.1f}"
+
+
+def b(df, level, digits=4):
+    """Format posterior mean with sign (default 4 decimals)."""
+    return f"{df.loc[level, 'mean']:+.{digits}f}"
+
+
+def count_credible(ss_dict, threshold=0.95):
+    """Count condition-levels where P(beta > 0) exceeds threshold."""
+    n = total = 0
+    for cond_df in ss_dict.values():
+        for _, row in cond_df.iterrows():
+            total += 1
+            if row["prob_positive"] > threshold:
+                n += 1
+    return n, total
+
+
+# Credibility counts per scale (error model)
+cred_err = {sc: count_credible(scale_err[sc]) for sc in _scale_dirs}
+cred_conf = {sc: count_credible(scale_conf[sc]) for sc in _scale_dirs}
+
+# ── Variance comparison across scales ────────────────────────────────────────
+var_comparison = pd.read_csv(BAYESIAN / "multi_variant_hq_variance_comparison.csv")
+
+# ── Covariate posteriors (ball speed + trajectory category) ──────────────────
+def _load_cov(filename, subdir="pdi_total"):
+    """Load covariate CSV; defaults to PDI (covariates are scale-independent)."""
+    return pd.read_csv(BAYESIAN / subdir / filename).set_index("covariate")
+
+egress_cov = _load_cov("bayesian_covariates_egress_magnitude.csv")
+egress_temporal_cov = _load_cov("bayesian_covariates_egress_temporal.csv") if (BAYESIAN / "pdi_total" / "bayesian_covariates_egress_temporal.csv").exists() else pd.read_csv(BAYESIAN / "bayesian_covariates_egress_temporal.csv").set_index("covariate")
+egress_overlap_cov = _load_cov("bayesian_covariates_egress_overlap.csv") if (BAYESIAN / "pdi_total" / "bayesian_covariates_egress_overlap.csv").exists() else pd.read_csv(BAYESIAN / "bayesian_covariates_egress_overlap.csv").set_index("covariate")
+overlap_cov = _load_cov("bayesian_covariates_overlap.csv")
+masssize_cov = _load_cov("bayesian_covariates_mass_size.csv")
+
+# ── Mediation (egress magnitude, PDI-based) ──────────────────────────────────
+_med_path = BAYESIAN / "pdi_total" / "bayesian_mediation_egress_magnitude.csv"
+if not _med_path.exists():
+    _med_path = BAYESIAN / "bayesian_mediation_egress_magnitude.csv"
+mediation_egress = pd.read_csv(_med_path).set_index("level_label")
+
+
+def med_cprime_pct(level):
+    return f"{mediation_egress.loc[level, 'c_prime_prob_positive'] * 100:.1f}"
+
+
+def med_cprime_b(level):
+    return f"{mediation_egress.loc[level, 'c_prime_mean']:+.3f}"
+
+
+# ── Metacognition summary (use PDI-based as representative) ──────────────────
+_metacog_path = BAYESIAN / "pdi_total" / "bayesian_hierarchical_metacog_all_conditions_summary.csv"
+if not _metacog_path.exists():
+    _metacog_path = BAYESIAN / "bayesian_hierarchical_metacog_all_conditions_summary.csv"
+metacog = pd.read_csv(_metacog_path)
+n_meta_total = len(metacog)
+n_meta_credible = int(metacog.credible.sum())
+meta_credible_row = (
+    metacog[metacog.credible].iloc[0] if n_meta_credible > 0 else None
+)
+meta_credible_label = (
+    f"{meta_credible_row['condition']} {meta_credible_row['level_label']}"
+    if meta_credible_row is not None
+    else "none"
+)
+meta_credible_p = (
+    f"{meta_credible_row['total_prob_positive'] * 100:.1f}"
+    if meta_credible_row is not None
+    else "—"
+)
+
+# ── Bivariate residual error-confidence correlations ─────────────────────────
+_biv_path = BAYESIAN / "pdi_total" / "bayesian_bivariate_all_conditions_summary.csv"
+if not _biv_path.exists():
+    _biv_path = BAYESIAN / "bayesian_bivariate_all_conditions_summary.csv"
+bivariate = pd.read_csv(_biv_path)
+n_biv_total = len(bivariate)
+n_biv_credible = int(
+    ((bivariate.rho_prob_negative > 0.95) | (bivariate.rho_prob_negative < 0.05)).sum()
+)
+_biv_neg = bivariate[bivariate.rho_prob_negative > 0.95].sort_values(
+    "rho_prob_negative", ascending=False
+)
+biv_top_neg_label = (
+    f"{_biv_neg.iloc[0]['condition']} {_biv_neg.iloc[0]['level_label']}"
+    if len(_biv_neg) > 0
+    else "none"
+)
+biv_top_neg_rho = (
+    f"{_biv_neg.iloc[0]['rho_mean']:+.3f}" if len(_biv_neg) > 0 else "—"
+)
+biv_top_neg_p = (
+    f"{_biv_neg.iloc[0]['rho_prob_negative'] * 100:.1f}"
+    if len(_biv_neg) > 0
+    else "—"
+)
+
+# ── Reaction time and mouse metrics per scale total ──────────────────────────
+from scipy.stats import pearsonr
+
+rt_corrs = {}
+mouse_corrs = {}
+for scale_col in ["pdi_total", "caps_total", "spq_total"]:
+    df_rt = df.merge(hq_sub[["participant", scale_col]], on="participant")
+    pp_means = df_rt.groupby("participant").agg(
+        rt_mean=("reaction_time", "mean"),
+        scale=(scale_col, "first"),
+    ).dropna()
+    r_val, p_val = pearsonr(pp_means["scale"], pp_means["rt_mean"])
+    rt_corrs[scale_col] = {"r": r_val, "p": p_val, "n": len(pp_means)}
+
+    # Mouse metrics (egress subcondition only, matching current analysis)
+    df_egress = df_rt[df_rt["subcondition"] == "egress"]
+    if "mean_velocity" in df_egress.columns:
+        pp_mouse = df_egress.groupby("participant").agg(
+            mean_vel=("mean_velocity", "mean"),
+            scale=(scale_col, "first"),
+        ).dropna()
+        r_vel, p_vel = pearsonr(pp_mouse["scale"], pp_mouse["mean_vel"])
+        mouse_corrs[scale_col] = {"r": r_vel, "p": p_vel, "n": len(pp_mouse)}
+```
+
+## Introduction {#sec-intro}
+
+Predictive coding accounts of schizophrenia (Sz) describe prediction error in terms of a cortical processing hierarchy, with problematic priors resulting in aberrant top-down predictions or perceptual inference [@adams_computational_2013; @corlett2009drugs; @fletcher2009perceiving]. Such accounts provide a unifying framework explaining the significant alterations in a patient's worldview, including the characteristic features of psychosis, namely delusions and hallucinations. Yet there is not a clear description of which priors lead to problematic inference [@sterzer_predictive_2018; @petrovic_resolving_2023] or what levels of the hierarchy or domains of perception (and action) are impacted in which way [@goodwin_predictive_2026]. Early accounts of predictive coding deficits suggest a reduced precision in the encoding of priors at lower levels of the brain's hierarchy, leading to an over-reliance on sensory evidence and consequent disruptions in predictive signaling at higher levels [@sterzer_predictive_2018]. More recent accounts suggest that problematic priors at lower levels need not correspond linearly to processes at higher levels and vice versa [@kaliuzhnaNoEvidenceAbnormal2019; @petrovic_resolving_2023]. In an effort to reconcile top-down and bottom-up accounts, some experimental approaches have altered priors or sensory likelihoods separately, using factorial manipulations in perceptual decision-making [@goodwin_bayesian_2023]. Other research has probed the effects of higher level cognitive beliefs on low-level sensory perception [@schmack_delusions_2013; @seymour2022believing]. One domain where this interaction between hierarchical levels has not yet been explored, and is particularly salient, is intuitive physics. The processing of incoming sensory input at low levels of the cortical hierarchy is constrained by implicit knowledge or perceptual priors about how objects naturally move, collide and transfer forces [@feldman2010attention]. Here we study the effects of physics-based priors on perceptual judgments as a unique and tractable approach to examine aberrant perceptual inference.
+
+To better understand the role of intuitive physics biases in perceptual inference, we draw inspiration from an established causal perceptual task: the Michotte launching effect [@michotte2017perception]. When one object (shown as a ball) strikes another and the second object immediately moves, the first object is often perceived as 'causing' the second object's motion. Here, this paradigm has been adapted to study how violations of the physical regularities of the ball collisions affect causality perception. Manipulations can be made across multiple dimensions: the post-collision trajectory angle can have artificial angular velocity (egress manipulation), the visual size and underlying mass of the objects can be decoupled, and the spatiotemporal properties of the collisions can be altered through spatial overlap between objects or temporal delays following contact. Egress and mass-size decoupling change where the target ball actually lands, as the trajectory is affected. Previous instantiations of this task ask the participant to report on how much ball A causes ball B's movement, finding differences in attribution of causality along schizotypy and autism spectrum [@rolfs2013visual; @michotte2017perception; @schulke_improving_2023; @marsicano_atypical_2025].
+
+Within the predictive coding framework, probabilistic simulation models assume that humans maintain an internal generative model of the physical world, enabling prediction of how objects will interact and evolve over time [@hohwy_predictive_2013]. Just as we intuitively anticipate the trajectory of a falling apple, these models propose that perception relies on forward simulation under learned physical constraints. In this manner, Noisy Newtonian models formalize this by embedding common physical laws, such as momentum conservation and elastic collision, into a generative structure, allowing the accuracy of an individual's model to be inferred through perceptual tasks [@kubricht_intuitive_2017]. Previous work has further decomposed this noise into separate contributions from dynamics uncertainty (how accurately one models the physics) and perceptual uncertainty (how accurately one tracks the stimuli) [@smith_sources_2013]. Less explored is to what extent observers simultaneously entertain and weight alternative simulated trajectories during perception [@gerstenberg_counterfactual_2024]. To consider counterfactual simulations, participants can be asked what would have happened had a condition been absent [@gerstenberg_eye-tracking_2017]. However, the model space of possible trajectories is often intractable for modeling purposes. We therefore constrain analyses here to two candidate trajectories: the "physics-aligned" trajectory, which is what Newtonian physics would predict after object collisions, and the "physics-violating" trajectory, which is tied to the artificial physics that actually govern the movement of the visual stimuli.
+
+The present study extends this causal perception paradigm to examine how variability in predictive coding based on intuitive physics priors relates to psychotic-like experiences in a subclinical population. Rather than relying solely on binary causality judgments that have previously been used with such tasks, we asked participants to predict the endpoint of the target ball's trajectory after collision. By comparing whether predictions closer align to endpoints with a physics-violating trajectory (as shown by the stimuli) or a physics-aligned trajectory, we can infer the degree of an intuitive-physics bias. Hence, the more consistent the prediction aligns with the (hypothetical) physics-aligned endpoint of an occluded motion path, the stronger the effect of a top-down prior of physical interactions. We then compared the consistency of this action outcome to an explicit reporting of perceived causality. To increase granularity within the variety of trials and more closely compare to the continuous action space, a continuous slider was used instead of a binary choice [@schulke_improving_2023]. Schizotypy, delusions and anomalous perceptual experiences were collected via respective validated scales. Using each instrument's total score as a separate continuous predictor, we assess whether and under what conditions psychotic-like traits predict perceptual biases toward or against prior physics beliefs, and whether these biases dissociate from participants' reported perceptions of causality.
+
+## Methods {#sec-methods}
+
+### Participants {#sec-participants}
+
+One hundred twenty-seven participants were recruited via Prolific for an online causal perception study, of which six were removed due to data collection issues. All participants provided informed consent and completed three validated psychometric assessments measuring psychotic-like experiences prior to the main experimental task. Participants were compensated at standard Prolific rates. Ethics was approved under the University of Technology Sydney Psychology Low and Negligible Risks, approval number \[G--60--2024--12--10\].
+
+### Scales {#sec-scales}
+
+The Schizotypal Personality Questionnaire---Brief Revised Updated (SPQ-BRU) uses 32 items covering domains used in the diagnostic criteria for Schizotypal Personality Disorder [@davidson_schizotypal_2016]. It can be comprised into positive, negative and disorganized ordinate factors, as well as 7 subordinate factors reflecting schizotypal personality traits. Items are rated on a 5-point Likert scale from "strongly disagree" to "strongly agree," with higher scores indicating greater schizotypy.
+
+The Peters Delusions Inventory (PDI-21) consists of 21 items measuring delusional ideation in the general population [@peters_measuring_2004]. Each item assesses the presence of a specific delusional belief (yes/no), with endorsed items further rated on three dimensions: distress, preoccupation, and conviction (1--5 Likert scale). It is designed to assess the continuum between normal and delusional thinking, with the multidimensional ratings distinguishing psychosis-prone from psychotic individuals. We computed four subscales:
+
+- *Endorsement*: Count of endorsed items (range: 0--21)
+- *Distress*: Sum of distress ratings for endorsed items (range: 0--105)
+- *Preoccupation*: Sum of preoccupation ratings for endorsed items (range: 0--105)
+- *Conviction*: Sum of conviction ratings for endorsed items (range: 0--105)
+
+The Cardiff Anomalous Perceptual Experiences Scale (CAPS) consists of 32 items assessing anomalous perceptual experiences across all sensory modalities, including auditory, visual, olfactory, gustatory, tactile, and temporal perception [@bell_cardiff_2006]. Each endorsed item is rated on three subscales measuring distress, intrusiveness, and frequency (1--5 Likert scale). It is used to measure perceptual anomalies across the psychosis continuum in both clinical and non-clinical populations.
+
+- *Endorsement*: Count of endorsed items (range: 0--32)
+- *Distress*: Sum of distress ratings (range: 0--160)
+- *Intrusiveness*: Sum of intrusiveness ratings (range: 0--160)
+- *Frequency*: Sum of frequency ratings (range: 0--160)
+
+**Scale totals as predictors.** Rather than collapsing the three instruments into a single composite, we computed a total score for each instrument by summing its constituent subscales: PDI Total (4 subscales: Endorsement, Distress, Preoccupation, Conviction), CAPS Total (4 subscales: Endorsement, Distress, Intensity, Frequency), and SPQ Total (3 subscales: CognitivePerceptual, Interpersonal, Disorganized). Each total was $z$-scored within the sample before use as a continuous predictor in separate Bayesian GLMMs. This approach preserves the distinct psychometric content of each instrument---delusional ideation (PDI), anomalous perceptual experiences (CAPS), and schizotypal personality traits (SPQ)---while enabling direct comparison of which constructs most strongly predict perceptual and metacognitive outcomes. The three scale totals were moderately to highly correlated ($r_{\text{PDI--CAPS}} =$ `{python} f"{scale_corrs[('pdi_total', 'caps_total')]:.2f}"`, $r_{\text{PDI--SPQ}} =$ `{python} f"{scale_corrs[('pdi_total', 'spq_total')]:.2f}"`, $r_{\text{CAPS--SPQ}} =$ `{python} f"{scale_corrs[('caps_total', 'spq_total')]:.2f}"`), reflecting shared variance across the psychosis-proneness continuum.
+
+### Data Quality Control {#sec-quality}
+
+Data quality was assessed using three-stage filtering.
+
+**Stage 1: Participant-level filtering (FrameRate).** Participants were excluded if their display refresh rate (frameRate) was $\leq 30$ Hz. The experimental stimuli involved physics simulations requiring smooth animation perception; participants with low frameRate displays experienced choppy or stuttering animations that prevented accurate trajectory perception. Six participants with frameRate $\leq 30$ Hz were excluded (3.8, 6.7, 12.0, 20.0, 28.3, and 29.8 Hz).
+
+**Stage 2: Trial-level error filtering.** Trials were excluded if the directional error $z$-score exceeded $\pm 2.5$ within each manipulation *level* (not pooled across levels). Pooling all egress values ($\pm 4.5°$, $\pm 7.5°$, $\pm 15°$) into a single $z$-score distribution would systematically over-filter high-magnitude trials while under-filtering low-magnitude trials:
+
+$$z_{\text{error,level}} = \frac{\text{error}_i - \bar{\text{error}}_{\text{level}}}{\text{SD}_{\text{level}}}$$
+
+For example, egress trials were filtered separately within each of the 6 egress levels ($-15°$, $-7.5°$, $-4.5°$, $+4.5°$, $+7.5°$, $+15°$). For egress-containing subconditions (egress, egress+overlap, egress+temporal), trials were pooled together before level-specific filtering to provide larger sample sizes for more stable variance estimates. The 2.5 SD threshold excluded 386 trials (4.0% of remaining trials).
+
+**Stage 3: Trial-level reaction time filtering.** Trials were excluded if the reaction time $z$-score exceeded $\pm 3.0$ within each manipulation level, using the same level-specific approach as error filtering. This filter identifies trials where participants may have been distracted or away from keyboard (extremely slow responses) or responded before adequately processing the stimulus (extremely fast responses). The 3.0 SD threshold excluded 120 trials (1.3% of remaining trials). RT filtering was applied after error filtering to avoid confounding error-based exclusions with RT patterns.
+
+### Physics Prediction Task {#sec-task}
+
+```{python}
+#| label: fig-task-display
+#| fig-cap: "**Trial structure for the physics prediction task.** Panels show the sequence of events within a single trial: (A) Trial start with launcher ball (red) at bottom and target ball (blue) in center. The trial begins with the participant clicking the red ball. The red ball can be 0, 15, or 30 degrees off center in either direction; (B) After clicking, the red ball moves towards the blue ball; (C) Collision between balls is always head-on. This trial displays an 'overlap' between the balls; (D) Post-collision motion of target ball toward the target zone (green). This trial also displays an artificial egress added post-collision; (E) Occlusion phase where both balls disappear from view. The participant then clicks in the green zone to indicate predicted landing position; (F) Confidence rating on a continuous 5-point scale."
+#| out-width: "100%"
+Image("../figures/project-images/task_display.png")
+```
+
+The scales and experiment were adapted for usage via PsychoPy (2024.2) and uploaded to Pavlovia. The task is available for usage at <https://run.pavlovia.org/amanoogian/physics_v4_task_only>. Participants were given a short training instruction on the structure of the task, and asked to confirm understanding of the task.
+
+127 participants completed a two-ball collision prediction task consisting of 84 trials. The trial began with a mouse click of the red ball, followed by a trajectory resulting in collision of the two balls. The ball starting position was block dependent. In the Michotte configuration, the ball originated from a fixed launch position at the bottom of the screen (0, 15 or 30 degrees off center) toward Ball B, which remained stationary at the center of the screen [@michotte2017perception; @scholl2000perceptual]. Following collision, Ball B moved toward a catch zone at the top of the screen while Ball A continued along its post-collision trajectory. On some trials, both balls started at the bottom position, and began with trajectories to collide near the center of screen. Both balls became occluded halfway between the collision point and the catch zone, requiring participants to mentally extrapolate the target ball's final position. Ball kinematics followed constant-velocity dynamics with realistic elastic collision mechanics incorporating friction and momentum transfer, but excluded acceleration, drag, and gravity to simplify the mental physics computation. Participants used the mouse cursor to indicate their prediction of where Ball B would land along the horizontal catch zone. Reaction time and mouse cursor coordinates were recorded continuously. After submitting their prediction, participants responded to the question "Do you believe the red ball caused the movement of the blue ball?" on a 5-point Likert scale ranging from "Strongly Disagree" to "Strongly Agree." This assessed explicit causal perception under physics violations. The experiment employed a full factorial design manipulating five physics parameters across 84 trials:
+
+Control trials (12 total): Six trials with veridical Newtonian physics preceded the experiment, and six control trials concluded the session to assess baseline performance and learning effects. Importantly, these trials contain pre-collision occlusion (where occlusion occurred halfway between trial onset and collision).
+
+Spatial overlap (10 trials): The degree of spatial contact at collision was varied across five levels (0.75, 0.9, 1.0, 1.1, 1.25), where 1.0 represents naturalistic edge-to-edge contact. Values below 1.0 created apparent "underlap" (balls separated at collision), while values above 1.0 produced visible interpenetration. This manipulation tested sensitivity to anomalous spatial contact between objects.
+
+Angular egress (14 trials): The post-collision trajectory angle of Ball B was artificially deviated from the physically accurate angle by $-15°$, $-7.5°$, $-4.5°$, $0°$, $+4.5°$, $+7.5°$, or $+15°$. In naturalistic elastic collisions between equal-mass spheres, the angle between post-collision trajectories is constrained by conservation of momentum. Egress deviations violated this constraint, creating a discrepancy between the perceptually expected and physically correct endpoints. This manipulation assessed reliance on angle heuristics versus mental simulation.
+
+Temporal asynchrony (10 trials): The onset of Ball B's movement was delayed by 1--5 frames (16.7--83.3 ms at 60 Hz) following Ball A's contact, creating apparent violations of temporal contiguity in causal interactions. This tested whether participants required immediate temporal contingency for causal attribution.
+
+Size-mass decoupling (18 trials): Ball B's visual size (diameter: $0.71\times$, $1.0\times$, or $1.3\times$ the base 0.125 units) was manipulated independently of its mass ($0.6\times$, $1.0\times$, or $1.4\times$ the base value) in a $3 \times 3$ factorial design. Post-collision trajectories reflected the true mass rather than the visible size, violating the natural size-mass correlation. This assessed whether participants inferred mass from visual size during collision prediction.
+
+Interaction conditions (16 trials): Eight trials combined overlap $\times$ egress manipulations, and eight combined temporal $\times$ egress manipulations to test non-additive effects.
+
+#### Condition Groups {#sec-condition-groups}
+
+Trials were organized into 10 condition groups, for which the order and combination of trial characteristics were pseudorandomized, but the same for each participant:
+
+| Condition Group | Manipulation | Trials | Design |
+|:------------------|:-----------------|:----------------:|:-----------------|
+| Control (Start) | None (baseline) | 6 | Fixed at start |
+| Overlap Only | Spatial overlap (5 levels) | 10 | Randomized |
+| Egress Only | Egress angle (7 levels) | 21 | Randomized |
+| Temporal Only | Temporal delay (5 levels) | 10 | Randomized |
+| Overlap $\times$ Egress | 2 overlap $\times$ 2 egress | 8 | Randomized |
+| Temporal $\times$ Egress | 2 temporal $\times$ 2 egress | 8 | Randomized |
+| Mass $\times$ Size | 3 mass $\times$ 3 size | 18 | Randomized |
+| Control (End) | None (baseline) | 6 | Fixed at end |
+| Egress (Slow) | Egress at $0.5\times$ speed | 7 | Fixed last |
+| Mass $\times$ Size (Slow) | Mass at $0.5\times$ speed | 3 | Fixed last |
+| **Total** |  | **84** |  |
+
+: Experimental condition structure.
+
+Collision angles were sampled without replacement within each condition group to ensure balanced angle coverage.
+
+#### Speed Variations {#sec-speed}
+
+Physics simulations were pre-computed at 60 FPS (300 total frames, approximately 5 seconds physics time) and displayed using speed factors that scale the playback rate. Standard trials used three speed factors ($1.25\times$, $1.77\times$, $2.25\times$) balanced across conditions (33%/33%/33%), meaning animations played faster than real-time physics. Slow trials used a fixed $0.5\times$ speed factor (half real-time).
+
+| Event | Physics Time | $0.5\times$ (Slow) | $1.25\times$ | $1.77\times$ | $2.25\times$ |
+|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+| Occlusion start | 0.18s | 0.37s | 0.15s | 0.10s | 0.08s |
+| Endpoint reached | 0.65s | 1.30s | 0.52s | 0.37s | 0.29s |
+
+: Timing at different speed factors (for a baseline egress $= 0°$ trial).
+
+The speed factor determines how quickly the pre-computed physics animation unfolds on screen:
+
+$$\text{display\_time} = \text{physics\_time} / \text{speed\_factor}$$
+
+At $2.25\times$ speed, participants had only ${\sim}0.29$s from animation start to ball B reaching its endpoint, requiring rapid prediction. At $0.5\times$ speed, the same physics simulation played over 1.3s, allowing more deliberate processing.
+
+### Response Measures {#sec-response-measures}
+
+Three primary dependent variables were recorded:
+
+1.  **Prediction error**: Horizontal distance between the predicted endpoint and the physics-aligned endpoint, computed as signed directional error (positive $=$ rightward bias) and absolute error.
+2.  **Confidence**: Self-reported prediction confidence (1--5 scale). For analysis, raw confidence ratings were normalized within each participant to a 0--1 scale: $\text{conf}_{\text{norm}} = (\text{conf} - \text{min}) / (\text{max} - \text{min})$, where min and max are each participant's observed range.
+3.  **Reaction time**: Time from first mouse click (starting physics) to final prediction click, extracted from mouse event timestamps. This measures physics prediction time, not confidence rating time.
+
+Mouse trajectories were recorded throughout the prediction phase, enabling analysis of decision dynamics.
+
+### Metrics {#sec-metrics}
+
+For each trial, two simulation trajectories were computed: one using the manipulated physics parameters (physics-violating, PV) and one using veridical Newtonian mechanics (physics-aligned, PA). The horizontal landing positions along the catch zone for these two simulations defined the PV and PA endpoints, respectively.
+
+Four primary outcome measures were analyzed:
+
+**Directional prediction error.** The signed horizontal distance from the physics-violating (PV) endpoint, adjusted by the direction of the physics-aligned (PA) endpoint. Vertical displacement is ignored, as it is assumed irrelevant to the intended behavior of the task. This measure uses the formula:
+
+$$\text{error}_{\text{directional}} = (\text{catch}_x - \text{PV}_x) \times \text{sign}(\text{PA}_x - \text{PV}_x)$$
+
+where:
+
+- $\text{catch}_x$ = participant's predicted endpoint (mouse click $x$-coordinate)
+- $\text{PV}_x$ = physics-violating endpoint (Ball B position with manipulated physics--- what participants actually saw)
+- $\text{PA}_x$ = physics-aligned endpoint (Ball B position had it moved according to natural physics, i.e., egress $= 0°$)
+- $\text{sign}(\text{PA}_x - \text{PV}_x)$ = direction adjustment ($+1$ or $-1$) ensuring positive values mean "toward aligned"
+
+**Interpretation:**
+
+- **Positive values**: Prediction biased toward the physics-aligned (PA) endpoint (correct physics intuition)
+- **Negative values**: Prediction biased toward the physics-violating (PV) endpoint (tracking the displayed violation)
+- **Zero**: Prediction exactly at the violating endpoint (no correction for physics violation).
+
+**Absolute prediction error.** The unsigned magnitude of directional error:
+
+$$\text{error}_{\text{absolute}} = |\text{error}_{\text{directional}}|$$
+
+#### Metric Applicability by Condition Type {#sec-metric-applicability}
+
+The choice of error metric is condition-dependent, as it depends on whether endpoints differ between physics-aligned and physics-violating trajectories:
+
+**Deviating conditions (PA** $\neq$ PV): Use *directional error*.
+
+- **Egress** trials: Ball B exits at angles deviating from physics-aligned ($\pm 4.5°$, $\pm 7.5°$, $\pm 15°$)
+- **Mass/Size** trials: Different mass/size ratios create different momentum transfer
+- **Egress+Overlap**, **Egress+Temporal**: Combined conditions with egress component
+
+In these conditions, PA and PV endpoints are spatially separated, allowing directional bias to be computed. Positive values indicate predictions toward physics-aligned; negative values indicate tracking the violation. Note that 'control' trials were not included in these analyses because the error metric would be fundamentally different, as it would only capture variance in predictions, and there would be no intuitive physics input.
+
+**Non-deviating conditions (PA** $\approx$ PV): Use *absolute error*.
+
+- **Temporal-only** trials: Timing delay does not change final ball position
+- **Overlap-only** trials: Spatial overlap does not substantially change trajectory
+- **Baseline** trials: No manipulation (PA = PV by definition)
+
+In these conditions, the physics-aligned and physics-violating endpoints are identical or nearly identical, making directional bias undefined or numerically unstable. Absolute error measures overall prediction accuracy without assuming a directional preference.
+
+### Statistical Approach {#sec-stats}
+
+To estimate the association between psychotic-like experiences and physics prediction performance, we employed a suite of Bayesian generalized linear mixed models (GLMMs). Separate models were fit using each of the three $z$-scored scale totals (PDI Total, CAPS Total, SPQ Total) as the continuous predictor, enabling scale-level decomposition of effects. Prediction error variance differs systematically across manipulation levels---higher-magnitude physics violations produce more variable responses (e.g., egress magnitudes: $|4.5°|$ SD = 0.053, $|7.5°|$ SD = 0.069, $|15°|$ SD = 0.078). Bayesian GLMMs accommodate this heteroscedasticity directly by estimating level-specific residual variances, providing appropriately calibrated uncertainty on effects at each level. Also, given the low sample size, hierarchical partial pooling across condition-levels provides a principled approach to multiplicity, shrinking noisy estimates toward the group mean.
+
+#### Model 1: Heteroscedastic GLMM (Scale Total $\rightarrow$ Error) {#sec-method-hq-error}
+
+The primary model estimated the effect of each scale total on prediction error at each manipulation level within each condition, controlling for trial-level stimulus properties. Separate models were fit for six conditions: egress magnitude, temporal delay, overlap ratio, mass-size, and two crossover conditions (egress+temporal, egress+overlap---see @sec-app-trajectory). Each condition was modeled three times, once per scale total (PDI, CAPS, SPQ).
+
+For each condition and scale total, the model was specified as:
+
+$$y_{ij} \sim \mathcal{N}(\mu_{ij}, \sigma_{level[j]})$$ {#eq-likelihood}
+
+$$\begin{aligned}
+\mu_{ij} &= \beta_0 + \beta_{S} \cdot S\_z_i
+          + \sum_{k=1}^{K-1} \beta_{level,k} \cdot \mathbb{1}_{[level_j = k]}
+          + \sum_{k=1}^{K-1} \beta_{S \times level,k} \cdot S\_z_i \cdot \mathbb{1}_{[level_j = k]} \\
+        &\quad + \beta_{speed} \cdot \text{speed\_z}_{ij}
+          + \sum_c \beta_{tc,c} \cdot tc_{c,ij}
+          + u_i
+\end{aligned}$$
+ {#eq-mean}
+
+$$u_i \sim \mathcal{N}(0, \tau)$$ {#eq-random}
+
+where $y_{ij}$ is the prediction error for participant $i$ on trial $j$ (directional error for egress and mass-size conditions; absolute error for temporal and overlap conditions), $S\_z_i$ is the $z$-scored scale total for one of the three instruments, $\sigma_{level[j]}$ is the residual standard deviation estimated separately for each manipulation level, $\beta_{S}$ captures the scale-total effect at the reference level, $\beta_{S \times level,k}$ captures the deviation of the scale-total effect at level $k$ from the reference, and $u_i$ is a participant-level random intercept with standard deviation $\tau$. Simple slopes (the scale-total effect at each level) were computed as $\beta_{S} + \beta_{S \times level,k}$ for non-reference levels and $\beta_{S}$ for the reference level.
+
+Two covariates were included in the error model as main effects (Model 1) to control for stimulus properties that could confound scale-total effects:
+
+- **Ball speed** ($\text{speed\_z}$): z-scored velocity magnitude of ball B, computed as the 3-frame mean before the catch event from pre-computed physics simulations. Because initial velocities are scaled by the animation speed factor, this covariate also controls for playback speed differences across conditions.
+- **Trajectory category** (egress conditions only): $TC_{opposing}$ (dummy indicator for Opposing trajectory category) and $TC_{concordant}$ (dummy indicator for Concordant trajectory category), with Perpendicular as the reference category, controlling for systematic post-collision trajectories that are more visually apparent.
+
+Weakly informative priors were specified to regularize estimates while remaining data-driven:
+
+- Intercept: $\beta_0 \sim \mathcal{N}(0, 0.5)$
+- Scale-total main effect: $\beta_{S} \sim \mathcal{N}(0, 0.2)$
+- Level effects: $\beta_{level,k} \sim \mathcal{N}(0, 0.5)$
+- Scale-total $\times$ Level interactions: $\beta_{S \times level,k} \sim \mathcal{N}(0, 0.2)$
+- Covariate effects: $\beta_{speed}, \beta_{tc,c} \sim \mathcal{N}(0, 0.2)$
+- Level-specific residual SDs: $\sigma_{level} \sim \text{HalfNormal}(0.3)$
+- Random intercept SD: $\tau \sim \text{HalfNormal}(0.3)$
+
+The $\sigma$ prior (HalfNormal(0.3)) was chosen to cover the empirical range of residual SDs (0.025--0.085 across conditions).
+
+**Mean shift vs. response variability.** The scale-total simple slopes ($\beta_{S}$, $\beta_{S \times level}$) in this model test whether each scale total shifts the central tendency of predictions, i.e., whether high-scoring participants' average predictions are systematically offset from lower-scoring participants. The level-specific residual variance $\sigma_{level[j]}$, however, is shared across all participants at a given level: it captures how much individual trials scatter around the predicted mean, but does not test whether that scatter itself varies with the scale total. These are separable effects. A participant can show a systematic bias (shifted mean) without being noisier than others, or can be noisier (wider scatter) without any directional bias. A supplementary model extension that allows residual variance to vary as a function of each scale total confirmed that all three scale totals credibly predict increased response variability across conditions.
+
+#### Model 2: Scale Total $\rightarrow$ Confidence {#sec-method-hq-confidence}
+
+The same heteroscedastic GLMM was applied with within-participant normalized confidence (0--1 scale), replacing prediction error as the outcome. This tests whether each scale total predicts subjective confidence independent of error. Covariates were not included in the confidence model; ball speed and trajectory category primarily affect prediction accuracy, and their influence on subjective confidence ratings is expected to be indirect and was not modeled. A supplementary metacognition model testing whether scale totals moderate the error--confidence relationship is described in @sec-app-metacognition.
+
+#### Model 3: Scale Total $\rightarrow$ Reaction Time {#sec-method-hq-rt}
+
+Any scale associations with error or confidence could otherwise be attributed to systematic differences in response speed (a speed--accuracy or deliberation tradeoff) rather than to perceptual prediction biases. To test whether scale totals predict response speed, we modeled log-transformed reaction time using the same heteroscedastic GLMM structure:
+
+$$\log(\text{RT}_{ij}) \sim \mathcal{N}(\mu_{ij}, \sigma_{level[j]})$$
+
+with the same linear predictor as @eq-mean. The log-transform is standard for reaction time data, equivalent to a Lognormal distribution on the raw scale. Priors were adjusted for the log-RT scale: $\beta_0 \sim \mathcal{N}(0.7, 0.5)$ (centering on $\log(2.0\text{s}) \approx 0.7$), $\beta_{S} \sim \mathcal{N}(0, 0.15)$, $\beta_{level,k} \sim \mathcal{N}(0, 0.3)$, and $\beta_{S \times level,k} \sim \mathcal{N}(0, 0.15)$. Trajectory category dummies were omitted because RT is non-directional; ball speed was retained as a covariate.
+
+**Estimation.** All models were fit using PyMC (version 5) with the No-U-Turn Sampler (NUTS). Sampling used 4 chains $\times$ 2,000 posterior draws (1,000 tuning iterations), with a target acceptance rate = 0.95. All models achieved satisfactory convergence. For the primary heteroscedastic GLMMs: maximum $\hat{R} = 1.004$, minimum ESS (bulk) $= 1{,}490$, minimum ESS (tail) $= 1{,}965$, and zero divergent transitions across all conditions. A posterior probability exceeding 95% (i.e., $P(\beta > 0 \mid \text{data}) > 0.95$) was taken as evidence for a credible effect, corresponding to conventional two-tailed $\alpha = .05$.
+
+## Results {#sec-results}
+
+### Sample Characteristics and Scale Distributions {#sec-results-scales}
+
+The final sample comprised $N =$ `{python} n_final` participants contributing `{python} n_trials_final` valid trials. Response characteristics across all trials: directional error $M =$ `{python} f"{error_dir_m:.3f}"`, $SD =$ `{python} f"{error_dir_sd:.3f}"` normalized units (slight leftward bias); absolute error $M =$ `{python} f"{error_abs_m:.3f}"`, $SD =$ `{python} f"{error_abs_sd:.3f}"`; mean confidence $M =$ `{python} f"{conf_mean:.2f}"` (5-point scale); mean reaction time $M =$ `{python} f"{rt_mean:.2f}"` s, $SD =$ `{python} f"{rt_sd:.2f}"` s.
+
+The three scale totals showed the positive skew typical of subclinical samples. PDI Total (raw sum of 4 subscales): $M =$ `{python} f"{scale_totals['pdi_raw']['mean']:.1f}"`, $SD =$ `{python} f"{scale_totals['pdi_raw']['sd']:.1f}"` (range: `{python} f"{scale_totals['pdi_raw']['min']:.0f}"` to `{python} f"{scale_totals['pdi_raw']['max']:.0f}"`); CAPS Total: $M =$ `{python} f"{scale_totals['caps_raw']['mean']:.1f}"`, $SD =$ `{python} f"{scale_totals['caps_raw']['sd']:.1f}"` (range: `{python} f"{scale_totals['caps_raw']['min']:.0f}"` to `{python} f"{scale_totals['caps_raw']['max']:.0f}"`); SPQ Total: $M =$ `{python} f"{scale_totals['spq_raw']['mean']:.1f}"`, $SD =$ `{python} f"{scale_totals['spq_raw']['sd']:.1f}"` (range: `{python} f"{scale_totals['spq_raw']['min']:.0f}"` to `{python} f"{scale_totals['spq_raw']['max']:.0f}"`). Each total was $z$-scored before use as a Bayesian GLMM predictor. The three $z$-scored totals were moderately to highly correlated (see @sec-scales), with subscale-level profiles illustrated in @fig-scale-radar.
+
+```{python}
+#| label: fig-scale-radar
+#| fig-cap: "**Subscale profiles by scale total quartile.** Radar plots showing mean $z$-scored subscale profiles for top (Q4, solid) and bottom (Q1, dashed) quartiles of each scale total: PDI Total (green), CAPS Total (pink), and SPQ Total (orange). PDI-selected quartiles emphasize delusional ideation dimensions; CAPS-selected quartiles emphasize perceptual anomaly dimensions; SPQ-selected quartiles emphasize schizotypal personality dimensions. The distinct profiles illustrate the psychometric rationale for modeling each scale total separately."
+#| out-width: "80%"
+Image("../figures/v5/hallucinatory_quotient/07_scale_decomposition_radar.png")
+```
+
+### Bayesian GLMM: Scale-Level Condition Analyses {#sec-results-bayesian}
+
+@fig-halfeye-egress-\[[-@fig-halfeye-masssize]\] present the posterior distributions of scale-total simple slopes on prediction error (left panels) and normalized confidence (right panels) at each manipulation level for each condition. Each figure overlays the three scale totals (PDI Total in green, CAPS Total in pink, SPQ Total in orange), enabling direct comparison of which psychometric constructs drive effects at each level. Distributions exceeding the 95% credibility threshold are marked with asterisks; thick bars denote 66% credible intervals; thin bars denote 95% credible intervals; points mark the posterior median.
+
+**Egress magnitude.**
+
+::: {.content-visible when-format="pdf"}
+![Egress magnitude: Posterior distributions of scale-total simple slopes on directional error (left) and normalized confidence (right) at each egress magnitude level ($|4.5°|$, $|7.5°|$, $|15°|$). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid. PDI Total closely tracks the error effects; SPQ Total shows weaker error effects but comparable confidence effects.](build/assets/scale_overlay_halfeye_egress_magnitude.pdf){#fig-halfeye-egress width="100%"}
+:::
+
+::: {.content-visible when-format="html"}
+![](../figures/v5/by_subcondition/egress_magnitude/bayesian_glmm/magnitude/scale_overlay_halfeye_egress_magnitude.svg){fig-cap="Egress magnitude: Posterior distributions of scale-total simple slopes on directional error (left) and normalized confidence (right) at each egress magnitude level ($|4.5°|$, $|7.5°|$, $|15°|$). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid. PDI Total closely tracks the error effects; SPQ Total shows weaker error effects but comparable confidence effects." width="100%"}
+:::
+
+Egress magnitude showed a threshold effect on prediction error (@fig-halfeye-egress, left): only the largest deviation ($|15°|$) reached the credibility threshold for PDI Total ($P =$ `{python} pct(scale_err['pdi_total']['egress'], '|15|')`$\%$) and CAPS Total ($P =$ `{python} pct(scale_err['caps_total']['egress'], '|15|')`$\%$), while SPQ Total fell short ($P =$ `{python} pct(scale_err['spq_total']['egress'], '|15|')`$\%$). Smaller magnitudes showed no credible association for any scale. This magnitude-specificity indicates that delusional ideation and anomalous perceptual experiences influence egress prediction only when violations are large enough to create substantial perceptual conflict.
+
+The confidence pattern (@fig-halfeye-egress, right) showed a complementary gradient: CAPS Total showed credible positive effects at $|7.5°|$ ($P =$ `{python} pct(scale_conf['caps_total']['egress'], '|7.5|')`$\%$), while SPQ Total showed positive trends. This dissociation---error effects driven by PDI/CAPS at high magnitudes, confidence effects more distributed at low magnitudes---suggests partially independent mechanisms for perceptual prediction and metacognitive confidence.
+
+Physics-driven prior biases in error were strongest at the highest angular egress level ($|15°|$), where trajectory changes were most noticeable. Model 1's trajectory category covariates (@sec-app-trajectory) were generally non-credible across pure egress, egress+temporal, and egress+overlap conditions, with one exception: in the egress+overlap crossover, opposing trajectories (where egress conflicts with the initial launch direction) credibly reduced directional error ($\beta_{TC_{opp}} =$ `{python} b(egress_overlap_cov, 'tc_opposing')`, $P(\beta > 0) =$ `{python} f"{egress_overlap_cov.loc['tc_opposing','prob_positive']*100:.1f}"`$\%$). This suggests that the conjunction of spatial and angular violations creates perceptual cues that partially counteract prediction biases associated with psychotic-like traits. Ball speed effects were non-credible across all conditions ($P(\beta > 0)$ in @sec-app-speed ranging from `{python} f"{min(overlap_cov.loc['ball_B_speed_z','prob_positive'],masssize_cov.loc['ball_B_speed_z','prob_positive'],egress_cov.loc['ball_B_speed_z','prob_positive'])*100:.1f}"`% to `{python} f"{max(overlap_cov.loc['ball_B_speed_z','prob_positive'],masssize_cov.loc['ball_B_speed_z','prob_positive'],egress_cov.loc['ball_B_speed_z','prob_positive'])*100:.1f}"`%), indicating that stimulus playback speed did not confound the scale-total--error relationship.
+
+With reported causality (normalized within-participant) as a proxy for confidence, the Bayesian GLMMs revealed scale-total--confidence effects that complemented the error findings. A dissociation emerged across violation magnitudes: at small egress levels ($|4.5°|$, $|7.5°|$), CAPS Total credibly predicted confidence but not error; at the largest magnitude ($|15°|$), PDI Total and CAPS Total credibly predicted error but not confidence. The error--confidence disassociation was confirmed by Bayesian mediation analysis: the indirect Scale$\rightarrow$Error$\rightarrow$Confidence pathway was null at all three egress levels (all 95% CIs for $a \times b$ centered on zero), while the direct Scale$\rightarrow$Confidence path was credible at $|4.5°|$ ($c' =$ `{python} med_cprime_b('|4.5|')`, $P =$ `{python} med_cprime_pct('|4.5|')`$\%$) and $|7.5°|$ ($c' =$ `{python} med_cprime_b('|7.5|')`, $P =$ `{python} med_cprime_pct('|7.5|')`$\%$).
+
+**Temporal delay.**
+
+::: {.content-visible when-format="pdf"}
+![Temporal delay: Posterior distributions of scale-total simple slopes on absolute error (left) and normalized confidence (right) at each delay level (1--5 frames). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid.](build/assets/scale_overlay_halfeye_temporal.pdf){#fig-halfeye-temporal width="100%"}
+:::
+
+::: {.content-visible when-format="html"}
+![](../figures/v5/by_subcondition/temporal/bayesian_glmm/scale_overlay_halfeye_temporal.svg){fig-cap="Temporal delay: Posterior distributions of scale-total simple slopes on absolute error (left) and normalized confidence (right) at each delay level (1--5 frames). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid." width="100%"}
+:::
+
+Temporal delay showed the most robust and consistent effects on prediction error (@fig-halfeye-temporal, left). PDI Total reached credibility at all five levels (1 frame: $P =$ `{python} pct(scale_err['pdi_total']['temporal'], '1 frame')`$\%$; 5 frames: $P =$ `{python} pct(scale_err['pdi_total']['temporal'], '5 frames')`$\%$). CAPS Total was credible at four of five levels (4 frames: $P =$ `{python} pct(scale_err['caps_total']['temporal'], '4 frames')`$\%$ not reaching threshold). SPQ Total was weaker, with three of five levels reaching credibility (5 frames: $P =$ `{python} pct(scale_err['spq_total']['temporal'], '5 frames')`$\%$). The effect was positive at all levels for all three scales, indicating that higher psychotic-like traits were associated with larger absolute prediction errors when temporal delays were present.
+
+**Overlap ratio.**
+
+::: {.content-visible when-format="pdf"}
+![Overlap ratio: Posterior distributions of scale-total simple slopes on absolute error (left) and normalized confidence (right) at each overlap level (0.75, 0.90, 1.10, 1.25). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid.](build/assets/scale_overlay_halfeye_overlap.pdf){#fig-halfeye-overlap width="100%"}
+:::
+
+::: {.content-visible when-format="html"}
+![](../figures/v5/by_subcondition/overlap/bayesian_glmm/scale_overlay_halfeye_overlap.svg){fig-cap="Overlap ratio: Posterior distributions of scale-total simple slopes on absolute error (left) and normalized confidence (right) at each overlap level (0.75, 0.90, 1.10, 1.25). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid." width="100%"}
+:::
+
+Overlap ratio showed a broad pattern of effects on prediction error (@fig-halfeye-overlap, left). CAPS Total showed the most consistent effects, with three of four levels credible (0.90: $P =$ `{python} pct(scale_err['caps_total']['overlap'], '0.90')`$\%$; 1.10: $P =$ `{python} pct(scale_err['caps_total']['overlap'], '1.10')`$\%$; 1.25: $P =$ `{python} pct(scale_err['caps_total']['overlap'], '1.25')`$\%$). PDI Total was also credible at three levels. SPQ Total showed no credible error effects in the overlap condition ($P <$ 95% at all levels), representing the starkest scale divergence observed.
+
+**Mass-size.**
+
+::: {.content-visible when-format="pdf"}
+![Mass-size: Posterior distributions of scale-total simple slopes on directional error (left) and normalized confidence (right) at each mass ratio level (Light 0.6, Balanced 1.0, Heavy 1.4). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid.](build/assets/scale_overlay_halfeye_mass_size.pdf){#fig-halfeye-masssize width="100%"}
+:::
+
+::: {.content-visible when-format="html"}
+![](../figures/v5/by_subcondition/mass+size/bayesian_glmm/scale_overlay_halfeye_mass_size.svg){fig-cap="Mass-size: Posterior distributions of scale-total simple slopes on directional error (left) and normalized confidence (right) at each mass ratio level (Light 0.6, Balanced 1.0, Heavy 1.4). PDI Total (green), CAPS Total (pink), and SPQ Total (orange) are overlaid." width="100%"}
+:::
+
+Mass-size showed no credible positive effects on prediction error for any scale (@fig-halfeye-masssize, left). CAPS Total showed a credible negative effect at the Heavy level ($P(\beta < 0) =$ `{python} pct_neg(scale_err['caps_total']['mass_size'], 'Heavy (1.4)')`$\%$), suggesting that higher anomalous perceptual experiences may produce smaller errors when mass exceeds size. No scale showed credible confidence effects at any mass-size level.
+
+**Scale-level summary.** Across all conditions, PDI Total showed the strongest and most consistent error effects (`{python} f"{cred_err['pdi_total'][0]}"` of `{python} f"{cred_err['pdi_total'][1]}"` condition-levels credible), followed by CAPS Total (`{python} f"{cred_err['caps_total'][0]}"` of `{python} f"{cred_err['caps_total'][1]}"`) and SPQ Total (`{python} f"{cred_err['spq_total'][0]}"` of `{python} f"{cred_err['spq_total'][1]}"`). For confidence, the pattern reversed: CAPS Total (`{python} f"{cred_conf['caps_total'][0]}"` of `{python} f"{cred_conf['caps_total'][1]}"`) and SPQ Total (`{python} f"{cred_conf['spq_total'][0]}"` of `{python} f"{cred_conf['spq_total'][1]}"`) showed more credible effects than PDI Total (`{python} f"{cred_conf['pdi_total'][0]}"` of `{python} f"{cred_conf['pdi_total'][1]}"`). These slight differences in error and confidence significance may supports a two-mechanism model - in which delusional ideation and anomalous perceptual experiences most strongly drive level-specific error effects under physics violations, while confidence effects are more broadly distributed across all three psychometric constructs. \### Metacognitive Calibration {#sec-results-metacog}
+
+To assess whether scale totals moderate the error--confidence relationship (a marker of metacognitive impairment), we tested the $\beta_{error \times S}$ interaction across `{python} n_meta_total` condition-level models. Only `{python} n_meta_credible` of `{python} n_meta_total` interaction terms reached credibility---a rate consistent with chance at a 5% false positive rate. The single credible finding (`{python} meta_credible_label`, $P =$ `{python} meta_credible_p`$\%$) is isolated and not replicated at neighbouring levels, consistent with a Type I error. Together, these analyses establish that psychotic-like traits do not impair trial-by-trial metacognitive monitoring: high-scoring individuals show elevated prediction errors and baseline confidence at certain violation levels, but retain intact within-trial adjustment of confidence based on prediction accuracy.
+
+### Reaction Time and Mouse Tracking {#sec-results-rt}
+
+Participant-level correlations between mean reaction time and each scale total showed consistent positive trends (higher scores associated with slower responses), though effects were modest. A Bayesian GLMM on $\log(\text{RT})$ (Model 3; @sec-app-rt) showed that scale-total effects on RT were generally non-credible across conditions, with the clearest evidence for slower responding under temporal delays (2 frames: $\beta_{S} = +0.091$, 95% CI $[+0.022, +0.159]$, $P(\beta_{S} > 0) = 99.5\%$; 5 frames: $\beta_{S} = +0.084$, 95% CI $[+0.014, +0.152]$, $P(\beta_{S} > 0) = 99.2\%$). Ball speed was a strong negative covariate in all conditions (e.g., overlap: $\beta_{speed} = -0.224$, $P(\beta < 0) = 100\%$; @sec-app-rt).
+
+Mouse cursor metrics showed directional trends consistent with more deliberative behavior at higher psychosis-proneness: trial-level OLS correlations indicated slower average cursor motion ($r = -0.316$, $p < .001$) and longer pre-movement hesitation ($r = +0.267$, $p < .001$), with similar trends for total tracking duration ($r = +0.245$, $p < .001$) and post-collision RT ($r = +0.238$, $p < .001$). However, Bayesian random-intercept models that accounted for participant nesting rendered these mouse-metric effects non-credible (@sec-app-mouse).
+
+## Discussion {#sec-discussion}
+
+This study used a Michotte collision paradigm to investigate how psychotic-like experiences relate to prediction errors when occluded motion trajectories violate intuitive physics. Across conditions, error effects were most consistently tied to delusional ideation (PDI) and anomalous perceptual experiences (CAPS), whereas schizotypal traits (SPQ) showed weaker error associations; in contrast, confidence effects tended to be more broadly distributed across scales. Together, these patterns support the interpretation that physics-prior-driven prediction biases are concentrated in belief- and perception-linked trait dimensions, while confidence effects reflect partially distinct mechanisms. The scale-level analysis suggested that level-specific error effects are most strongly driven by delusional ideation (PDI) and anomalous perceptual experiences (CAPS), while schizotypal traits (SPQ) showed weaker error effects but comparable contributions to confidence. Given that the scale totals are moderately to highly correlated, these patterns should be interpreted as reflecting partially overlapping psychosis-proneness components rather than fully separable pathways.
+
+We found a clear dissociation between non-deviating and deviating conditions. When the manipulation changed how the collision unfolded without changing the balls subsequent trajectory (temporal delays; spatial overlap), higher psychotic-like experiences were associated with broadly elevated absolute error across levels, consistent with a domain-general increase in noise during occluded tracking. By contrast, when the manipulation produced trajectories that violated intuitive physics (angular egress deviations) or required inferring latent physical properties that underlie trajectories (mass–size), effects were level-specific and heterogeneous, consistent with selective prediction biases that emerge most strongly when the stimulus provides a clear opportunity for an intuitive-physics prior to be expressed. Together, this pattern suggests that psychotic-like experiences relate both to both higher overall prediction error, but intuitive physics biases can be inferred as well.
+
+Consistent effects across temporal and overlap conditions---non-deviating conditions where manipulations affected how the collision appeared but not where the ball ultimately landed---align with a weak sensory precision account [@sterzer_predictive_2018]. Increased noise would also reduce sensitivity to subtle deviations, especially at low violation magnitudes where signal-to-noise ratios are poorest, potentially obscuring small but consistent biases. This pattern aligns with accounts linking psychosis-proneness to weakened sensory precision and less stable perceptual inference [@benrimoh2024evidence]. More variable predictions are also consistent with difficulty maintaining smooth pursuit and object tracking through occlusion [@adams_smooth_2012; @perrinet2014active], which may be particularly relevant given evidence that collision perception shapes subsequent adaptation [@kominsky2025causal]. Clinically, perceptual and oculomotor deficits in object motion processing are documented in schizophrenia [@wende_neural_2015; @ohl2025visual], and motion-specific effects can dissociate from broader cognitive changes [@schulke_improving_2023]. Together, these findings suggest that non-deviating manipulations may be especially sensitive to domain-general tracking noise, whereas deviating conditions more directly probe the contribution of intuitive-physics priors to trajectory prediction.
+
+Continuous endpoint predictions allowed us to quantify performance (prediction error), while the continuous causality judgment provided a complementary, finer-grained readout of participants’ subjective appraisal of their prediction- extending earlier launching-effect work that relied on binary causality reports [@tschacher_reduced_2006]. Treating reported causality (normalized within-participant) as a proxy for confidence, this design lets us ask whether psychotic-like traits primarily influence prediction accuracy, baseline subjective certainty, or the calibration between the two. An error-confidence dissociation would be consistent with predictive coding accounts that distinguish between precision of predictions and precision of sensory representations [@sterzer_predictive_2018]. Critically, metacognition analyses (@sec-app-metacognition) indicate that psychotic-like traits do not systematically disrupt trial-by-trial coupling between error and confidence. Though in binary reporting following passive observations, averaged confidence differences are much more distinct between levels, following somewhat of a dose-response curve [@schulke_improving_2023]. Interestingly, the main effect of interest (the largest egress deviation) shows a counter-intuitive effect. PDI / CAPS biases trajectory predictions towards what would align with intuitive physics, but the reporting of causality (which presumably would imply an intuitive physics interaction) instead is no longer significant. And in the opposite direction, when there is no discernible intuitive physics bias (in smaller egress deviations), there is instead a more confident prediction of the causality. The elevated confidence at small violation magnitudes may reflect a higher baseline, as seen in @marsicano_atypical_2025, rather than a response to specific trial outcomes. This aligns with substantial evidence linking positive schizotypy specifically to overconfidence rather than metacognitive efficiency [@moritz2023metacognitive]. Studies have also found that delusion-prone or highly paranoid individuals show an "overconfidence effect for errors", where partial information is deemed sufficient for high confidence [@eisenacher2017importance].
+
+Due to the large variety of conditions conducted in an exploratory manner, the generalization of the findings here are limited by the small $n$ of each specific sample size. The stimulus design constraints created unbalanced trajectory category distributions, limiting further interpretation of trajectory-specific effects and preventing full disentangling of manipulation type versus specific level contributions. The scale-total-dependent variance effects may partly reflect reduced task engagement, motor noise, or exploratory response strategies rather than purely perceptual processes, though the slower mouse trajectories at higher psychosis-proneness scores suggest deliberative rather than disengaged behavior [@koenig-robert2024movement]. In addition, the task would benefit from training or understanding checks and a proper thresholding procedure. Null effects at mass levels may reflect a weak engagement of stable size–mass expectations in this abstract display compared with naturalistic scenes where observers more robustly infer object mass [@hamrick2016inferring].
+
+It is unclear whether there could be learning effects present, as pre vs post effects indicate an overall 'learning' of the task, though trial-order effects were not controlled for in order to test a variety of conditions [@streiling_choice-_2025]. To this end, choice-history biases vary in similar perceptual tasks, meaning replication will require careful consideration of task design [@tarasi_predictive_2025]. Future variations of this task will need to consider learning effects, and whether there is an adaptation to false trajectories [@powers2017pavlovian]. The scale-level analysis should also be interpreted cautiously given the moderate to high inter-scale correlations, though the effects do seem to align with the concepts of each scale. Future work should examine whether the PDI/CAPS-linked error and confidence effects can be reflected through forward models including both precision weighting and physics-biases.
+
+## Code and Data Availability {#sec-availability .unnumbered}
+
+The analysis pipeline, Bayesian modeling scripts, and reproducible figure generation code are available at <https://github.com/adammanoogian/physics_perception_analysis>. The physics simulation engine used to generate stimuli is available as a standalone Python package at <https://github.com/adammanoogian/physicsTask>. The PsychoPy experiment code (deployed via Pavlovia) is available at <https://gitlab.pavlovia.org/amanoogian/physics_v4>.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
+
+## Appendix: Trajectory Category Effects {#sec-app-trajectory .appendix}
+
+Model 1 controls for trajectory category via dummy covariates ($TC_{opposing}$ and $TC_{concordant}$, with Perpendicular as reference) in all egress-based error models. The covariate posteriors below quantify how trajectory geometry affects prediction error, net of scale-total effects. Confidence models were fit without covariates.
+
+**Definitions:**
+
+- **Perpendicular**: Launch angle = $90°$ (no horizontal bias)
+- **Concordant**: Egress sign matches launch angle sign (reinforces initial direction)
+- **Opposing**: Egress sign opposes launch angle sign (opposes initial direction)
+
+```{python}
+#| label: tbl-trajectory
+#| tbl-cap: "Trajectory category covariate posteriors from Model 1 (egress-based error conditions). Values read directly from `bayesian_covariates_{condition}.csv`. Credible at 95% threshold when P > 95% or P < 5%."
+_traj_rows = []
+for cond_label, cov_df in [
+    ("Egress magnitude", egress_cov),
+    ("Egress+temporal", egress_temporal_cov),
+    ("Egress+overlap", egress_overlap_cov),
+]:
+    for cov_name, col_label in [
+        ("tc_opposing", "Opposing"),
+        ("tc_concordant", "Concordant"),
+    ]:
+        row = cov_df.loc[cov_name]
+        pp = row["prob_positive"]
+        credible = "Yes" if pp > 0.95 or pp < 0.05 else ""
+        _traj_rows.append(
+            {
+                "Condition": cond_label,
+                "Trajectory": col_label,
+                "beta": f"{row['mean']:+.4f}",
+                "95% CI": f"[{row['ci_2.5']:+.4f}, {row['ci_97.5']:+.4f}]",
+                "P(beta > 0)": f"{pp*100:.1f}%",
+                "Credible": credible,
+            }
+        )
+pd.DataFrame(_traj_rows)
+```
+
+Across the three egress-based error models, only one trajectory effect reached credibility: in the egress+overlap crossover, opposing trajectories credibly *reduced* directional error ($\beta_{TC_{opp}} =$ `{python} b(egress_overlap_cov, 'tc_opposing')`, $P(\beta > 0) =$ `{python} f"{egress_overlap_cov.loc['tc_opposing','prob_positive']*100:.1f}"`$\%$), suggesting that when spatial interpenetration and an against-momentum deflection coincide, the combined perceptual cue partially counteracts psychosis-proneness-linked prediction biases. All other trajectory category posteriors were non-credible, consistent with the unbalanced design limiting statistical power to isolate trajectory-specific mechanisms.
+
+## Appendix: Control Pre vs Post Exposure {#sec-app-prepost .appendix}
+
+| Metric            | Pre M (SD)    | Post M (SD)   | $t$(117) | $p$     | Cohen's $d$ |
+|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+| Absolute Error    | 0.100 (0.051) | 0.052 (0.033) | 10.13    | $<.001$ | $-0.94$     |
+| Confidence        | 3.62 (0.93)   | 3.34 (1.38)   | 2.12     | .036    | $-0.20$     |
+| Reaction Time (s) | 3.37 (1.32)   | 2.04 (0.75)   | 11.30    | $<.001$ | $-1.04$     |
+
+: Within-subjects pre vs post comparison ($N = 118$).
+
+Participants showed large learning effects across all metrics, with absolute error decreasing by ${\sim}48\%$ from pre to post.
+
+```{python}
+#| label: fig-prepost
+#| fig-cap: "**Control pre vs post exposure.** Scale-total regression plots for absolute error (left) and confidence (right) comparing pre-exposure (blue) and post-exposure (red) control trials. Solid lines indicate $p < .05$, dashed lines indicate non-significant."
+#| out-width: "90%"
+Image("../figures/v5/by_subcondition/control_pre_post/pre_post_hq_regressions.png")
+```
+
+## Appendix: Bayesian Reaction Time Analysis {#sec-app-rt .appendix}
+
+A Bayesian GLMM (Model 3) was fit to $\log(\text{RT})$ for each condition. The model uses the same heteroscedastic structure as the error model but with log-scale priors ($\beta_0 \sim \mathcal{N}(0.7, 0.5)$); trajectory category dummies were omitted because RT is non-directional.
+
+| Condition | Level          | $\beta_{S}$ | 95% CI             | $P(\beta_{S} > 0)$ |
+|:--------------|:--------------|:-------------:|:--------------|:-------------:|
+| Egress    | $|4.5°|$       |  $+0.036$   | $[-0.026, +0.099]$ |       87.5%        |
+|           | $|7.5°|$       |  $+0.016$   | $[-0.046, +0.077]$ |       69.6%        |
+|           | $|15°|$        |  $+0.022$   | $[-0.042, +0.088]$ |       75.0%        |
+| Temporal  | 1 frame        |  $+0.037$   | $[-0.031, +0.104]$ |       86.3%        |
+|           | 2 frames       |  $+0.091$   | $[+0.022, +0.159]$ |      99.5%\*       |
+|           | 3 frames       |  $+0.035$   | $[-0.034, +0.104]$ |       84.4%        |
+|           | 4 frames       |  $+0.029$   | $[-0.039, +0.095]$ |       80.3%        |
+|           | 5 frames       |  $+0.084$   | $[+0.014, +0.152]$ |      99.2%\*       |
+| Overlap   | 0.75           |  $+0.022$   | $[-0.047, +0.092]$ |       72.9%        |
+|           | 0.90           |  $+0.011$   | $[-0.052, +0.076]$ |       63.3%        |
+|           | 1.10           |  $+0.022$   | $[-0.044, +0.089]$ |       74.0%        |
+|           | 1.25           |  $+0.041$   | $[-0.026, +0.110]$ |       88.4%        |
+| Mass-size | Light (0.6)    |  $+0.056$   | $[-0.011, +0.123]$ |       94.7%        |
+|           | Balanced (1.0) |  $+0.051$   | $[-0.019, +0.121]$ |       92.2%        |
+|           | Heavy (1.4)    |  $+0.015$   | $[-0.050, +0.079]$ |       67.8%        |
+
+: Bayesian GLMM: Scale-total effect on $\log(\text{RT})$ by condition and level (4,000 draws, 4 chains, numpyro). All models passed convergence diagnostics ($\hat{R} \leq 1.01$, ESS $> 400$, 0 divergences). \*$P > 95\%$.
+
+Ball speed ($z$-scored) was included as a covariate in all models and showed strong negative effects: Egress $\beta_{speed} = -0.107$ ($P(\beta < 0) = 100\%$), Temporal $-0.094$ ($100\%$), Overlap $-0.224$ ($100\%$), Mass-size $-0.034$ ($99.8\%$).
+
+## Appendix: Complete Mouse Movement Metrics {#sec-app-mouse .appendix}
+
+| Metric | $r$ | $p$ | Sig | Description |
+|:--------------|:-------------:|:-------------:|:-------------:|:--------------|
+| **Mean velocity** | $-.316$ | $<.001$ | **\*\*\*** | Average cursor speed during prediction |
+| **Initial pause duration** | $+.267$ | $<.001$ | **\*\*\*** | Time from physics start to first movement |
+| Total tracking duration | $+.245$ | $<.001$ | \*\*\* | Total time from physics start to response |
+| Post-collision RT | $+.238$ | $<.001$ | \*\*\* | Time from ball collision to response |
+| Peak velocity | $-.066$ | .004 | \*\* | Maximum cursor speed achieved |
+| Path length | $+.016$ | .487 | ns | Total cursor distance traveled |
+
+: Mouse movement metrics correlated with scale totals (trial-level OLS, $N \approx 1{,}944$ trials). Effect directions are consistent with the Bayesian multilevel models (@tbl-mouse-bayesian), though the latter render all metrics non-credible after accounting for participant nesting. \*\*\*$p < .001$, \*\*$p < .01$.
+
+The two primary metrics (mean velocity and initial pause duration, bolded) capture complementary aspects of deliberation: ongoing movement speed vs. pre-movement hesitation.
+
+| Metric | $\beta_{S}$ | 95% CI | $P(\text{dir})$ | $\hat{\tau}$ | $\hat{\sigma}$ |
+|:-----------|:----------:|:-----------|:----------:|:----------:|:----------:|
+| Mean velocity | $-0.009$ | $[-0.070, +0.052]$ | 61.4% | 0.344 | 0.245 |
+| Initial pause duration | $+0.042$ | $[-0.090, +0.172]$ | 74.3% | 0.769 | 0.606 |
+| Total tracking duration | $+0.010$ | $[-0.050, +0.071]$ | 63.7% | 0.342 | 0.242 |
+| Path length | $+0.002$ | $[-0.017, +0.020]$ | 57.4% | 0.095 | 0.143 |
+
+: Bayesian random-intercept models for mouse metrics (egress subcondition, 4,000 draws, 4 chains, numpyro). All models passed convergence diagnostics. No metric showed a credible scale-total association after accounting for participant nesting. $\beta_{S}$: effect of 1 SD increase in scale total on log-metric. $P(\text{dir})$: posterior probability in the direction of the point estimate. $\hat{\tau}$: between-participant SD. $\hat{\sigma}$: residual SD.
+
+Point estimates retain the same non-significant directional pattern: higher psychosis-proneness scores are associated with slower, more hesitant cursor behavior.
+
+## Appendix: Animation Speed Effects {#sec-app-speed .appendix}
+
+Standard egress trials were presented at three speed factors ($1.25\times$, $1.77\times$, $2.25\times$), balanced across conditions. A subset was presented at $0.5\times$ speed (slow trials). Model 1 controls for animation speed via the `ball_B_speed_z` covariate---the velocity of ball B.
+
+```{python}
+#| label: tbl-speed
+#| tbl-cap: "Ball speed covariate posteriors from Model 1 by condition. Values read from `bayesian_covariates_{condition}.csv`."
+_speed_rows = []
+for cond_label, cov_df in [
+    ("Egress magnitude", egress_cov),
+    ("Temporal", _load_cov("bayesian_covariates_temporal.csv")),
+    ("Overlap", overlap_cov),
+    ("Mass-size", masssize_cov),
+]:
+    row = cov_df.loc["ball_B_speed_z"]
+    pp = row["prob_positive"]
+    credible = "Yes" if pp > 0.95 or pp < 0.05 else ""
+    _speed_rows.append(
+        {
+            "Condition": cond_label,
+            "beta_speed": f"{row['mean']:+.4f}",
+            "95% CI": f"[{row['ci_2.5']:+.4f}, {row['ci_97.5']:+.4f}]",
+            "P(beta > 0)": f"{pp*100:.1f}%",
+            "Credible": credible,
+        }
+    )
+pd.DataFrame(_speed_rows)
+```
+
+Ball speed effects were weak and non-credible across all four primary conditions (all $P(\beta > 0)$ between \~34% and \~89%), indicating that the animation speed factor does not confound the scale-total--error relationship after adjusting for the random intercept structure. Earlier descriptive OLS patterns (below) are absorbed by the speed covariate in Model 1.
+
+```{python}
+#| label: fig-speed-error
+#| fig-cap: "**Overall scale-total--error regression by speed factor (descriptive).** Each color represents a different animation speed. Participant-level means with regression lines. The $1.25\\times$ speed shows a positive trend, while $2.25\\times$ shows a negative trend. These descriptive OLS trends are subsumed by the `ball_B_speed_z` covariate in Model 1."
+#| out-width: "80%"
+Image("../figures/validation/speed_hq_error_regression.png")
+```
+
+## Appendix: Metacognition Model {#sec-app-metacognition .appendix}
+
+To test whether scale totals moderate the relationship between prediction error and confidence (metacognitive calibration [@fleming2024metacognition]), we fit per-level mixed-effects models:
+
+$$\text{conf}_{ij} = \beta_0 + \beta_{\text{error}} \cdot \text{error\_z}_{ij} + \beta_{S} \cdot S\_z_i + \beta_{\text{error} \times S} \cdot \text{error\_z}_{ij} \cdot S\_z_i + u_i + \varepsilon_{ij}$$
+
+A positive $\beta_{\text{error} \times S}$ indicates that a higher scale total weakens the negative error-confidence relationship, signifying poorer metacognitive calibration. Models were fit separately at each manipulation level, yielding 19 models across all conditions. Across these 19 condition-level combinations, only 1 showed a credible interaction (egress+temporal 5 frames, $P(\beta_{\text{error} \times S} > 0) = 99.7\%$)---consistent with a 5% false positive rate under the null hypothesis. This provides strong evidence that psychotic-like traits do not impair mean-level metacognitive calibration.
+
+## Appendix: Bayesian Mediation {#sec-app-mediation .appendix}
+
+The magnitude-dependent dissociation documented above---scale totals predict *error* at $|15°|$ but *confidence* at $|4.5°|$ and $|7.5°|$---raises the question of whether the Scale$\rightarrow$confidence effect is mediated through error. We fit a Bayesian mediation model separately at each egress magnitude:
+
+$$\text{Path } a: \quad \text{error\_z}_{ij} = a_0 + a_{S} \cdot S\_z_i + u_{e,i} + \varepsilon_e$$
+
+$$\text{Path } b + c': \quad \text{conf\_norm}_{ij} = b_0 + b_{error} \cdot \text{error\_z}_{ij} + c' \cdot S\_z_i + u_{c,i} + \varepsilon_c$$
+
+Derived quantities computed element-wise from posterior samples: indirect effect $= a_{S} \times b_{error}$, direct effect $= c'$, total effect $= c' + a_{S} \times b_{error}$. Participant random intercepts were included in both equations (non-centered parameterization). Models were fit using PyMC with the numpyro NUTS sampler: 1,000 draws, 1,000 tuning, 4 chains, target acceptance = 0.95.
+
+```{python}
+#| label: tbl-mediation
+#| tbl-cap: "Bayesian mediation path estimates by egress magnitude. Values read from `bayesian_mediation_egress_magnitude.csv`."
+_med_rows = []
+for level in ["|4.5|", "|7.5|", "|15|"]:
+    row = mediation_egress.loc[level]
+    for path_name, mean_col, lo_col, hi_col, pp_col in [
+        ("a (Scale -> Error)", "a_hq_mean", "a_hq_ci_2.5", "a_hq_ci_97.5", "a_hq_prob_positive"),
+        ("b (Error -> Conf)", "b_error_mean", "b_error_ci_2.5", "b_error_ci_97.5", "b_error_prob_positive"),
+        ("c' (Direct)", "c_prime_mean", "c_prime_ci_2.5", "c_prime_ci_97.5", "c_prime_prob_positive"),
+        ("Indirect (a*b)", "indirect_mean", "indirect_ci_2.5", "indirect_ci_97.5", "indirect_prob_positive"),
+    ]:
+        pp = row[pp_col]
+        credible = "Yes" if pp > 0.95 or pp < 0.05 else "No"
+        _med_rows.append(
+            {
+                "Level": level,
+                "Path": path_name,
+                "Estimate": f"{row[mean_col]:+.4f}",
+                "95% CI": f"[{row[lo_col]:+.4f}, {row[hi_col]:+.4f}]",
+                "P(>0)": f"{pp*100:.1f}%",
+                "Credible": credible,
+            }
+        )
+pd.DataFrame(_med_rows)
+```
+
+All three mediation models converged. The indirect (mediated) effect was zero at every level, with 95% CIs tightly centered at zero. This null mediation arises because path $b$ (error$\rightarrow$confidence) is uniformly weak and non-credible. At $|4.5°|$ and $|7.5°|$, scale totals influence confidence entirely through a direct pathway ($c'$) that bypasses error. At $|15°|$, scale totals increase error (path $a$, $P =$ `{python} f"{mediation_egress.loc['|15|', 'a_hq_prob_positive']*100:.1f}"`$\%$) but this does not propagate to confidence.
